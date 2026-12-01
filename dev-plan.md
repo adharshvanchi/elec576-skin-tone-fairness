@@ -1,0 +1,258 @@
+# Dev Plan — Closing the Skin-Tone Gap in AI Skin-Lesion Triage
+
+**Owner:** Ramadharsh Vanchinathan (solo) · **Course:** ELEC 576 · **Plan written:** Nov 18, 2026 · **Updated:** Nov 24, 2026 (charter + bucket plan)
+
+- Submission proposal: [proposals/proposal-1-skin-tone-dermatology.md](proposals/proposal-1-skin-tone-dermatology.md) ([PDF](proposals/proposal-1-skin-tone-dermatology.pdf))
+- Course rubric: [project-rubric.md](project-rubric.md)
+
+---
+
+## 0. Project charter
+
+| Item | Decision |
+|---|---|
+| Primary goal | **Maximize course grade**: optimize for the poster and report rubrics |
+| Core question the results answer | **Which low-cost mitigation should be used to shrink the skin-tone gap?** |
+| Audience for conclusions | Clinicians and health-equity researchers (plain-language framing) |
+| Winner metric | Smallest **FST I–II vs. V–VI ROC-AUC gap on DDI**, with overall ROC-AUC dropping ≤ 2 points vs. baseline |
+| Mitigations compared (all core) | Skin-tone color augmentation, balanced sampling, Group DRO |
+| Training data | **Fitzpatrick17k-C** (cleaned version) |
+| External test | DDI; until access arrives, a held-out F17k-C subset (swap in DDI when granted) |
+| Demo | **Minimal**: upload → prediction + heatmap, built only after results |
+
+### Drift check (asked at every checkpoint)
+1. Does this bucket's output help answer "which fix to use", judged by the DDI gap metric?
+2. Does it produce a figure or a section that the poster or report rubric grades?
+3. Did any confirmed decision change? If so, record it in the decision log with the reason.
+
+### How we work
+- Work proceeds in **buckets** (§6). Each bucket starts with a short plan for approval and ends at a **checkpoint** where you review:
+  - the code and a summary
+  - results and figures
+  - updates to the decision log
+- **Since Dec 1:** the Windows/WSL desktop owns the project. Claude Code runs there, in the repo cloned inside WSL, so it can run code on the RTX 4060 directly; you reach the session from the Mac or phone via Remote Control. The Mac copy is a read-only backup.
+- Nothing is committed automatically.
+
+---
+
+## 1. Project summary (from the proposal)
+
+**Problem.** Skin-lesion classifiers are trained mostly on light skin and are less accurate on darker skin. The goal is a model that flags malignant lesions **equally well across Fitzpatrick skin types (FST I–VI)**.
+
+**Gap.** The disparity is well documented [Groh 2021, Daneshjou 2022], but there is no reproducible comparison of *low-cost* mitigations (skin-tone color augmentation, group-balanced sampling, Group DRO) on *modern pretrained backbones* (e.g., DINOv2), validated on an *external, biopsy-confirmed, skin-tone-balanced* test set (DDI).
+
+**Approach.**
+1. Train on **Fitzpatrick17k-C**; test externally on **DDI** (never used for training or model selection).
+2. Measure the per-FST performance gap for a baseline.
+3. Compare mitigations: color augmentation, balanced sampling, Group DRO. Diffusion-generated darker-skin images are a **stretch goal**.
+4. Build a **minimal Streamlit** demo: upload → prediction + Grad-CAM heatmap.
+
+**Design requirements.**
+| # | Requirement | How it's measured |
+|---|---|---|
+| R1 | Accuracy ≥ baseline | Balanced accuracy, ROC-AUC (malignant vs. not) |
+| R2 | Smaller fairness gap | ROC-AUC gap, FST I–II vs. V–VI, on DDI (primary) and F17k-C test |
+| R3 | External validity | Gains must hold on DDI |
+| R4 | Interpretability | Grad-CAM or attention maps |
+| R5 | Safety | OOD warning (stretch; the minimal demo shows prediction + heatmap only) |
+| R6 | Feasibility | Each run fits in 8 GB VRAM and finishes in a few hours |
+
+**Success criterion.** The winner is the mitigation with the smallest FST I–II vs. V–VI ROC-AUC gap on DDI whose overall ROC-AUC drops ≤ 2 points vs. baseline. If none qualifies, report it as a negative result with analysis.
+
+**Out of scope.** Clinical validation, prospective data, dermatologist review.
+
+---
+
+## 2. Decision log
+
+### Confirmed
+| Date | Decision | Reason / source |
+|---|---|---|
+| Nov 18 | Solo project | Interview |
+| Nov 18 | Compute: local RTX 4060 (8 GB), Windows + WSL2, Python `venv` + `pip` | Interview |
+| Nov 18 | Tracking: TensorBoard + CSV logs | Interview |
+| Nov 18 | Demo framework: Streamlit | Interview |
+| Nov 18 | Code: private GitHub repo → **public before Dec 15** | Interview; report requires the link |
+| Nov 18 | Diffusion augmentation is a stretch goal | Interview |
+| Nov 24 | Primary goal: maximize course grade | Charter interview |
+| Nov 24 | Core question: which low-cost mitigation to use | Charter interview |
+| Nov 24 | Audience: clinicians / health equity | Charter interview |
+| Nov 24 | Winner metric: DDI FST I–II vs. V–VI ROC-AUC gap, overall AUC drop ≤ 2 points | Charter interview |
+| Nov 24 | All three mitigations stay core (color aug, balanced sampling, Group DRO) | Charter interview |
+| Nov 24 | Train on Fitzpatrick17k-C (cleaned) | Charter interview; avoids known duplicates and label errors |
+| Nov 24 | Interim external test: held-out F17k-C subset until DDI arrives | Charter interview |
+| Nov 24 | Demo reduced to minimal (prediction + heatmap), built after results | Charter interview; demo is not graded |
+| Nov 24 | Workflow: write on Mac → push → run on WSL → share outputs | Charter interview |
+| Nov 24 | Checkpoints show code + summary, results/figures, decision-log updates; no automatic commits | Charter interview |
+| Nov 24 | Repo: whole `elec-576-project/` folder, named `elec576-skin-tone-fairness` | B1 planning |
+| Nov 24 | Python 3.12 (WSL Ubuntu 24.04); code supports 3.10+ | B1 planning |
+| Nov 24 | `project-rubric.md` kept out of git (contains the Gathertown password; repo goes public Dec 15) | B1 planning |
+| Nov 24 | PyTorch installed from pytorch.org (CUDA build); exact versions recorded in `requirements-lock.txt` from the WSL install | B1 planning |
+| Dec 1 | **Workflow changed:** the Windows/WSL desktop (RTX 4060) now owns the project. The GitHub repo cloned on WSL is the source of truth; Claude Code runs on the desktop and is reached from the Mac or phone via Remote Control. The Mac copy is a read-only backup. Replaces the Nov 24 "write on Mac → push → run on WSL" workflow. | User decision |
+
+### Still open
+| Decision | Options | Decide at | Input needed |
+|---|---|---|---|
+| Training label | Binary malignant vs. not, or F17k 3-way (collapsed to binary for DDI) | B2 checkpoint | How F17k-C labels map to DDI's |
+| Backbone | ResNet-50, DINOv2 ViT-S/14 (ViT-B/14 only if it fits) | B3 checkpoint | Validation results + memory/speed on the 4060 |
+| Diffusion model (stretch) | e.g., Stable Diffusion 1.5 / SDXL-Turbo | Only if starting the stretch | Fits in 8 GB? |
+
+### Status (Nov 24)
+- [x] DDI access requested (awaiting approval)
+- [x] B0 charter approved (Nov 24)
+- [ ] B1: repo files written (Nov 24); first commit made Dec 1; awaiting push, WSL clone and run of `scripts/check_env.py` on the desktop
+- [ ] Environment set up
+- [ ] F17k-C images downloaded
+
+---
+
+## 3. Data
+
+| Dataset | Use | Link | Access | Notes |
+|---|---|---|---|---|
+| **Fitzpatrick17k-C** (cleaned) | **Train / val / internal test (default)** | [Zenodo record](https://zenodo.org/records/12739457) · [critique.kabhishe.com](https://critique.kabhishe.com/) | Public (metadata CC BY 4.0) | Duplicates and erroneous images removed; standardized splits. Images come from the original F17k sources. |
+| **Fitzpatrick17k** (original) | Image source for F17k-C | [github.com/mattgroh/fitzpatrick17k](https://github.com/mattgroh/fitzpatrick17k) | Public CSV (`fitzpatrick17k.csv`); images from the URL column, or the full set from the authors on request via a form in the repo | 16,577 images, 114 conditions, FST I–VI. Some source URLs may be dead. |
+| **DDI** | **External test only** | [Stanford AIMI DDI page](https://aimi.stanford.edu/datasets/ddi-diverse-dermatology-images) · [project site](https://ddi-dataset.github.io) | Register on AIMI portal, accept non-commercial research-use agreement. **Do not share the download link.** Must acknowledge Stanford AIMI. | 656 images, 570 patients: 208 FST I–II, 241 III–IV, 207 V–VI. Biopsy-confirmed. **Access requested.** |
+| **ISIC 2019** (stretch) | Optional pretraining | [challenge.isic-archive.com/data](https://challenge.isic-archive.com/data/) | Public, CC BY-NC | 25,331 dermoscopic training images; no FST labels. |
+| **ISIC 2020** (stretch) | Optional pretraining | [doi.org/10.34970/2020-DS01](https://doi.org/10.34970/2020-DS01) | Public, CC BY-NC | 33,126 training images; JPEG ≈ 23 GB. |
+
+**Data rules**
+- DDI is never used for training, tuning, threshold selection or early stopping.
+- Until DDI arrives, a held-out F17k-C subset (grouped as FST I–II, III–IV, V–VI to match DDI) stands in as the external test. It is never used for training or tuning either.
+- Stratify splits by FST and diagnosis; fix seeds; commit split CSVs (not images) to the repo.
+- Keep raw images out of git (`data/` in `.gitignore`).
+
+---
+
+## 4. Papers
+
+| Ref | Paper | Link | Why it matters |
+|---|---|---|---|
+| [1] | Esteva et al., *Nature* 2017 — dermatologist-level skin cancer classification | [doi:10.1038/nature21056](https://doi.org/10.1038/nature21056) | Background: DL in dermatology |
+| [2] | Codella et al., 2019 — ISIC 2018 challenge | [arXiv:1902.03368](https://arxiv.org/abs/1902.03368) | ISIC background |
+| [3] | Tschandl et al., *Sci. Data* 2018 — HAM10000 | [doi:10.1038/sdata.2018.161](https://doi.org/10.1038/sdata.2018.161) | Dermoscopic dataset background |
+| [4] | Rotemberg et al., *Sci. Data* 2021 — ISIC 2020 dataset | [PMC7843971](https://pmc.ncbi.nlm.nih.gov/articles/PMC7843971/) | ISIC 2020 (stretch data) |
+| [5] | Adamson & Smith, *JAMA Dermatology* 2018 — ML and disparities in dermatology | [doi:10.1001/jamadermatol.2018.2348](https://doi.org/10.1001/jamadermatol.2018.2348) | Motivation |
+| [6] | Groh et al., CVPRW 2021 — Fitzpatrick17k | [arXiv:2104.09957](https://arxiv.org/abs/2104.09957) · [CVF PDF](https://openaccess.thecvf.com/content/CVPR2021W/ISIC/papers/Groh_Evaluating_Deep_Neural_Networks_Trained_on_Clinical_Images_in_Dermatology_CVPRW_2021_paper.pdf) | Training dataset; prior gap results |
+| [7] | Daneshjou et al., *Science Advances* 2022 — DDI | [doi:10.1126/sciadv.abq6147](https://doi.org/10.1126/sciadv.abq6147) · [PMC9374341](https://pmc.ncbi.nlm.nih.gov/articles/PMC9374341/) | External test set; 27–36% ROC-AUC drop |
+| [8] | Kinyanjui et al., MICCAI 2020 — fairness across skin tones | [doi:10.1007/978-3-030-59725-2_31](https://doi.org/10.1007/978-3-030-59725-2_31) | ITA skin-tone proxy (useful for color augmentation) |
+| [9] | Ktena et al., *Nature Medicine* 2024 — generative models improve fairness | [doi:10.1038/s41591-024-02838-6](https://doi.org/10.1038/s41591-024-02838-6) | Closest prior work for the diffusion stretch goal |
+| [10] | Sagawa et al., ICLR 2020 — Group DRO | [arXiv:1911.08731](https://arxiv.org/abs/1911.08731) | Mitigation method |
+| [11] | Oquab et al., TMLR 2024 — DINOv2 | [arXiv:2304.07193](https://arxiv.org/abs/2304.07193) · [code](https://github.com/facebookresearch/dinov2) | Candidate backbone |
+| [12] | Selvaraju et al., ICCV 2017 — Grad-CAM | [arXiv:1610.02391](https://arxiv.org/abs/1610.02391) | Interpretability |
+| [13] | Rombach et al., CVPR 2022 — latent diffusion | [arXiv:2112.10752](https://arxiv.org/abs/2112.10752) | Diffusion stretch goal |
+| [14] | Abhishek, Jain & Hamarneh, 2024 — quality of Fitzpatrick17k | [arXiv:2401.14497](https://arxiv.org/abs/2401.14497) | Duplicates/label errors; F17k-C |
+
+Re-check author lists and page numbers in Google Scholar before the final report.
+
+---
+
+## 5. Environment setup (WSL2 + venv)
+
+1. On Windows: install the latest NVIDIA Game Ready/Studio driver (it provides CUDA to WSL2). Do **not** install a separate Linux NVIDIA driver inside WSL.
+2. In WSL2 (Ubuntu): confirm `nvidia-smi` shows the RTX 4060.
+3. Keep the repo and data **inside the WSL filesystem** (e.g., `~/projects/...`), not under `/mnt/c`, for much faster image loading.
+4. Create the environment:
+   ```bash
+   python3 -m venv .venv
+   ```
+   ```bash
+   source .venv/bin/activate
+   ```
+   Then install PyTorch with CUDA using the command generated at [pytorch.org/get-started](https://pytorch.org/get-started/locally/), followed by project packages. Versions are pinned in `requirements.txt` (written in B1).
+5. Smoke test: `python -c "import torch; print(torch.cuda.is_available())"` prints `True`.
+
+**8 GB VRAM tactics:** mixed precision (`torch.autocast`), batch size 16–32 with gradient accumulation, 224×224 inputs, ViT-S before ViT-B, cache frozen-backbone features for quick linear-probe runs.
+
+### Suggested repo layout (finalized in B1)
+```
+skin-tone-fairness/
+├── data/                # gitignored: raw images, DDI
+├── splits/              # committed CSVs: train/val/test with FST + label
+├── src/
+│   ├── data/            # download, verify, dataset classes, transforms
+│   ├── models/          # backbone + head builders
+│   ├── train.py         # one entry point, config-driven
+│   └── evaluate.py      # per-FST metrics, gap, bootstrap CIs
+├── configs/             # one YAML per experiment
+├── runs/                # gitignored: TensorBoard logs, checkpoints
+├── results/             # committed CSV summaries + figures
+├── demo/app.py          # minimal Streamlit app
+└── README.md
+```
+
+---
+
+## 6. Buckets
+
+Each bucket starts with a short plan for approval and ends at a checkpoint where you review the output and answer the drift check before we move on.
+
+| # | Bucket | Target dates | Output | Decision verified at checkpoint |
+|---|---|---|---|---|
+| B0 | Charter + decision log | Nov 24 | This document updated with charter, decision log and bucket list | Charter wording |
+| B1 | Repo skeleton + environment | Nov 24–25 | Repo layout, `requirements.txt`, `.gitignore`, GPU smoke-test script, README setup steps | Environment works on WSL (your run output); repo name |
+| B2 | Data pipeline | Nov 25–27 | F17k-C download/verify script, label mapping, split CSVs, split-statistics table, interim external-test set, DDI loader | **Training label**; split sizes per FST group |
+| B3 | Training + evaluation harness + baselines | Nov 27–30 | `train.py`, `evaluate.py` (per-FST ROC-AUC, gap, bootstrap CIs), ResNet-50 vs. DINOv2 ViT-S runs, **Figure: baseline gap** | **Backbone**; baseline gap is measurable |
+| B4 | Mitigations + ablation | Nov 30–Dec 3 | Color aug, balanced sampling, Group DRO; ablation table; **Figure: gap by method**; failed-run log | **Winning fix** by the DDI gap metric |
+| B5 | Explanations + minimal demo | Dec 3–4 | Grad-CAM figure (light vs. dark skin), minimal Streamlit page | Demo stays minimal |
+| B6 | Poster | Dec 4–8 | Poster sections mapped to the rubric, 5-minute script | Rubric coverage |
+| B7 | Final report | Dec 9–15 | IEEE report, 4–6 pages, ≥ 3 figures, code availability, member roles | Rubric coverage; repo made public |
+| — | Stretch (only if B1–B5 are done) | — | Diffusion-generated darker-skin images; ISIC pretraining; OOD warning | — |
+
+### Course deadlines inside the buckets
+- **Dec 2, 11:59 pm** — poster availability form (during B4; you are team captain)
+- **Dec 8, 5 pm** — poster to Canvas and Gathertown (end of B6)
+- **Dec 9** — poster presentation in Gathertown: 5 min talk + 5 min questions; log in 15 minutes early
+- **Dec 15, 11:59 pm** — final report PDF to Canvas (end of B7)
+
+Detailed task lists for each bucket are written in that bucket's plan, not here.
+
+---
+
+## 7. Experiments and figures
+
+### Experiment matrix
+| ID | Backbone | Mitigation | Bucket |
+|---|---|---|---|
+| E0 | ResNet-50 | None | B3 |
+| E1 | DINOv2 ViT-S/14 | None | B3 |
+| E2 | Chosen in B3 | Color augmentation | B4 |
+| E3 | Chosen in B3 | Balanced sampling | B4 |
+| E4 | Chosen in B3 | Group DRO | B4 |
+| E5 | Chosen in B3 | Best combination of E2–E4 (if time) | B4 |
+| S1 | Chosen in B3 | + diffusion images | Stretch |
+
+Each run reports overall balanced accuracy and ROC-AUC, per-FST-group ROC-AUC, the I–II vs. V–VI gap, and bootstrap 95% CIs, on the F17k-C test split and on DDI (or the interim external set).
+
+### Planned figures (report needs ≥ 3; poster needs one per graded section)
+| Figure | Rubric section | Bucket |
+|---|---|---|
+| 1. Example images across FST groups + baseline per-group ROC-AUC showing the gap | Background/Motivation | B3 |
+| 2. Pipeline diagram: F17k-C → splits → backbone + mitigation → evaluate on DDI | Experimentation/Model | B6 |
+| 3. Gap by method (E0–E5) on DDI, with CIs — **answers the core question** | Results | B4 |
+| 4. Grad-CAM examples on light and dark skin, correct and incorrect | Results / Discussion | B5 |
+
+---
+
+## 8. Risks and fallbacks
+
+| Risk | Fallback |
+|---|---|
+| DDI access delayed | Held-out F17k-C subset as interim external test (confirmed) |
+| Many dead F17k image URLs | Request the full image set from the authors; report final counts |
+| Out of memory on 8 GB | Mixed precision, smaller batch + accumulation, ViT-S, cached features |
+| No mitigation meets the winner rule | Report as a negative result with analysis (still meets the rubric) |
+| Few FST V–VI images → noisy metrics | Bootstrap CIs; avoid over-claiming small differences |
+| Running behind | Drop E5 and all stretch goals; the demo is the first thing cut |
+| Schedule slip: B1 not closed by Dec 1, poster due Dec 8 | Run the B1 check first thing on the desktop; compress B2–B4 (see CLAUDE.md "Next step"); drop E5, stretch goals and the demo first |
+
+---
+
+## 9. Rubric deliverables checklist
+
+- [ ] Proposal: team name submitted in the course Google Form ([forms.gle/uuRbUffwjwAFYtrs5](https://forms.gle/uuRbUffwjwAFYtrs5))
+- [ ] Proposal PDF submitted
+- [ ] Dec 2 — poster availability form (link TBC by course staff)
+- [ ] Dec 8 — poster on Canvas + Gathertown
+- [ ] Dec 9 — poster presentation
+- [ ] Dec 15 — final report PDF with public GitHub link
