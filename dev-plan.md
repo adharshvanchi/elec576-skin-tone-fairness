@@ -89,6 +89,7 @@
 | Nov 24 | `project-rubric.md` kept out of git (contains the Gathertown password; repo goes public Dec 15) | B1 planning |
 | Nov 24 | PyTorch installed from pytorch.org (CUDA build); exact versions recorded in `requirements-lock.txt` from the WSL install | B1 planning |
 | Dec 1 | **Workflow changed:** the Windows/WSL desktop (RTX 4060) now owns the project. The GitHub repo cloned on WSL is the source of truth; Claude Code runs on the desktop and is reached from the Mac or phone via Remote Control. The Mac copy is a read-only backup. Replaces the Nov 24 "write on Mac → push → run on WSL" workflow. | User decision |
+| Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open
 | Decision | Options | Decide at | Input needed |
@@ -244,6 +245,8 @@ Each run reports overall balanced accuracy and ROC-AUC, per-FST-group ROC-AUC, t
 | No mitigation meets the winner rule | Report as a negative result with analysis (still meets the rubric) |
 | Few FST V–VI images → noisy metrics | Bootstrap CIs; avoid over-claiming small differences |
 | Running behind | Drop E5 and all stretch goals; the demo is the first thing cut |
+| `project-rubric.md` (Gathertown password) was committed in `a1e47c6` and pushed; `.gitignore` was missing from the clone | Dec 1: `.gitignore` recreated, rubric untracked (local copy kept for review). **Before the repo goes public:** purge the file from git history (or publish a fresh-history repo) |
+| Rubric dates disagree (presentation Dec 9 vs. Dec 11/12; poster deadline shown as "2025") | Confirm with course staff; plan around Dec 8 poster / Dec 9 presentation until told otherwise |
 | Schedule slip: B1 not closed by Dec 1, poster due Dec 8 | Run the B1 check first thing on the desktop; compress B2–B4 (see CLAUDE.md "Next step"); drop E5, stretch goals and the demo first |
 
 ---

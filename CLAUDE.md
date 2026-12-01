@@ -19,11 +19,12 @@ Full charter, decision log, data and paper links: `dev-plan.md`. Submitted propo
 - **Never assume a decision**: interview the user about any choice not already in the decision log, and record each decision with its date and reason.
 - **No automatic commits.** Commit only when the user says so.
 - DDI images are under a no-redistribution agreement: they stay in `data/` (gitignored) and are never used for training, tuning or threshold selection.
-- `project-rubric.md` is gitignored (it contains a course password). It is not in this clone; the course rubric summary is in `dev-plan.md` §6 and §9.
+- `project-rubric.md` is kept **locally** in this clone for review and rubric checks, but is gitignored (it contains a course password). Never commit it or quote the password. It was accidentally committed in `a1e47c6` and pushed; it was untracked on Dec 1 and the history cleanup before the repo goes public is tracked in `dev-plan.md` §8.
+- Rubric inconsistencies to confirm with course staff: Step 2 says presentations are Dec 11/12 while the rest says Dec 9; the poster due date is written as "2025".
 
 ## Status (Dec 1)
 - B0 (charter) approved Nov 24.
-- B1 files written (README, .gitignore, requirements.txt, `scripts/check_env.py`, empty `src/` packages). `check_env.py` passed a CPU self-test on the Mac; **not yet run on the RTX 4060**.
+- B1 files written (README, requirements.txt, `scripts/check_env.py`, empty `src/` packages). `check_env.py` passed a CPU self-test on the Mac; **not yet run on the RTX 4060**.
 - DDI access requested; not yet confirmed granted.
 - Open decisions: training label (B2 checkpoint), backbone (B3 checkpoint).
 

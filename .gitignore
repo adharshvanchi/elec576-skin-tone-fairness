@@ -1,0 +1,27 @@
+# Course rubric: contains the Gathertown password. Kept locally for review, never committed.
+project-rubric.md
+
+# Data: raw images and DDI (no-redistribution agreement)
+data/
+
+# Training outputs
+runs/
+*.pt
+*.pth
+*.ckpt
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
