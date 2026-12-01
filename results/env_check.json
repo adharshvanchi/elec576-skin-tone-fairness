@@ -1,0 +1,72 @@
+{
+  "timestamp_utc": "2026-12-01T19:05:42+00:00",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "wsl": true,
+  "python": {
+    "version": "3.10.12",
+    "ok": true
+  },
+  "location": {
+    "repo_path": "/home/adharshv/projects/elec576-skin-tone-fairness",
+    "on_windows_mount": false,
+    "ok": true,
+    "note": ""
+  },
+  "disk": {
+    "free_gb": 982.6,
+    "min_gb": 20,
+    "ok": true
+  },
+  "torch": {
+    "torch": "2.14.1+cu130",
+    "cuda_build": "13.0",
+    "cuda_available": true,
+    "cudnn": 92400,
+    "gpu_name": "NVIDIA GeForce RTX 4060",
+    "gpu_memory_gb": 8.59,
+    "compute_capability": "8.9",
+    "bf16_supported": true,
+    "ok": true
+  },
+  "packages": {
+    "versions": {
+      "timm": "1.0.31",
+      "torchvision": "0.29.2+cu132",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "PIL": "12.3.0",
+      "yaml": "6.0.4",
+      "tqdm": "4.70.1",
+      "requests": "2.34.2",
+      "matplotlib": "3.10.9",
+      "tensorboard": "2.21.0"
+    },
+    "missing": [],
+    "ok": true
+  },
+  "benchmark": [
+    {
+      "backbone": "resnet50",
+      "timm_name": "resnet50",
+      "batch_size": 32,
+      "image_size": 224,
+      "params_millions": 23.5,
+      "sec_per_step": 0.0981,
+      "images_per_sec": 326.2,
+      "peak_memory_gb": 1.8,
+      "ok": true
+    },
+    {
+      "backbone": "dinov2_vit_s14",
+      "timm_name": "vit_small_patch14_dinov2",
+      "batch_size": 32,
+      "image_size": 224,
+      "params_millions": 21.6,
+      "sec_per_step": 0.0972,
+      "images_per_sec": 329.2,
+      "peak_memory_gb": 1.95,
+      "ok": true
+    }
+  ]
+}

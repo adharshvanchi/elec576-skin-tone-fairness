@@ -22,7 +22,7 @@ data/       raw images (gitignored)
 runs/       TensorBoard logs and checkpoints (gitignored)
 ```
 
-## Setup (Windows + WSL2, Ubuntu 24.04, NVIDIA GPU)
+## Setup (Windows + WSL2, Ubuntu 22.04+, Python 3.10+, NVIDIA GPU)
 
 1. **Windows:** install the latest NVIDIA driver. It provides CUDA inside WSL2; do not install a Linux NVIDIA driver inside WSL.
 2. **WSL:** confirm the GPU is visible:
@@ -36,7 +36,7 @@ runs/       TensorBoard logs and checkpoints (gitignored)
    ```bash
    git clone <your-repo-url> elec576-skin-tone-fairness && cd elec576-skin-tone-fairness
    ```
-4. **Create the virtual environment** (Ubuntu 24.04 may first need `sudo apt install python3-venv`):
+4. **Create the virtual environment** (Ubuntu may first need `sudo apt install python3-venv`). If your shell sets `PYTHONPATH` (e.g. ROS), run `unset PYTHONPATH` after activating so outside packages don't leak in:
    ```bash
    python3 -m venv .venv
    ```

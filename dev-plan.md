@@ -89,20 +89,23 @@
 | Nov 24 | `project-rubric.md` kept out of git (contains the Gathertown password; repo goes public Dec 15) | B1 planning |
 | Nov 24 | PyTorch installed from pytorch.org (CUDA build); exact versions recorded in `requirements-lock.txt` from the WSL install | B1 planning |
 | Dec 1 | **Workflow changed:** the Windows/WSL desktop (RTX 4060) now owns the project. The GitHub repo cloned on WSL is the source of truth; Claude Code runs on the desktop and is reached from the Mac or phone via Remote Control. The Mac copy is a read-only backup. Replaces the Nov 24 "write on Mac → push → run on WSL" workflow. | User decision |
+| Dec 1 | **Corrects Nov 24:** the desktop runs **Ubuntu 22.04 with Python 3.10.12**, not 24.04 / 3.12. Kept as is (code supports 3.10+; upgrading would cost time and risk the ROS setup on this machine) | B1 run on the desktop |
+| Dec 1 | ROS 2 Humble, sourced in `~/.bashrc`, sets `PYTHONPATH`; the project venv's `activate` script unsets it so ROS packages don't leak into the project or the lock file | B1 run on the desktop |
+| Dec 1 | **B1 closed.** torch 2.14.1+cu130 sees the RTX 4060. Batch 32, fp16 autocast, 224 px: ResNet-50 326 img/s, 1.8 GB peak; DINOv2 ViT-S/14 329 img/s, 1.95 GB; ViT-B/14 113 img/s, 4.4 GB, so ViT-B is a viable B3 candidate. Versions pinned in `requirements-lock.txt` | `results/env_check.json` |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open
 | Decision | Options | Decide at | Input needed |
 |---|---|---|---|
 | Training label | Binary malignant vs. not, or F17k 3-way (collapsed to binary for DDI) | B2 checkpoint | How F17k-C labels map to DDI's |
-| Backbone | ResNet-50, DINOv2 ViT-S/14 (ViT-B/14 only if it fits) | B3 checkpoint | Validation results + memory/speed on the 4060 |
+| Backbone | ResNet-50, DINOv2 ViT-S/14, ViT-B/14 (fits at batch 32: 4.4 GB) | B3 checkpoint | Validation results + memory/speed on the 4060 |
 | Diffusion model (stretch) | e.g., Stable Diffusion 1.5 / SDXL-Turbo | Only if starting the stretch | Fits in 8 GB? |
 
-### Status (Nov 24)
+### Status (Dec 1)
 - [x] DDI access requested (awaiting approval)
 - [x] B0 charter approved (Nov 24)
-- [ ] B1: repo files written (Nov 24); first commit made Dec 1; awaiting push, WSL clone and run of `scripts/check_env.py` on the desktop
-- [ ] Environment set up
+- [x] B1: repo files written (Nov 24); env check passed on the RTX 4060 (Dec 1)
+- [x] Environment set up (Dec 1)
 - [ ] F17k-C images downloaded
 
 ---
@@ -245,7 +248,7 @@ Each run reports overall balanced accuracy and ROC-AUC, per-FST-group ROC-AUC, t
 | No mitigation meets the winner rule | Report as a negative result with analysis (still meets the rubric) |
 | Few FST V–VI images → noisy metrics | Bootstrap CIs; avoid over-claiming small differences |
 | Running behind | Drop E5 and all stretch goals; the demo is the first thing cut |
-| `project-rubric.md` (Gathertown password) was committed in `a1e47c6` and pushed; `.gitignore` was missing from the clone | Dec 1: `.gitignore` recreated, rubric untracked (local copy kept for review). **Before the repo goes public:** purge the file from git history (or publish a fresh-history repo) |
+| `project-rubric.md` (Gathertown password) was committed in `a1e47c6` and pushed; `.gitignore` was missing from the clone | **Done Dec 1:** `.gitignore` recreated; rubric untracked (local copy kept for review), purged from all history and force-pushed. Optional before going public: ask GitHub Support to garbage-collect the old commits. The Mac backup must be re-cloned, never pushed from |
 | Rubric dates disagree (presentation Dec 9 vs. Dec 11/12; poster deadline shown as "2025") | Confirm with course staff; plan around Dec 8 poster / Dec 9 presentation until told otherwise |
 | Schedule slip: B1 not closed by Dec 1, poster due Dec 8 | Run the B1 check first thing on the desktop; compress B2–B4 (see CLAUDE.md "Next step"); drop E5, stretch goals and the demo first |
 
@@ -255,7 +258,7 @@ Each run reports overall balanced accuracy and ROC-AUC, per-FST-group ROC-AUC, t
 
 - [ ] Proposal: team name submitted in the course Google Form ([forms.gle/uuRbUffwjwAFYtrs5](https://forms.gle/uuRbUffwjwAFYtrs5))
 - [ ] Proposal PDF submitted
-- [ ] Dec 2 — poster availability form (link TBC by course staff)
+- [x] Dec 2 — poster availability form (submitted by Dec 1)
 - [ ] Dec 8 — poster on Canvas + Gathertown
 - [ ] Dec 9 — poster presentation
 - [ ] Dec 15 — final report PDF with public GitHub link
