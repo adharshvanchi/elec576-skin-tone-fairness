@@ -1,0 +1,886 @@
+image_id,relpath,diagnosis,label,label_name,fst,fst_group,fst_group_name,source,f17kc_partition
+0052eda5ef19c8cf004d72d4a5a7a2e3,li-pl_491/li-pl_f2_190_0052eda5.jpg,lichen planus,0,non-neoplastic,2,0,I-II,dermaamin,val
+008645fdf0de0e02e196cd639efe1441,pu-ps_53/pu-ps_f2_44_008645fd.jpg,pustular psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+00c67e6f49ebec99a9db8dc74064cbd3,ac-ke_175/ac-ke_f2_96_00c67e6f.jpg,actinic keratosis,2,malignant,2,0,I-II,dermaamin,val
+018023141989920b3b7e89223d90d8a0,er-mu_236/er-mu_f5_158_01802314.jpg,erythema multiforme,0,non-neoplastic,5,2,V-VI,dermaamin,val
+01d1e597bf5f33da0ee11b63b77c9b16,ps_653/ps_f2_102_01d1e597.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+01dcb2df48d5866d2a32db2ff2d91d60,ju-xa_149/ju-xa_f1_57_01dcb2df.jpg,juvenile xanthogranuloma,0,non-neoplastic,1,0,I-II,dermaamin,val
+01ed6482ab261012f398c19db7dfcc6c,ju-xa_149/ju-xa_f1_113_01ed6482.jpg,juvenile xanthogranuloma,0,non-neoplastic,1,0,I-II,dermaamin,val
+01edbc9474a518daa34f9ae9e2b35488,ic-vu_65/ic-vu_f2_22_01edbc94.jpg,ichthyosis vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+02b13fc1158bdb2c18c5cacc24cbfb3d,li-pl_491/li-pl_f5_145_02b13fc1.jpg,lichen planus,0,non-neoplastic,5,2,V-VI,dermaamin,val
+02cf3ed8e245eb520cce87fefbf5d574,ne-li_123/ne-li_f2_17_02cf3ed8.jpg,necrobiosis lipoidica,0,non-neoplastic,2,0,I-II,dermaamin,val
+02f11821915d67f20fb15a8e8b96c1d3,su-sp-me-ss_118/su-sp-me-ss_f6_115_02f11821.jpg,superficial spreading melanoma ssm,2,malignant,6,2,V-VI,dermaamin,val
+03238c6e0b3e80fe0971889690bdec9e,in-pi_102/in-pi_f1_35_03238c6e.jpg,incontinentia pigmenti,0,non-neoplastic,1,0,I-II,dermaamin,val
+0376a6f51c123bf0f52c57f3f834afce,ac-vu_335/ac-vu_f2_142_0376a6f5.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+039524bc942c488bb1571ab0eb85a50b,my-fu_182/my-fu_f1_41_039524bc.jpg,mycosis fungoides,2,malignant,1,0,I-II,dermaamin,val
+03fa6b46375e432cbf6a5c80ec39fcc6,te_126/te_f1_25_03fa6b46.jpg,telangiectases,1,benign,1,0,I-II,dermaamin,val
+03fe94059c52793d670b76ad907dd9e8,pa-co-re_150/pa-co-re_f4_54_03fe9405.jpg,papilomatosis confluentes and reticulate,0,non-neoplastic,4,1,III-IV,dermaamin,val
+040f078b30c4605989c963304fbaa3da,lu-er_410/lu-er_f2_267_040f078b.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+0451f0cb80a0730d76c39e9304e22533,dr-in-pi-ch_71/dr-in-pi-ch_f3_47_0451f0cb.jpg,drug induced pigmentary changes,0,non-neoplastic,3,1,III-IV,dermaamin,val
+045465b6f4dacbe304d189889cd9ad1b,ps_653/ps_f2_513_045465b6.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+04619369ecec27c92b5f782adfd21b05,su-sp-me-ss_118/su-sp-me-ss_f2_50_04619369.jpg,superficial spreading melanoma ssm,2,malignant,2,0,I-II,dermaamin,val
+04c8520731f7cbfd0df753e8a488d071,sa_349/sa_f1_117_04c85207.jpg,sarcoidosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+04d58fcaf8cf916ee1fe91b3b8cc6971,ju-xa_149/ju-xa_f1_65_04d58fca.jpg,juvenile xanthogranuloma,0,non-neoplastic,1,0,I-II,dermaamin,val
+04e8c9f72761f00075f2f70459d7027f,lu-er_410/lu-er_f1_1_04e8c9f7.jpg,lupus erythematosus,0,non-neoplastic,1,0,I-II,dermaamin,val
+0538c14b1dbc98e893372d3e132dfdbe,ac-vu_335/ac-vu_f2_264_0538c14b.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+05674d1779c0ce3c8d50381368402915,ur_151/ur_f3_18_05674d17.jpg,urticaria,0,non-neoplastic,3,1,III-IV,dermaamin,val
+0590f1a19ff469e124ff77adc03b1dc9,po_127/po_f4_72_0590f1a1.jpg,porphyria,0,non-neoplastic,4,1,III-IV,dermaamin,val
+06ba85a99cf630d83696a18fd35f8333,al-co-de_430/al-co-de_f1_182_06ba85a9.jpg,allergic contact dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+0711ff3572d17888d558526434bff363,li-pl_491/li-pl_f2_83_0711ff35.jpg,lichen planus,0,non-neoplastic,2,0,I-II,dermaamin,val
+081c6550adc0e5e69f00d7dc9d4459cf,demy_151/demy_f3_37_081c6550.jpg,dermatomyositis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+08cd3c695cd2f4d1470f3c6591d1a5ba,er-mu_236/er-mu_f1_26_08cd3c69.jpg,erythema multiforme,0,non-neoplastic,1,0,I-II,dermaamin,val
+095bf3c00dc31b399a391713126fa32d,ne-de_361/ne-de_f1_130_095bf3c0.jpg,neutrophilic dermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+09df23048c17d2d5d298ea991a762a7b,ba-ce-ca_468/ba-ce-ca_f2_173_09df2304.jpg,basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+0a678de84730327f0f9d8601d476b62c,sa_349/sa_f2_126_0a678de8.jpg,sarcoidosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+0ad14c7332fa12a27362597b1e0ecd85,lu-er_410/lu-er_f1_23_0ad14c73.jpg,lupus erythematosus,0,non-neoplastic,1,0,I-II,dermaamin,val
+0b008499a165d7d0b5fd92218a7af035,ac-vu_335/ac-vu_f1_186_0b008499.jpg,acne vulgaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+0b0d9c976b4c9244b5a69f9f5dd850b7,er-el-di_55/er-el-di_f2_6_0b0d9c97.jpg,erythema elevatum diutinum,0,non-neoplastic,2,0,I-II,dermaamin,val
+0b40c010e442d29b496fa8368746b02a,ti-bi_73/ti-bi_f2_65_0b40c010.jpg,tick bite,0,non-neoplastic,2,0,I-II,dermaamin,val
+0b53f0be6e1d471687226ed4890a5108,ac-vu_335/ac-vu_f2_330_0b53f0be.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+0b662ecf4396cf4ffa4be4cc7dcc37f3,lu-su_111/lu-su_f2_42_0b662ecf.jpg,lupus subacute,0,non-neoplastic,2,0,I-II,dermaamin,val
+0bb99b2f270898d179c9fba809e15b41,ac-ke_175/ac-ke_f3_24_0bb99b2f.jpg,actinic keratosis,2,malignant,3,1,III-IV,dermaamin,val
+0c11b495bf66dde6233c6b2a8d517a28,sa_349/sa_f1_242_0c11b495.jpg,sarcoidosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+0c1362716817d36a2f2828708c2a652d,pi-ro_193/pi-ro_f4_81_0c136271.jpg,pityriasis rosea,0,non-neoplastic,4,1,III-IV,dermaamin,val
+0c429ddf658b46fa7da1d6a7280064b6,dr-er_200/dr-er_f2_43_0c429ddf.jpg,drug eruption,0,non-neoplastic,2,0,I-II,dermaamin,val
+0c6a824b16d4204c3b8011d0ef281996,po_127/po_f1_13_0c6a824b.jpg,porphyria,0,non-neoplastic,1,0,I-II,dermaamin,val
+0c86c8cd5cb0f89b4aa51e7614845f85,sa_349/sa_f1_7_0c86c8cd.jpg,sarcoidosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+0c8dfe7893bfc48d479f2e43edc802df,hi_90/hi_f2_37_0c8dfe78.jpg,hidradenitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+0d4edb57b4e6ed930aa39b463dba0f60,pu-ps_53/pu-ps_f6_28_0d4edb57.jpg,pustular psoriasis,0,non-neoplastic,6,2,V-VI,dermaamin,val
+0d609c5470b002d1c363419b202cab04,al-co-de_430/al-co-de_f2_72_0d609c54.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+0d7c7bd5304554919e0179209ef6f1bf,ke_156/ke_f2_100_0d7c7bd5.jpg,keloid,0,non-neoplastic,2,0,I-II,dermaamin,val
+0d8a84652ff8cb27860dc636729634e3,ac-au-bu-di-ge_67/ac-au-bu-di-ge_f1_13_0d8a8465.jpg,acquired autoimmune bullous diseaseherpes gestationis,0,non-neoplastic,1,0,I-II,dermaamin,val
+0d90cd2b2bf339a587dd7072372ff186,tu-sc_141/tu-sc_f4_89_0d90cd2b.jpg,tuberous sclerosis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+0dcfc4837653bd16c477ee7c6cf89e67,da-di_153/da-di_f1_12_0dcfc483.jpg,dariers disease,0,non-neoplastic,1,0,I-II,dermaamin,val
+0eea95f33aa97fec0d44afde061d5595,sq-ce-ca_581/sq-ce-ca_f1_14_0eea95f3.jpg,squamous cell carcinoma,2,malignant,1,0,I-II,dermaamin,val
+0ef0d6fa3124b76205a8d514b22fafaa,ba-ce-ca_468/ba-ce-ca_f3_21_0ef0d6fa.jpg,basal cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+0fcd867dae8b65d039a1fbde9533b58d,dy-ec_83/dy-ec_f3_26_0fcd867d.jpg,dyshidrotic eczema,0,non-neoplastic,3,1,III-IV,dermaamin,val
+0feb3ce6832c79f3b0b739b08af04136,ph_348/ph_f3_125_0feb3ce6.jpg,photodermatoses,0,non-neoplastic,3,1,III-IV,dermaamin,val
+0ff013316ad0b4773d6cf28fd453e817,al-co-de_430/al-co-de_f4_271_0ff01331.jpg,allergic contact dermatitis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+100aecaaac433ac3b9d08869e29a5c73,ec_204/ec_f2_55_100aecaa.jpg,eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+104307ae141dfc323ec17f8b2a8c99b1,er-no_81/er-no_f1_20_104307ae.jpg,erythema nodosum,0,non-neoplastic,1,0,I-II,dermaamin,val
+10875c6d5e9d32bbecde83124d90a131,ka-sa_156/ka-sa_f2_96_10875c6d.jpg,kaposi sarcoma,2,malignant,2,0,I-II,dermaamin,val
+114cc7cf0f43bad054a482e2b205d2d1,gr-an_211/gr-an_f3_105_114cc7cf.jpg,granuloma annulare,0,non-neoplastic,3,1,III-IV,dermaamin,val
+12146947385abd11bfdb903fd306223c,ps_653/ps_f2_375_12146947.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+12b43527060343247fd614f1c7f37c3e,al-co-de_430/al-co-de_f2_61_12b43527.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+13076d6d616e2a8a9f4d8638752d8207,ne-ex_73/ne-ex_f2_13_13076d6d.jpg,neurotic excoriations,0,non-neoplastic,2,0,I-II,dermaamin,val
+1323cbd6ca0833ff55b6ecad90dc828b,ly_100/ly_f2_64_1323cbd6.jpg,lymphangioma,1,benign,2,0,I-II,dermaamin,val
+137283e695fe68dface4d9eabb6d4086,te_126/te_f2_12_137283e6.jpg,telangiectases,1,benign,2,0,I-II,dermaamin,val
+13a088dc67bcac69cc319399e7b5d6d7,ps_653/ps_f4_356_13a088dc.jpg,psoriasis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+13a401b5016c7330a4c9622cf9b0414b,ju-xa_149/ju-xa_f1_58_13a401b5.jpg,juvenile xanthogranuloma,0,non-neoplastic,1,0,I-II,dermaamin,val
+13d103bc4193b549663f4ffc3c90a9f8,fi-er_125/fi-er_f1_23_13d103bc.jpg,fixed eruptions,0,non-neoplastic,1,0,I-II,dermaamin,val
+145e13a479f0c026fcb0630d2f9d47b8,py-gr_113/py-gr_f1_63_145e13a4.jpg,pyogenic granuloma,1,benign,1,0,I-II,dermaamin,val
+146ca0fc138bf08b35245f4abfed41a1,ro_102/ro_f1_50_146ca0fc.jpg,rosacea,0,non-neoplastic,1,0,I-II,dermaamin,val
+14e89dbb46afb4cc02e4bb3e2aaaa735,sa_349/sa_f5_182_14e89dbb.jpg,sarcoidosis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+1538e8759fe6458c392e75e7d1ccfeae,scab_339/scab_f2_116_1538e875.jpg,scabies,0,non-neoplastic,2,0,I-II,dermaamin,val
+1553c01f7e72e72eae2ab9c91460d1e9,in-pi_102/in-pi_f1_25_1553c01f.jpg,incontinentia pigmenti,0,non-neoplastic,1,0,I-II,dermaamin,val
+1579aca08744581c3682acb480066c4c,st_67/st_f1_53_1579aca0.jpg,striae,0,non-neoplastic,1,0,I-II,dermaamin,val
+15e4e61777fdee377d7a930c224939d0,sq-ce-ca_581/sq-ce-ca_f3_66_15e4e617.jpg,squamous cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+164f56e884fcd6f555aba82e2f2f9fcd,ps_653/ps_f1_546_164f56e8.jpg,psoriasis,0,non-neoplastic,1,0,I-II,dermaamin,val
+168829ab4172ffd46c387c7473283f7d,al-co-de_430/al-co-de_f1_256_168829ab.jpg,allergic contact dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+1699ebcab2744039385ca91482fb4364,po-mi_78/po-mi_f2_20_1699ebca.jpg,porokeratosis of mibelli,1,benign,2,0,I-II,dermaamin,val
+16b8f543987fd7f15139f36114a238d5,su-sp-me-ss_118/su-sp-me-ss_f1_76_16b8f543.jpg,superficial spreading melanoma ssm,2,malignant,1,0,I-II,dermaamin,val
+174fb8c4109f3261b1f9d50087b97684,lu-er_410/lu-er_f2_148_174fb8c4.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+176892dfc10eabf4ad8b1f50ec5df7e5,demy_151/demy_f5_95_176892df.jpg,dermatomyositis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+17cb985a6f95779c34fecb3488d75a62,scde_309/scde_f5_35_17cb985a.jpg,scleroderma,0,non-neoplastic,5,2,V-VI,dermaamin,val
+17cecbba749f6e77f326f5295bfdf0a5,dr-er_200/dr-er_f3_162_17cecbba.jpg,drug eruption,0,non-neoplastic,3,1,III-IV,dermaamin,val
+186240638de7f1c3cc66e576e49cef89,pi-li-ch_73/pi-li-ch_f4_18_18624063.jpg,pityriasis lichenoides chronica,0,non-neoplastic,4,1,III-IV,dermaamin,val
+19567ac45a444165c679806001d07c59,dr-in-pi-ch_71/dr-in-pi-ch_f3_7_19567ac4.jpg,drug induced pigmentary changes,0,non-neoplastic,3,1,III-IV,dermaamin,val
+19e54d616e1a466c85e7f0ad1f2a8fad,ph_348/ph_f4_283_19e54d61.jpg,photodermatoses,0,non-neoplastic,4,1,III-IV,dermaamin,val
+1a63bffa80b78fa0cbfd0ae6120acc96,pi-cy_93/pi-cy_f1_34_1a63bffa.jpg,pilar cyst,1,benign,1,0,I-II,dermaamin,val
+1a74229f50413b8ec98bb3d0c5f2189e,ch_106/ch_f5_45_1a74229f.jpg,cheilitis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+1a9620e330df8bb3345abd67ceccec82,ur_151/ur_f3_113_1a9620e3.jpg,urticaria,0,non-neoplastic,3,1,III-IV,dermaamin,val
+1a9e904ebc92a8322d12a24a79b02b61,sq-ce-ca_581/sq-ce-ca_f4_341_1a9e904e.jpg,squamous cell carcinoma,2,malignant,4,1,III-IV,dermaamin,val
+1b5d5e66b652918cc078dba0deca7aa5,ch_106/ch_f2_36_1b5d5e66.jpg,cheilitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+1b7de0668045b44af1fdc224136c9535,scde_309/scde_f3_223_1b7de066.jpg,scleroderma,0,non-neoplastic,3,1,III-IV,dermaamin,val
+1ba8bd2343d0ef9cea1b621d5ca310a5,lu-su_111/lu-su_f1_21_1ba8bd23.jpg,lupus subacute,0,non-neoplastic,1,0,I-II,dermaamin,val
+1bd165cc867997bc37feb55cb1f988c2,dy-ec_83/dy-ec_f4_37_1bd165cc.jpg,dyshidrotic eczema,0,non-neoplastic,4,1,III-IV,dermaamin,val
+1bec7e2e587c13adb6887df1bd705a43,ec_204/ec_f4_133_1bec7e2e.jpg,eczema,0,non-neoplastic,4,1,III-IV,dermaamin,val
+1c01c53e7e74a6fd53fa77f48277593c,al-co-de_430/al-co-de_f1_42_1c01c53e.jpg,allergic contact dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+1cd2fab6e4f31a279f3c34eb102ad0cc,ch_106/ch_f4_39_1cd2fab6.jpg,cheilitis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+1d4216cd739228127f701b1cf9ca6b30,er-no_81/er-no_f2_35_1d4216cd.jpg,erythema nodosum,0,non-neoplastic,2,0,I-II,dermaamin,val
+1df787d9f15447f3cdf5f5bd98059bcf,li-pl_491/li-pl_f1_243_1df787d9.jpg,lichen planus,0,non-neoplastic,1,0,I-II,dermaamin,val
+1e1e9743991dfd98098bad71263ff00d,pa_59/pa_f3_23_1e1e9743.jpg,paronychia,0,non-neoplastic,3,1,III-IV,dermaamin,val
+1ed6aae0dfd02537f8766b57d8fd950e,er-an-ce_88/er-an-ce_f2_42_1ed6aae0.jpg,erythema annulare centrifigum,0,non-neoplastic,2,0,I-II,dermaamin,val
+1f16657e4ee6215c8d59e9c4553011ec,be-ne_63/be-ne_f3_26_1f16657e.jpg,becker nevus,1,benign,3,1,III-IV,dermaamin,val
+1f21f3e2b2c4f375815adb017bfa6dd5,nefi_189/nefi_f3_49_1f21f3e2.jpg,neurofibromatosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+1f38d003c693895e84f419e3c185d212,mi_112/mi_f2_8_1f38d003.jpg,milia,1,benign,2,0,I-II,dermaamin,val
+1f86593be7ade70623c093be3b87919b,py-gr_113/py-gr_f2_45_1f86593b.jpg,pyogenic granuloma,1,benign,2,0,I-II,dermaamin,val
+1f8ce7c9eee7929c5f18fa64134f0551,ba-ce-ca_468/ba-ce-ca_f2_128_1f8ce7c9.jpg,basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+1fa986e2797f83898bb39415db1ee064,ne-de_361/ne-de_f2_134_1fa986e2.jpg,neutrophilic dermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+1fc4cc2b5f4d2e53b2a4d12b611db575,ne-in_260/ne-in_f4_16_1fc4cc2b.jpg,nematode infection,0,non-neoplastic,4,1,III-IV,dermaamin,val
+1fd09395be5fa35b90b182da3972c7e5,ly-di_129/ly-di_f2_51_1fd09395.jpg,lyme disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+1ffcc8cd9825701a1519cfe632e7502b,er-mu_236/er-mu_f2_36_1ffcc8cd.jpg,erythema multiforme,0,non-neoplastic,2,0,I-II,dermaamin,val
+204f57f5c4dd76c0841f106da6993d53,ac-vu_335/ac-vu_f1_1_204f57f5.jpg,acne vulgaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+206be927bc9030c8608c2ded1df534cb,so-cy-ba-ce-ca_66/so-cy-ba-ce-ca_f1_62_206be927.jpg,solid cystic basal cell carcinoma,2,malignant,1,0,I-II,dermaamin,val
+206d0064fc581c839877a42fe3b4679d,dr-er_200/dr-er_f2_158_206d0064.jpg,drug eruption,0,non-neoplastic,2,0,I-II,dermaamin,val
+20f4aab1a014bc3c9b59bf0a36606800,py-gr_113/py-gr_f1_41_20f4aab1.jpg,pyogenic granuloma,1,benign,1,0,I-II,dermaamin,val
+20fa1e49372b9f495b9d7117f4f2d3bc,ep-ne_91/ep-ne_f2_55_20fa1e49.jpg,epidermal nevus,1,benign,2,0,I-II,dermaamin,val
+213877be1a20cbc68975c1e43644f1d9,ke_156/ke_f3_3_213877be.jpg,keloid,0,non-neoplastic,3,1,III-IV,dermaamin,val
+222f1b057b0f6a0575a2b9257e9470e1,ch_106/ch_f2_62_222f1b05.jpg,cheilitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+22af984a7ffb239c451ffea0e5f47b07,ti-bi_73/ti-bi_f2_43_22af984a.jpg,tick bite,0,non-neoplastic,2,0,I-II,dermaamin,val
+22fabbd3256ff31e8b77fcbdb744d5b7,lu-er_410/lu-er_f2_257_22fabbd3.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+231bcd048d1a3b661a633f58dddae3da,ke-pi_78/ke-pi_f1_47_231bcd04.jpg,keratosis pilaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+236f35edbdfae6a53a3967f2f589666d,ac-ni_92/ac-ni_f5_65_236f35ed.jpg,acanthosis nigricans,0,non-neoplastic,5,2,V-VI,dermaamin,val
+245748cdc16cd75c81615f233f69d3fe,ps_653/ps_f6_485_245748cd.jpg,psoriasis,0,non-neoplastic,6,2,V-VI,dermaamin,val
+248f9241c4e76abbf049ba8b06e968ff,ma-me_111/ma-me_f2_108_248f9241.jpg,malignant melanoma,2,malignant,2,0,I-II,dermaamin,val
+24994267d61c6f7c3448b86ae37f02b5,gr-an_211/gr-an_f4_98_24994267.jpg,granuloma annulare,0,non-neoplastic,4,1,III-IV,dermaamin,val
+253e57b1690c61f2d641cb129fdb68bf,li-pl_491/li-pl_f1_51_253e57b1.jpg,lichen planus,0,non-neoplastic,1,0,I-II,dermaamin,val
+25552e71d20cc1cd56e454a7e1283b0d,su-da-sk_66/su-da-sk_f6_52_25552e71.jpg,sun damaged skin,0,non-neoplastic,6,2,V-VI,dermaamin,val
+26ac8d279302975f823cc24c60040aa5,ec_204/ec_f3_70_26ac8d27.jpg,eczema,0,non-neoplastic,3,1,III-IV,dermaamin,val
+26af5b2e732828f7155a547f50b329e7,st-jo-sy_113/st-jo-sy_f3_76_26af5b2e.jpg,stevens johnson syndrome,0,non-neoplastic,3,1,III-IV,dermaamin,val
+274c0a9b9a84d70845fd5a22d63c6bd2,ps_653/ps_f1_237_274c0a9b.jpg,psoriasis,0,non-neoplastic,1,0,I-II,dermaamin,val
+2758b5c34a69934352fd535a0ee732fa,lu-er_410/lu-er_f6_194_2758b5c3.jpg,lupus erythematosus,0,non-neoplastic,6,2,V-VI,dermaamin,val
+276caa3a65116ebc056dea160c74c037,st-jo-sy_113/st-jo-sy_f2_112_276caa3a.jpg,stevens johnson syndrome,0,non-neoplastic,2,0,I-II,dermaamin,val
+27b90df80041990f4aa15c5d0b1c5746,ac_183/ac_f3_49_27b90df8.jpg,acne,0,non-neoplastic,3,1,III-IV,dermaamin,val
+27eaf3068a3016213f3fa0deebdeeb15,scde_309/scde_f2_208_27eaf306.jpg,scleroderma,0,non-neoplastic,2,0,I-II,dermaamin,val
+28209338ca3b7687ebd8a4bf7da3a5a0,demy_151/demy_f5_109_28209338.jpg,dermatomyositis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+284ceebecfb03f01a65f589774b089cb,pa-co-re_150/pa-co-re_f2_12_284ceebe.jpg,papilomatosis confluentes and reticulate,0,non-neoplastic,2,0,I-II,dermaamin,val
+28f22f0f974fb3eb3b3fae51d94301e2,ps_653/ps_f3_170_28f22f0f.jpg,psoriasis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+2950ddae19d6fa7dcb9a1ac3a392d2e4,li-re_60/li-re_f1_41_2950ddae.jpg,livedo reticularis,0,non-neoplastic,1,0,I-II,dermaamin,val
+29786e7449473a7b1c13f45dcf593c16,st-jo-sy_113/st-jo-sy_f2_84_29786e74.jpg,stevens johnson syndrome,0,non-neoplastic,2,0,I-II,dermaamin,val
+29bbe8fb2e25ea0c843cae2c26cf6b16,fi-er_125/fi-er_f2_91_29bbe8fb.jpg,fixed eruptions,0,non-neoplastic,2,0,I-II,dermaamin,val
+2a10c3a61da65ed775ea0e5b7c767472,ba-ce-ca-mo_62/ba-ce-ca-mo_f1_56_2a10c3a6.jpg,basal cell carcinoma morpheiform,2,malignant,1,0,I-II,dermaamin,val
+2a836240afe2b5b76ce6a372b9eb4256,gr-an_211/gr-an_f4_61_2a836240.jpg,granuloma annulare,0,non-neoplastic,4,1,III-IV,dermaamin,val
+2b1d6c4f83524d2e9a0047053986b6a3,sq-ce-ca_581/sq-ce-ca_f2_82_2b1d6c4f.jpg,squamous cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+2b2db13f2ec74d3c4ee5775300e9b782,ke_156/ke_f5_72_2b2db13f.jpg,keloid,0,non-neoplastic,5,2,V-VI,dermaamin,val
+2b37976a80b2374b8d90b550be0eebef,ne-se-ja_95/ne-se-ja_f2_26_2b37976a.jpg,nevus sebaceous of jadassohn,1,benign,2,0,I-II,dermaamin,val
+2bad4c856e10e29dcb76b7e1ad11ec51,ac-ke_175/ac-ke_f5_35_2bad4c85.jpg,actinic keratosis,2,malignant,5,2,V-VI,dermaamin,val
+2bb018c0b1f7737a1b7eeffe914dc2a7,pi-ru-pi_278/pi-ru-pi_f1_4_2bb018c0.jpg,pityriasis rubra pilaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+2c25d2b8dae38c1bd936119f31d7474a,st-jo-sy_113/st-jo-sy_f1_103_2c25d2b8.jpg,stevens johnson syndrome,0,non-neoplastic,1,0,I-II,dermaamin,val
+2c68d7ea88c433c54df933e717dead81,sa_349/sa_f5_142_2c68d7ea.jpg,sarcoidosis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+2c80528309aa066a38f56cb560565fa9,ne-ne_86/ne-ne_f1_45_2c805283.jpg,nevocytic nevus,1,benign,1,0,I-II,dermaamin,val
+2c88133e38ba53c6acfc22a5532a5176,ec_204/ec_f2_18_2c88133e.jpg,eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+2c958c87442efd8c6c458e97bb4bdd66,scde_309/scde_f5_151_2c958c87.jpg,scleroderma,0,non-neoplastic,5,2,V-VI,dermaamin,val
+2cd328777af9ee59c90b18bec2be72e3,fo_342/fo_f2_95_2cd32877.jpg,folliculitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+2cdfcaa72a1d1af064587761574d7373,scde_309/scde_f5_251_2cdfcaa7.jpg,scleroderma,0,non-neoplastic,5,2,V-VI,dermaamin,val
+2d5756cf932cc19e2e45d3c953a9b8ce,su-da-sk_66/su-da-sk_f1_9_2d5756cf.jpg,sun damaged skin,0,non-neoplastic,1,0,I-II,dermaamin,val
+2dbfc6540b0d64717537cb5ec3cfbc11,ac-vu_335/ac-vu_f4_252_2dbfc654.jpg,acne vulgaris,0,non-neoplastic,4,1,III-IV,dermaamin,val
+2dd9b408e01e715ddd3d272d3465261f,pi-li-ch_73/pi-li-ch_f4_0_2dd9b408.jpg,pityriasis lichenoides chronica,0,non-neoplastic,4,1,III-IV,dermaamin,val
+2dde520367328e9ca2433a16ae82ed4a,ly_100/ly_f4_87_2dde5203.jpg,lymphangioma,1,benign,4,1,III-IV,dermaamin,val
+2e048fd5a7c53c8d731cb4ec4cf1b85d,ac-vu_335/ac-vu_f2_291_2e048fd5.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+2e08ed2c32250bc6ffcf147800d01f13,da-di_153/da-di_f2_52_2e08ed2c.jpg,dariers disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+2e41853e22c64ee93285586266b39727,er-mu_236/er-mu_f2_23_2e41853e.jpg,erythema multiforme,0,non-neoplastic,2,0,I-II,dermaamin,val
+2e8921cf66080b3660114953a066b93e,se-de_126/se-de_f2_8_2e8921cf.jpg,seborrheic dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+2e8d80b36e871b1ff2b0b9ef8c8532f8,ec_204/ec_f2_172_2e8d80b3.jpg,eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+2f127e14c3834c229c6e996e5cfe1e78,ph_348/ph_f2_127_2f127e14.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+2f699c06c888c07b0853c11a35513bff,ne-se-ja_95/ne-se-ja_f3_89_2f699c06.jpg,nevus sebaceous of jadassohn,1,benign,3,1,III-IV,dermaamin,val
+2ff6183a1274e9d361eed05fb88eff3d,ph_348/ph_f3_177_2ff6183a.jpg,photodermatoses,0,non-neoplastic,3,1,III-IV,dermaamin,val
+3060664dbb08bb84a14ffe3f63c6f17c,eh-da-sy_127/eh-da-sy_f4_53_3060664d.jpg,ehlers danlos syndrome,0,non-neoplastic,4,1,III-IV,dermaamin,val
+30a817e5bf830f1f531e7848713b208f,ps_653/ps_f5_213_30a817e5.jpg,psoriasis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+30eddb4d034991652db156f7ddbe9a6d,ma-me_111/ma-me_f2_30_30eddb4d.jpg,malignant melanoma,2,malignant,2,0,I-II,dermaamin,val
+3120a03a73c3806bf9e198e242919195,ac-ke_175/ac-ke_f2_125_3120a03a.jpg,actinic keratosis,2,malignant,2,0,I-II,dermaamin,val
+317eb01d1b031c60b1ae3797beaa941b,ps_653/ps_f1_174_317eb01d.jpg,psoriasis,0,non-neoplastic,1,0,I-II,dermaamin,val
+318e831fe6c9914f46562225cb05a826,st-jo-sy_113/st-jo-sy_f2_99_318e831f.jpg,stevens johnson syndrome,0,non-neoplastic,2,0,I-II,dermaamin,val
+31d8ba6f0c4ee14ae2931cdd2695cab8,po-mi_78/po-mi_f4_39_31d8ba6f.jpg,porokeratosis of mibelli,1,benign,4,1,III-IV,dermaamin,val
+3235d994a0daba4be310565037080f56,fo_342/fo_f1_195_3235d994.jpg,folliculitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+3246a6aae6775dac15174978cd3b22b1,pi-ro_193/pi-ro_f2_94_3246a6aa.jpg,pityriasis rosea,0,non-neoplastic,2,0,I-II,dermaamin,val
+32dc52b5114e1aac6dab9fca50a6746a,su-sp-me-ss_118/su-sp-me-ss_f2_60_32dc52b5.jpg,superficial spreading melanoma ssm,2,malignant,2,0,I-II,dermaamin,val
+32e185d203f0e6b8b0c759fa7e9ce627,ac-ke_175/ac-ke_f2_38_32e185d2.jpg,actinic keratosis,2,malignant,2,0,I-II,dermaamin,val
+33a22fb359b9dcd50773932c9b67b59b,li-re_60/li-re_f2_51_33a22fb3.jpg,livedo reticularis,0,non-neoplastic,2,0,I-II,dermaamin,val
+33df7010afc0c9b9e660114abc46dfa4,le-ma_83/le-ma_f4_24_33df7010.jpg,lentigo maligna,2,malignant,4,1,III-IV,dermaamin,val
+33f62f3cb56174ec67c2cd9eda777c65,ne-de_361/ne-de_f1_189_33f62f3c.jpg,neutrophilic dermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+345176d426bf4c5ec60ea36e0d0a3789,pe-de_61/pe-de_f1_4_345176d4.jpg,perioral dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+345ae29f521533d98c5b82be6cd8c7b2,la-ce-hi_60/la-ce-hi_f3_31_345ae29f.jpg,langerhans cell histiocytosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+3486bb9f5a4ad3006519845196bca697,ba-ce-ca_468/ba-ce-ca_f4_66_3486bb9f.jpg,basal cell carcinoma,2,malignant,4,1,III-IV,dermaamin,val
+34a79077e7da340767536e67f8a84aca,da-di_153/da-di_f1_35_34a79077.jpg,dariers disease,0,non-neoplastic,1,0,I-II,dermaamin,val
+354c8b92e7ef135b0eb40e8d196a7bdb,nefi_189/nefi_f2_75_354c8b92.jpg,neurofibromatosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+35b506ea26090c7d850f256a1a776ebe,po_127/po_f1_112_35b506ea.jpg,porphyria,0,non-neoplastic,1,0,I-II,dermaamin,val
+367a54134237f20d04af184384b4ddb4,ne-li_123/ne-li_f3_23_367a5413.jpg,necrobiosis lipoidica,0,non-neoplastic,3,1,III-IV,dermaamin,val
+36c389cbfb82b07a772e0a4f7b13cc19,dr-er_200/dr-er_f1_2_36c389cb.jpg,drug eruption,0,non-neoplastic,1,0,I-II,dermaamin,val
+371a57ab626b8717dd5e9755a3c2849a,ph_348/ph_f1_285_371a57ab.jpg,photodermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+375d442424a9d97c9eb00d4717602897,defi_79/defi_f2_63_375d4424.jpg,dermatofibroma,1,benign,2,0,I-II,dermaamin,val
+375fb0b667a132850089bb99ab896972,ba-ce-ca_468/ba-ce-ca_f1_168_375fb0b6.jpg,basal cell carcinoma,2,malignant,1,0,I-II,dermaamin,val
+37ff22f7009280bfa3111c7641cf84a4,ke-pi_78/ke-pi_f2_9_37ff22f7.jpg,keratosis pilaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+380ae9b2f4a17914a656eadc0a255223,al-co-de_430/al-co-de_f2_57_380ae9b2.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+38b19f575d5e46c94b5549e19fd48c9e,na-co_73/na-co_f4_25_38b19f57.jpg,naevus comedonicus,1,benign,4,1,III-IV,dermaamin,val
+38cf78f7352db44a27e08a87beb4a04a,li-pl_491/li-pl_f3_176_38cf78f7.jpg,lichen planus,0,non-neoplastic,3,1,III-IV,dermaamin,val
+38fc173178b2b53c8c2603280fe3ecd7,ne-li_123/ne-li_f3_45_38fc1731.jpg,necrobiosis lipoidica,0,non-neoplastic,3,1,III-IV,dermaamin,val
+3914509b12782a56c4f6eee4ad3e1b95,sa_349/sa_f3_38_3914509b.jpg,sarcoidosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+39364387042762fe0825eb899cd289e3,sa_349/sa_f5_265_39364387.jpg,sarcoidosis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+3947c54947fe664318cfa6acd90cc023,dy-ec_83/dy-ec_f2_17_3947c549.jpg,dyshidrotic eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+3a212feefc29b81990608ecc9f59053c,ne-de_361/ne-de_f3_98_3a212fee.jpg,neutrophilic dermatoses,0,non-neoplastic,3,1,III-IV,dermaamin,val
+3a48646aa627e0cba2d26c943bafcc00,po-wi-st_59/po-wi-st_f2_51_3a48646a.jpg,port wine stain,1,benign,2,0,I-II,dermaamin,val
+3a7731d773ed627113986b90dfc0241f,po_127/po_f6_107_3a7731d7.jpg,porphyria,0,non-neoplastic,6,2,V-VI,dermaamin,val
+3a9692064a9834c94b9e058d8bc92d62,xe-pi_81/xe-pi_f5_30_3a969206.jpg,xeroderma pigmentosum,0,non-neoplastic,5,2,V-VI,dermaamin,val
+3aa9dd7be28d8ddb3b6460b248be2d1b,ne-de_361/ne-de_f2_191_3aa9dd7b.jpg,neutrophilic dermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+3b0ef0049393b3649cadd29612344096,ur-pi_112/ur-pi_f2_17_3b0ef004.jpg,urticaria pigmentosa,0,non-neoplastic,2,0,I-II,dermaamin,val
+3b1a57264c4498af814e671aa74ef5ed,scab_339/scab_f3_159_3b1a5726.jpg,scabies,0,non-neoplastic,3,1,III-IV,dermaamin,val
+3b4138a31f45872129cef35c26218315,lu-su_111/lu-su_f2_95_3b4138a3.jpg,lupus subacute,0,non-neoplastic,2,0,I-II,dermaamin,val
+3b4bde58624dc606b775dcb6557cf002,lu-er_410/lu-er_f2_184_3b4bde58.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+3b4c2f404e1912441863ed020c9d25e7,lu-er_410/lu-er_f3_63_3b4c2f40.jpg,lupus erythematosus,0,non-neoplastic,3,1,III-IV,dermaamin,val
+3b92183829f58f5a0961d98daab5dbfe,ne-de_361/ne-de_f1_147_3b921838.jpg,neutrophilic dermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+3bce456f127594ccdefa64651e75af24,ur_151/ur_f1_38_3bce456f.jpg,urticaria,0,non-neoplastic,1,0,I-II,dermaamin,val
+3c380e92b8d68f52e0f4c0044101ce3d,li-re_60/li-re_f2_23_3c380e92.jpg,livedo reticularis,0,non-neoplastic,2,0,I-II,dermaamin,val
+3cd0db199f1580d6946e62ab149bcac4,po_127/po_f2_44_3cd0db19.jpg,porphyria,0,non-neoplastic,2,0,I-II,dermaamin,val
+3ce24e89e58d39dbcb827cc60ba6f8ff,nede_69/nede_f2_57_3ce24e89.jpg,neurodermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+3d5972853c51fcccb918e53b04b3b6f7,pe-de_61/pe-de_f1_29_3d597285.jpg,perioral dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+3e53dd43521fc2ccaa2c6a95c8df3fa5,so-cy-ba-ce-ca_66/so-cy-ba-ce-ca_f2_34_3e53dd43.jpg,solid cystic basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+3e60a79f63ff990e70c1188d9c970360,mu-cy_79/mu-cy_f2_34_3e60a79f.jpg,mucous cyst,1,benign,2,0,I-II,dermaamin,val
+3e65b4853c5b8a78ec00f8dd3e2b5da3,sa_349/sa_f2_267_3e65b485.jpg,sarcoidosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+3e9d90d0dbde2afe3fc1e0cd72f04379,be-di_63/be-di_f2_0_3e9d90d0.jpg,behcets disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+3f29160b82b64c64730ad295a0422332,lu-er_410/lu-er_f5_242_3f29160b.jpg,lupus erythematosus,0,non-neoplastic,5,2,V-VI,dermaamin,val
+3f7fdd40ac875458a3596393375ab705,ur-pi_112/ur-pi_f2_11_3f7fdd40.jpg,urticaria pigmentosa,0,non-neoplastic,2,0,I-II,dermaamin,val
+3f8035587cde8c8b6d9389804e6a864b,dr-er_200/dr-er_f4_117_3f803558.jpg,drug eruption,0,non-neoplastic,4,1,III-IV,dermaamin,val
+3ffc8c89fb4c454f1078b3547aa0ffb1,demy_151/demy_f5_64_3ffc8c89.jpg,dermatomyositis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+403a674af4555b53af580206fd47f99e,sy_127/sy_f2_69_403a674a.jpg,syringoma,1,benign,2,0,I-II,dermaamin,val
+404ca7d6677a18f9402d80ecbdc87b9f,ps_653/ps_f2_488_404ca7d6.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+409dbc04e3873074609785578d3cddd9,ti-bi_73/ti-bi_f3_58_409dbc04.jpg,tick bite,0,non-neoplastic,3,1,III-IV,dermaamin,val
+40ba6fdc7eb2ad9974ebcca215aeb8d0,rh_91/rh_f2_77_40ba6fdc.jpg,rhinophyma,0,non-neoplastic,2,0,I-II,dermaamin,val
+40ee2bdd7d39d94804548a8aef1b052d,al-co-de_430/al-co-de_f2_37_40ee2bdd.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+40ff3b3b948a1500586c215f45224379,al-co-de_430/al-co-de_f2_106_40ff3b3b.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+41069e763fab263ac3cae05d26208ee0,al-co-de_430/al-co-de_f2_136_41069e76.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+411f9076f8cd3106153147b5f072b467,ka-sa_156/ka-sa_f3_55_411f9076.jpg,kaposi sarcoma,2,malignant,3,1,III-IV,dermaamin,val
+418d009435bf224eef9a07097696a305,ba-ce-ca-mo_62/ba-ce-ca-mo_f1_60_418d0094.jpg,basal cell carcinoma morpheiform,2,malignant,1,0,I-II,dermaamin,val
+41f80e19c0ff45e604f502dd0e651060,lu-er_410/lu-er_f2_268_41f80e19.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+42163006ae56e5090531b963e86236c7,scde_309/scde_f2_207_42163006.jpg,scleroderma,0,non-neoplastic,2,0,I-II,dermaamin,val
+42902c0f37237ca2475639db649d374a,pu-ps_53/pu-ps_f4_13_42902c0f.jpg,pustular psoriasis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+42cb7a401d0dc67f626d50a9c315a7d8,ac-au-bu-di-ge_67/ac-au-bu-di-ge_f3_32_42cb7a40.jpg,acquired autoimmune bullous diseaseherpes gestationis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+435d8734636c7731bef97451f19ae8e3,sq-ce-ca_581/sq-ce-ca_f3_306_435d8734.jpg,squamous cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+43bc785ea1960dfd05593bca430fba4d,ph_348/ph_f3_273_43bc785e.jpg,photodermatoses,0,non-neoplastic,3,1,III-IV,dermaamin,val
+43e565b277ea2460eada9e871505a203,me_261/me_f2_139_43e565b2.jpg,melanoma,2,malignant,2,0,I-II,dermaamin,val
+43ed926a85015b5cdd8d79e011d3a9ba,er-mu_236/er-mu_f5_132_43ed926a.jpg,erythema multiforme,0,non-neoplastic,5,2,V-VI,dermaamin,val
+443c13fe8299fc37a7db6092307fa10d,ke-pi_78/ke-pi_f1_41_443c13fe.jpg,keratosis pilaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+444aaf9840087865c2705b1dd733a1d9,fo_342/fo_f2_165_444aaf98.jpg,folliculitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+4536ca109630631812769474f4cadcb6,ke_156/ke_f2_103_4536ca10.jpg,keloid,0,non-neoplastic,2,0,I-II,dermaamin,val
+4538448ea8e0642839225ba04b8faab8,ha-ne_82/ha-ne_f3_69_4538448e.jpg,halo nevus,1,benign,3,1,III-IV,dermaamin,val
+45c2f95cb90f2634e7e699c3e558a208,ly_100/ly_f2_35_45c2f95c.jpg,lymphangioma,1,benign,2,0,I-II,dermaamin,val
+45e5c24ce7d87b5ed5cbd8cf5fb0797b,al-co-de_430/al-co-de_f4_179_45e5c24c.jpg,allergic contact dermatitis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+46625865444008dfea68416179382cea,nede_69/nede_f2_33_46625865.jpg,neurodermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+466ad4e193a5c1ea266486037950ca91,ka-sa_156/ka-sa_f2_107_466ad4e1.jpg,kaposi sarcoma,2,malignant,2,0,I-II,dermaamin,val
+46bae8ddeda1d5417875eedf6b1a9154,la-ce-hi_60/la-ce-hi_f5_12_46bae8dd.jpg,langerhans cell histiocytosis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+46be988f153fbfe0c97f59da9f7c6479,ec_204/ec_f2_183_46be988f.jpg,eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+46ec6952510c57364bc5cff62e35939c,mi_112/mi_f5_80_46ec6952.jpg,milia,1,benign,5,2,V-VI,dermaamin,val
+47193271437bc0ea74744da3ae33f526,scde_309/scde_f2_10_47193271.jpg,scleroderma,0,non-neoplastic,2,0,I-II,dermaamin,val
+47af7f3c9d5f9e1007f02dfc884041f2,sa_349/sa_f2_150_47af7f3c.jpg,sarcoidosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+481b7fd06d28d94b4d5d3c61fab44232,er-an-ce_88/er-an-ce_f1_50_481b7fd0.jpg,erythema annulare centrifigum,0,non-neoplastic,1,0,I-II,dermaamin,val
+4874ae4360510673a0cbe6310a4acce0,me_261/me_f2_155_4874ae43.jpg,melanoma,2,malignant,2,0,I-II,dermaamin,val
+4911f2d6b92042664419ac56180140d9,te_126/te_f3_83_4911f2d6.jpg,telangiectases,1,benign,3,1,III-IV,dermaamin,val
+494b2c118feda18a9011fcc21311ec9d,li-pl_491/li-pl_f4_249_494b2c11.jpg,lichen planus,0,non-neoplastic,4,1,III-IV,dermaamin,val
+49759edd405eb5a866bb5881e5b8b07b,ep-bu_70/ep-bu_f3_59_49759edd.jpg,epidermolysis bullosa,0,non-neoplastic,3,1,III-IV,dermaamin,val
+4a1a75569c15c89256f0cfb2e5533a88,st-jo-sy_113/st-jo-sy_f1_22_4a1a7556.jpg,stevens johnson syndrome,0,non-neoplastic,1,0,I-II,dermaamin,val
+4a295424278b4ee59c44245a65be2adc,ke-pi_78/ke-pi_f1_65_4a295424.jpg,keratosis pilaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+4a2f616202a0d7c411440bf04f11f764,ph_348/ph_f2_186_4a2f6162.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+4aba04560b6a2bf126c128be1fc4a417,ba-ce-ca_468/ba-ce-ca_f2_155_4aba0456.jpg,basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+4ac7d2f1b7921e4fb9659759dbeb4eeb,li-pl_491/li-pl_f2_112_4ac7d2f1.jpg,lichen planus,0,non-neoplastic,2,0,I-II,dermaamin,val
+4acfda3bd71b6dc1098d5a814f2a17c1,er-mu_236/er-mu_f3_58_4acfda3b.jpg,erythema multiforme,0,non-neoplastic,3,1,III-IV,dermaamin,val
+4ad896403f392be0d32b8db226ef0a33,er-mu_236/er-mu_f2_20_4ad89640.jpg,erythema multiforme,0,non-neoplastic,2,0,I-II,dermaamin,val
+4af3b68974b7b3830bb77a27fe12f5e6,nefi_189/nefi_f2_93_4af3b689.jpg,neurofibromatosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+4b508d91599cbf2de4601d4ede0a56c3,ps_653/ps_f4_69_4b508d91.jpg,psoriasis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+4b64778ad3a274af138c1a4a269d0e69,so-cy-ba-ce-ca_66/so-cy-ba-ce-ca_f2_33_4b64778a.jpg,solid cystic basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+4bd61d9c3ec99cdea6d24b0915e2cd12,sq-ce-ca_581/sq-ce-ca_f4_312_4bd61d9c.jpg,squamous cell carcinoma,2,malignant,4,1,III-IV,dermaamin,val
+4c358fa5887d98b4c07ede6f2ec770e4,lu-er_410/lu-er_f2_288_4c358fa5.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+4cb610a8712c6639501ddd45004b9487,ac-ni_92/ac-ni_f2_2_4cb610a8.jpg,acanthosis nigricans,0,non-neoplastic,2,0,I-II,dermaamin,val
+4ce18542c142874a743ee52b5bd148e0,ke_156/ke_f2_45_4ce18542.jpg,keloid,0,non-neoplastic,2,0,I-II,dermaamin,val
+4d43d8ea8c6102ec7d6c66dcf0e78006,ba-ce-ca_468/ba-ce-ca_f2_182_4d43d8ea.jpg,basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+4dd546d9b4ce1104382b9e5b906662c4,scde_309/scde_f2_260_4dd546d9.jpg,scleroderma,0,non-neoplastic,2,0,I-II,dermaamin,val
+4de99fdc6b65ce2148d412a39d112768,pr-no_170/pr-no_f3_106_4de99fdc.jpg,prurigo nodularis,1,benign,3,1,III-IV,dermaamin,val
+4e22f7ad0e178a67b08db1d11219a0a8,ep-ne_91/ep-ne_f4_14_4e22f7ad.jpg,epidermal nevus,1,benign,4,1,III-IV,dermaamin,val
+4e5fe64a16454b962b99547663d10a57,li-pl_491/li-pl_f1_191_4e5fe64a.jpg,lichen planus,0,non-neoplastic,1,0,I-II,dermaamin,val
+4e72e9a27a8576ebe848fb398585b8eb,li-pl_491/li-pl_f2_239_4e72e9a2.jpg,lichen planus,0,non-neoplastic,2,0,I-II,dermaamin,val
+4f2cfcc16aba1a336c56c83cbe6ce1a8,sq-ce-ca_581/sq-ce-ca_f3_39_4f2cfcc1.jpg,squamous cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+5068074ceb7c5a423100752cb1e4dd43,be-ne_63/be-ne_f1_20_5068074c.jpg,becker nevus,1,benign,1,0,I-II,dermaamin,val
+50b4cc0d8dcf2b393bb80c89ef6d0196,ke_156/ke_f2_54_50b4cc0d.jpg,keloid,0,non-neoplastic,2,0,I-II,dermaamin,val
+51957f8e1c540256c2095485cd8b1a8c,gr-an_211/gr-an_f2_147_51957f8e.jpg,granuloma annulare,0,non-neoplastic,2,0,I-II,dermaamin,val
+51c066c6dcf0d10fc8bc867b77fb2d16,ba-ce-ca-mo_62/ba-ce-ca-mo_f3_52_51c066c6.jpg,basal cell carcinoma morpheiform,2,malignant,3,1,III-IV,dermaamin,val
+51e0562b6862cf92195a1c39c71111ae,ps_653/ps_f2_243_51e0562b.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+51e22f2df23861c5004d907738130993,ro_102/ro_f2_88_51e22f2d.jpg,rosacea,0,non-neoplastic,2,0,I-II,dermaamin,val
+521e6f1a54ba7a46275e1fe3dffd9dc5,scde_309/scde_f1_45_521e6f1a.jpg,scleroderma,0,non-neoplastic,1,0,I-II,dermaamin,val
+528a578f03a4c188833bb9973a5b5130,ju-xa_149/ju-xa_f4_33_528a578f.jpg,juvenile xanthogranuloma,0,non-neoplastic,4,1,III-IV,dermaamin,val
+53363da74c3941a5553b3db24f1e865e,scab_339/scab_f6_142_53363da7.jpg,scabies,0,non-neoplastic,6,2,V-VI,dermaamin,val
+53d69b9f140ac6b48514141564dc6b2f,ec_204/ec_f2_1_53d69b9f.jpg,eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+53f0847218ed9b18a075d9c531a1f314,ph_348/ph_f2_141_53f08472.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+540937ab10c8b9b241bb48b35f3faa21,ne-li_123/ne-li_f4_68_540937ab.jpg,necrobiosis lipoidica,0,non-neoplastic,4,1,III-IV,dermaamin,val
+541a4587e879063cf33f0aeae690ee62,po-ac_183/po-ac_f3_10_541a4587.jpg,porokeratosis actinic,1,benign,3,1,III-IV,dermaamin,val
+541f2dfa097dc828eb2ae5059fd8fd1e,ph_348/ph_f2_203_541f2dfa.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+54f09a0af80b1930a3210d57df1f373e,sq-ce-ca_581/sq-ce-ca_f2_5_54f09a0a.jpg,squamous cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+5512481841ce893577f1bc1080350cff,sq-ce-ca_581/sq-ce-ca_f1_220_55124818.jpg,squamous cell carcinoma,2,malignant,1,0,I-II,dermaamin,val
+5544b56bb318b1f04775eeda252aed43,ac-vu_335/ac-vu_f2_204_5544b56b.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+55702d328b14c7788cbb08b09399711e,al-co-de_430/al-co-de_f2_225_55702d32.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+55970043e9fcdb16633209658681b31c,lu-su_111/lu-su_f1_73_55970043.jpg,lupus subacute,0,non-neoplastic,1,0,I-II,dermaamin,val
+55df4aba71c4677df6a57256939687fb,ly-di_129/ly-di_f3_29_55df4aba.jpg,lyme disease,0,non-neoplastic,3,1,III-IV,dermaamin,val
+55eca87f2e8be1560319a4a67888f5aa,lu-er_410/lu-er_f1_292_55eca87f.jpg,lupus erythematosus,0,non-neoplastic,1,0,I-II,dermaamin,val
+5635e1cf125989c2ed9faa0bdfd7b981,ps_653/ps_f1_28_5635e1cf.jpg,psoriasis,0,non-neoplastic,1,0,I-II,dermaamin,val
+56faadc9ad02e1b9faa1b9d9e694de26,gr-an_211/gr-an_f2_113_56faadc9.jpg,granuloma annulare,0,non-neoplastic,2,0,I-II,dermaamin,val
+572a802d11a61721053e7dee8911cfa6,ha-ne_82/ha-ne_f5_74_572a802d.jpg,halo nevus,1,benign,5,2,V-VI,dermaamin,val
+578fcfdcc836fede947a5edca19909c7,ke-pi_78/ke-pi_f4_61_578fcfdc.jpg,keratosis pilaris,0,non-neoplastic,4,1,III-IV,dermaamin,val
+5820ef6bcbcdcb8386aef3bd18ffe4fd,ac-vu_335/ac-vu_f2_89_5820ef6b.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+58740d8c69ad6f6b0fb81f8ce218b06b,scde_309/scde_f2_224_58740d8c.jpg,scleroderma,0,non-neoplastic,2,0,I-II,dermaamin,val
+58accb1cc00a952e8689b24b73528d8a,sy_127/sy_f2_8_58accb1c.jpg,syringoma,1,benign,2,0,I-II,dermaamin,val
+58f20f50f67f95ff2faf872f76770584,ca-cu_80/ca-cu_f2_61_58f20f50.jpg,calcinosis cutis,0,non-neoplastic,2,0,I-II,dermaamin,val
+59b3b154d09b4bfb1d9242f67e0ee3b4,ro_102/ro_f2_11_59b3b154.jpg,rosacea,0,non-neoplastic,2,0,I-II,dermaamin,val
+5a11757de44e14ee556aa61633aaca25,defi_79/defi_f2_69_5a11757d.jpg,dermatofibroma,1,benign,2,0,I-II,dermaamin,val
+5a49bd55ae4c256696d1104349f485e0,ha-ne_82/ha-ne_f3_79_5a49bd55.jpg,halo nevus,1,benign,3,1,III-IV,dermaamin,val
+5a4d3c91ef562f605763f2630441f495,sa_349/sa_f1_114_5a4d3c91.jpg,sarcoidosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+5a5c5e39147122a5d0eb0edf135606dc,pe-de_61/pe-de_f2_13_5a5c5e39.jpg,perioral dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+5a6c39dfd83728900385c8bc4548152e,er-mu_236/er-mu_f2_187_5a6c39df.jpg,erythema multiforme,0,non-neoplastic,2,0,I-II,dermaamin,val
+5a979dede913c66b84ff4e61cf4d8413,ne-se-ja_95/ne-se-ja_f3_59_5a979ded.jpg,nevus sebaceous of jadassohn,1,benign,3,1,III-IV,dermaamin,val
+5b30db09add3e4a36382d223b9318f9a,tu-sc_141/tu-sc_f3_31_5b30db09.jpg,tuberous sclerosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+5be264526f553e10707d694bdf5623d3,mi_112/mi_f2_13_5be26452.jpg,milia,1,benign,2,0,I-II,dermaamin,val
+5c538b28d9d98753d01ac8d9bed0e47e,er-no_81/er-no_f1_1_5c538b28.jpg,erythema nodosum,0,non-neoplastic,1,0,I-II,dermaamin,val
+5cd8e8c8a8d4bc373c4386fa665e10db,ac-vu_335/ac-vu_f2_23_5cd8e8c8.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+5d7c7d60bad01b76ab36ca246dd6029e,pi-ro_193/pi-ro_f3_37_5d7c7d60.jpg,pityriasis rosea,0,non-neoplastic,3,1,III-IV,dermaamin,val
+5e39496aa3831c1234af9ad54b0d0f05,ac_183/ac_f3_119_5e39496a.jpg,acne,0,non-neoplastic,3,1,III-IV,dermaamin,val
+5e3f7a35cdb10320ddf17ecdc1215f00,scmy_108/scmy_f1_2_5e3f7a35.jpg,scleromyxedema,0,non-neoplastic,1,0,I-II,dermaamin,val
+5e752b37cf5b43da919a8750f9dbc939,ne-in_260/ne-in_f4_35_5e752b37.jpg,nematode infection,0,non-neoplastic,4,1,III-IV,dermaamin,val
+5e82a45bc5d78bd24ae9202d194423f8,dr-in-pi-ch_71/dr-in-pi-ch_f3_0_5e82a45b.jpg,drug induced pigmentary changes,0,non-neoplastic,3,1,III-IV,dermaamin,val
+5e82dddc6e1f2a2f980ec40b064313d7,xe-pi_81/xe-pi_f5_57_5e82dddc.jpg,xeroderma pigmentosum,0,non-neoplastic,5,2,V-VI,dermaamin,val
+5f4e973e0d2d3106261410b3df0738e4,pa_59/pa_f2_4_5f4e973e.jpg,paronychia,0,non-neoplastic,2,0,I-II,dermaamin,val
+601631781e290450f7af3f45a2dcf512,al-co-de_430/al-co-de_f3_274_60163178.jpg,allergic contact dermatitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+6020ba7d1dcd8296770774e1dc2a5df1,st-jo-sy_113/st-jo-sy_f1_34_6020ba7d.jpg,stevens johnson syndrome,0,non-neoplastic,1,0,I-II,dermaamin,val
+6028cd884378e0c5b3a0e6ad16b1ccee,lu-er_410/lu-er_f1_22_6028cd88.jpg,lupus erythematosus,0,non-neoplastic,1,0,I-II,dermaamin,val
+604d5f16f6fbe8822c0cc604914966e6,vi_166/vi_f5_118_604d5f16.jpg,vitiligo,0,non-neoplastic,5,2,V-VI,dermaamin,val
+60670f2264dc573297062442b00f4ebf,scab_339/scab_f3_57_60670f22.jpg,scabies,0,non-neoplastic,3,1,III-IV,dermaamin,val
+60a0c176d8d80184ba7d916f146109cc,ne-de_361/ne-de_f2_240_60a0c176.jpg,neutrophilic dermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+60ca0c9f1aff6f2a2b6e52f8f43711e4,scab_339/scab_f3_38_60ca0c9f.jpg,scabies,0,non-neoplastic,3,1,III-IV,dermaamin,val
+61cc204d12f609b941540857fc03ad08,dr-er_200/dr-er_f3_50_61cc204d.jpg,drug eruption,0,non-neoplastic,3,1,III-IV,dermaamin,val
+61d57384b04bc364864fb573617bbab8,st-jo-sy_113/st-jo-sy_f3_33_61d57384.jpg,stevens johnson syndrome,0,non-neoplastic,3,1,III-IV,dermaamin,val
+61d813abe8c492842594fc32986219df,scmy_108/scmy_f2_17_61d813ab.jpg,scleromyxedema,0,non-neoplastic,2,0,I-II,dermaamin,val
+61f9b1dddd5979a6ed5459a329aca0a3,al-co-de_430/al-co-de_f3_30_61f9b1dd.jpg,allergic contact dermatitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+62c04a12f7e5f88b0f164468564a186c,ne-li_123/ne-li_f3_43_62c04a12.jpg,necrobiosis lipoidica,0,non-neoplastic,3,1,III-IV,dermaamin,val
+62ff0258e565e9fa72d73f267221726c,ac_183/ac_f2_129_62ff0258.jpg,acne,0,non-neoplastic,2,0,I-II,dermaamin,val
+6303da02de82b40bfb2ffc9173ca10a4,dr-er_200/dr-er_f2_73_6303da02.jpg,drug eruption,0,non-neoplastic,2,0,I-II,dermaamin,val
+631543a7ba5194530a732c388cceb1ed,scmy_108/scmy_f3_62_631543a7.jpg,scleromyxedema,0,non-neoplastic,3,1,III-IV,dermaamin,val
+6319f65d7262b1dce38456da78f59d85,ne-se-ja_95/ne-se-ja_f1_16_6319f65d.jpg,nevus sebaceous of jadassohn,1,benign,1,0,I-II,dermaamin,val
+637f99210c2bdd8169eb5474c4aeb183,da-di_153/da-di_f2_20_637f9921.jpg,dariers disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+63a123ca7279d6100f6a813c89d30417,al-co-de_430/al-co-de_f3_289_63a123ca.jpg,allergic contact dermatitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+63a6b1136f9d27d8a2cdb4c88e3bf99d,ba-ce-ca_468/ba-ce-ca_f3_47_63a6b113.jpg,basal cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+63b6094e083862d617afe313c4aa9f1f,se-ke_69/se-ke_f1_23_63b6094e.jpg,seborrheic keratosis,1,benign,1,0,I-II,dermaamin,val
+63fd5d71c4d396a45dc3150b0a86bc61,fo_342/fo_f2_106_63fd5d71.jpg,folliculitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+647cc89cb40359ab41a479a850f0e45e,se-de_126/se-de_f2_12_647cc89c.jpg,seborrheic dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+659dfb6dcc7cebdfcd00f04b19bbef6a,scab_339/scab_f2_41_659dfb6d.jpg,scabies,0,non-neoplastic,2,0,I-II,dermaamin,val
+664d794014b44cfa24cd8c4c864be636,sq-ce-ca_581/sq-ce-ca_f3_364_664d7940.jpg,squamous cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+668a347a0cd6db4b02921610dabeb6f1,ac-en_92/ac-en_f5_13_668a347a.jpg,acrodermatitis enteropathica,0,non-neoplastic,5,2,V-VI,dermaamin,val
+66ed0fd38927716560993d5a76cb9589,pi-cy_93/pi-cy_f1_36_66ed0fd3.jpg,pilar cyst,1,benign,1,0,I-II,dermaamin,val
+66f79db09e98615a880fa486257b1f8e,pi-cy_93/pi-cy_f2_57_66f79db0.jpg,pilar cyst,1,benign,2,0,I-II,dermaamin,val
+672e3fb91134cce75e899d38c4e27c7b,al-co-de_430/al-co-de_f2_99_672e3fb9.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+675b2a2dea769c1995437d1ddcca0460,ps_653/ps_f4_244_675b2a2d.jpg,psoriasis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+6772a5c165e305cfc6647cd123fa42b3,ph_348/ph_f3_107_6772a5c1.jpg,photodermatoses,0,non-neoplastic,3,1,III-IV,dermaamin,val
+6784d371450b391aea1e40d6cb28d153,mi_112/mi_f1_39_6784d371.jpg,milia,1,benign,1,0,I-II,dermaamin,val
+67aadf11d90d5c695853cd27c58af576,tu-sc_141/tu-sc_f3_79_67aadf11.jpg,tuberous sclerosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+67af6e2923e52eff436a013572b7088b,ha-ne_82/ha-ne_f2_0_67af6e29.jpg,halo nevus,1,benign,2,0,I-II,dermaamin,val
+67f806f7ab3c7338d969fb24c14d514b,ne-de_361/ne-de_f6_38_67f806f7.jpg,neutrophilic dermatoses,0,non-neoplastic,6,2,V-VI,dermaamin,val
+68048d869230cfad4c9c85c69f34128d,ps_653/ps_f3_495_68048d86.jpg,psoriasis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+682e15bc153c3bf4024843c1a4f89338,er-mu_236/er-mu_f2_51_682e15bc.jpg,erythema multiforme,0,non-neoplastic,2,0,I-II,dermaamin,val
+691e993248f5ba98fc7be6bede8dc9ac,ep-ne_91/ep-ne_f6_28_691e9932.jpg,epidermal nevus,1,benign,6,2,V-VI,dermaamin,val
+6927a59c3c6ea391f30a928930e895f5,sa_349/sa_f3_179_6927a59c.jpg,sarcoidosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+696922f3d6d65bfb880ba2636f96b1d2,ec_204/ec_f1_139_696922f3.jpg,eczema,0,non-neoplastic,1,0,I-II,dermaamin,val
+6994c19ffa1bd15fa8608740eee0081c,ac-vu_335/ac-vu_f1_141_6994c19f.jpg,acne vulgaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+69bdc718c87e87c139c952f01f12a67b,su-da-sk_66/su-da-sk_f2_21_69bdc718.jpg,sun damaged skin,0,non-neoplastic,2,0,I-II,dermaamin,val
+6a9b56f5a0721bde502d526ac0128936,su-sp-me-ss_118/su-sp-me-ss_f2_62_6a9b56f5.jpg,superficial spreading melanoma ssm,2,malignant,2,0,I-II,dermaamin,val
+6acff072751ef8db15a4a16b92d810af,ne-ne_86/ne-ne_f2_35_6acff072.jpg,nevocytic nevus,1,benign,2,0,I-II,dermaamin,val
+6b21fdf69de68747c95c0be893b75be7,ps_653/ps_f3_478_6b21fdf6.jpg,psoriasis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+6b37192b904b8f3e340ca954b344cde1,ps_653/ps_f2_19_6b37192b.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+6b62a18d8a12c054705d68f81ee7e8f0,ps_653/ps_f3_172_6b62a18d.jpg,psoriasis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+6b8ac39e81cc6512d79d0edbf519a412,ac-ke_175/ac-ke_f2_80_6b8ac39e.jpg,actinic keratosis,2,malignant,2,0,I-II,dermaamin,val
+6ba5fc0d1e1f4172538ec3c69ab9dca0,scab_339/scab_f2_157_6ba5fc0d.jpg,scabies,0,non-neoplastic,2,0,I-II,dermaamin,val
+6bf57a76e354ce35747a5e1821ff40dc,my-fu_182/my-fu_f4_35_6bf57a76.jpg,mycosis fungoides,2,malignant,4,1,III-IV,dermaamin,val
+6c0dd2544391e097ce4e832a5308ac83,le-ma_83/le-ma_f2_7_6c0dd254.jpg,lentigo maligna,2,malignant,2,0,I-II,dermaamin,val
+6da1799d026302b988edd549c2bb6600,al-co-de_430/al-co-de_f3_94_6da1799d.jpg,allergic contact dermatitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+6e2b3de118916d7b821877e0db0faa48,demy_151/demy_f1_59_6e2b3de1.jpg,dermatomyositis,0,non-neoplastic,1,0,I-II,dermaamin,val
+6e2c8baaf3600d38422a4ae0416109f9,st_67/st_f2_34_6e2c8baa.jpg,striae,0,non-neoplastic,2,0,I-II,dermaamin,val
+6e2da28f9169bd9f68f13afaa53f8500,ac-ke_175/ac-ke_f3_100_6e2da28f.jpg,actinic keratosis,2,malignant,3,1,III-IV,dermaamin,val
+6e3ca2c3a5e662122dbf3c57fa7a36bd,lu-er_410/lu-er_f2_75_6e3ca2c3.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+6e486f78c8ce8742922a43490b24826a,ro_102/ro_f1_72_6e486f78.jpg,rosacea,0,non-neoplastic,1,0,I-II,dermaamin,val
+6e48c721bec82f6e4d22085359034de0,ps_653/ps_f2_276_6e48c721.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+6e6cf36868663b4a81a0fa63a5edf6ed,ju-xa_149/ju-xa_f3_56_6e6cf368.jpg,juvenile xanthogranuloma,0,non-neoplastic,3,1,III-IV,dermaamin,val
+6ea64e00b11497b4e97ccb060e3cd2c5,ne-de_361/ne-de_f1_262_6ea64e00.jpg,neutrophilic dermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+6ec85e191c512d3373971b12912cb83e,se-de_126/se-de_f5_35_6ec85e19.jpg,seborrheic dermatitis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+6eefcee64440fb29088135a15a4c9348,sq-ce-ca_581/sq-ce-ca_f2_16_6eefcee6.jpg,squamous cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+6f097bd935147f6dba330055baacadd2,lu-er_410/lu-er_f2_78_6f097bd9.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+6f24ec2b90fae23a336931bf5465d621,my_67/my_f3_5_6f24ec2b.jpg,myiasis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+6f64857e9c143d28a6170bc774706814,my-fu_182/my-fu_f1_59_6f64857e.jpg,mycosis fungoides,2,malignant,1,0,I-II,dermaamin,val
+6f9534bd948e9c06b59291577c5bd0c7,dr-in-pi-ch_71/dr-in-pi-ch_f4_58_6f9534bd.jpg,drug induced pigmentary changes,0,non-neoplastic,4,1,III-IV,dermaamin,val
+6fa3bc93ee85194c7a3972b43270ae23,ec_204/ec_f1_66_6fa3bc93.jpg,eczema,0,non-neoplastic,1,0,I-II,dermaamin,val
+702efb84bdc6e14a4222d6d001535a71,pi-ro_193/pi-ro_f6_39_702efb84.jpg,pityriasis rosea,0,non-neoplastic,6,2,V-VI,dermaamin,val
+7041e0d82e0d554237bd1e6dc886a81f,me_261/me_f5_159_7041e0d8.jpg,melanoma,2,malignant,5,2,V-VI,dermaamin,val
+706ca02186f47aa7031897f674d43519,ha-ha-di_174/ha-ha-di_f2_64_706ca021.jpg,hailey hailey disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+70723e21c1596cc31bbc3fbbed564bce,py-gr_113/py-gr_f3_62_70723e21.jpg,pyogenic granuloma,1,benign,3,1,III-IV,dermaamin,val
+70b99a1005a08821fd9b9c48d7e8e698,ba-ce-ca_468/ba-ce-ca_f5_98_70b99a10.jpg,basal cell carcinoma,2,malignant,5,2,V-VI,dermaamin,val
+71af57e38212c4528e5738aa24116898,ur-pi_112/ur-pi_f1_69_71af57e3.jpg,urticaria pigmentosa,0,non-neoplastic,1,0,I-II,dermaamin,val
+71db60e90773e7aa01414f403d3e55d5,fo_342/fo_f2_50_71db60e9.jpg,folliculitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+721d160ebc2da7d5472a89f1f1507b1f,lu-er_410/lu-er_f4_247_721d160e.jpg,lupus erythematosus,0,non-neoplastic,4,1,III-IV,dermaamin,val
+7242e9e489adf1b3891f562d7f01f82d,te_126/te_f2_51_7242e9e4.jpg,telangiectases,1,benign,2,0,I-II,dermaamin,val
+7244389323ed273ce0fa8c7e4da67e7e,te_126/te_f2_88_72443893.jpg,telangiectases,1,benign,2,0,I-II,dermaamin,val
+727bb620c420c0fce2d39556d994a812,ju-xa_149/ju-xa_f3_97_727bb620.jpg,juvenile xanthogranuloma,0,non-neoplastic,3,1,III-IV,dermaamin,val
+72cbe38c60606f22142a99815a5a7bc6,pi-cy_93/pi-cy_f1_50_72cbe38c.jpg,pilar cyst,1,benign,1,0,I-II,dermaamin,val
+730ab48940959e88b9a1f0c47e0c861f,be-ne_63/be-ne_f3_62_730ab489.jpg,becker nevus,1,benign,3,1,III-IV,dermaamin,val
+733f248dddc1d2cbdbbc2cb9165bbeb7,st-ed_69/st-ed_f1_8_733f248d.jpg,stasis edema,0,non-neoplastic,1,0,I-II,dermaamin,val
+736143719650b30bb48965ee67c3ee4e,ba-ce-ca_468/ba-ce-ca_f3_148_73614371.jpg,basal cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+7377ae980b8ef6c45a4055be0eba00fc,xa_53/xa_f2_29_7377ae98.jpg,xanthomas,0,non-neoplastic,2,0,I-II,dermaamin,val
+73be60160b7c00c18f1ad2f9b7782894,ph_348/ph_f2_258_73be6016.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+73d80855e6e825917f2328f7a96ab820,ac-vu_335/ac-vu_f3_324_73d80855.jpg,acne vulgaris,0,non-neoplastic,3,1,III-IV,dermaamin,val
+73fc5d4e740bef55de37a217e3b43550,ap-cu_72/ap-cu_f2_37_73fc5d4e.jpg,aplasia cutis,0,non-neoplastic,2,0,I-II,dermaamin,val
+7496fc44f10f5cc6341802425a5bf079,ka-sa_156/ka-sa_f5_98_7496fc44.jpg,kaposi sarcoma,2,malignant,5,2,V-VI,dermaamin,val
+74df53d12210f742427d83c8d4192094,ac-vu_335/ac-vu_f2_109_74df53d1.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+7568af6988468f11b634976e6456bbea,ne-de_361/ne-de_f2_105_7568af69.jpg,neutrophilic dermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+758c500ff6ec8a726f5ae6175689d624,le-ma_83/le-ma_f1_44_758c500f.jpg,lentigo maligna,2,malignant,1,0,I-II,dermaamin,val
+75c4372c1b9fa1af877c94893760a02e,fi-er_125/fi-er_f3_35_75c4372c.jpg,fixed eruptions,0,non-neoplastic,3,1,III-IV,dermaamin,val
+75d6464347f7e232f17a8bbfe15fc390,fi-er_125/fi-er_f2_15_75d64643.jpg,fixed eruptions,0,non-neoplastic,2,0,I-II,dermaamin,val
+7680cf6433be49fb7ed5964e7c1ed440,su-sp-me-ss_118/su-sp-me-ss_f2_98_7680cf64.jpg,superficial spreading melanoma ssm,2,malignant,2,0,I-II,dermaamin,val
+76bb012384c690ee1d61e2c792535916,ep-ne_91/ep-ne_f2_12_76bb0123.jpg,epidermal nevus,1,benign,2,0,I-II,dermaamin,val
+76fea128bb560f2e9279ccb1d78507e3,ep-ne_91/ep-ne_f4_64_76fea128.jpg,epidermal nevus,1,benign,4,1,III-IV,dermaamin,val
+773ad86674166846f5568c000bc394a1,ha-ne_82/ha-ne_f3_56_773ad866.jpg,halo nevus,1,benign,3,1,III-IV,dermaamin,val
+77534c1d5873e18995a4f06f4b02583f,mu_92/mu_f2_57_77534c1d.jpg,mucinosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+78710cb06fd6e3d4147fc1c7ebb2f4a3,me_261/me_f2_70_78710cb0.jpg,melanoma,2,malignant,2,0,I-II,dermaamin,val
+7907efe2c32cf5b1b3f7f5b43105b637,ps_653/ps_f2_76_7907efe2.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+7930e53a436b4e6b896c70666359b432,pe-de_61/pe-de_f2_49_7930e53a.jpg,perioral dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+7937e706bf8c198bad6f337ac0f1296c,ba-ce-ca-mo_62/ba-ce-ca-mo_f2_30_7937e706.jpg,basal cell carcinoma morpheiform,2,malignant,2,0,I-II,dermaamin,val
+7a38c31d8042cc321deec9d739997803,dy-ec_83/dy-ec_f3_60_7a38c31d.jpg,dyshidrotic eczema,0,non-neoplastic,3,1,III-IV,dermaamin,val
+7a6e02f2286cac61a014e88b5619bffa,mu-cy_79/mu-cy_f1_3_7a6e02f2.jpg,mucous cyst,1,benign,1,0,I-II,dermaamin,val
+7a6ece4255a55a54d11f0b360eedaf16,er-no_81/er-no_f2_21_7a6ece42.jpg,erythema nodosum,0,non-neoplastic,2,0,I-II,dermaamin,val
+7ab27dd82e5e58090d3243f1f8b4bc20,al-co-de_430/al-co-de_f1_172_7ab27dd8.jpg,allergic contact dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+7b189a304c2c0606b4ae669631e63883,ac-au-bu-di-ge_67/ac-au-bu-di-ge_f2_17_7b189a30.jpg,acquired autoimmune bullous diseaseherpes gestationis,0,non-neoplastic,2,0,I-II,dermaamin,val
+7b2417ddf1a9d8f3fa5a7989d1b45c86,ba-ce-ca_468/ba-ce-ca_f2_16_7b2417dd.jpg,basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+7b90b88817464067dc960f60eab7c66c,ps_653/ps_f2_189_7b90b888.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+7c1066e358fcb863c0b929f62670ec9f,scab_339/scab_f2_9_7c1066e3.jpg,scabies,0,non-neoplastic,2,0,I-II,dermaamin,val
+7c475b1d06b9dac9e35264f718be1999,ne-ne_86/ne-ne_f1_73_7c475b1d.jpg,nevocytic nevus,1,benign,1,0,I-II,dermaamin,val
+7c71c09b51598070abb91a1e7d9061df,ps_653/ps_f2_125_7c71c09b.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+7d31278963719e054460f86dca1b4d9c,dr-er_200/dr-er_f4_105_7d312789.jpg,drug eruption,0,non-neoplastic,4,1,III-IV,dermaamin,val
+7d56937c7566b94758b50b9a09cb77d8,er-mu_236/er-mu_f3_170_7d56937c.jpg,erythema multiforme,0,non-neoplastic,3,1,III-IV,dermaamin,val
+7d60aa694c1a37e970c21e6b09fa92e0,scde_309/scde_f2_243_7d60aa69.jpg,scleroderma,0,non-neoplastic,2,0,I-II,dermaamin,val
+7d83695c0ad2300546b98b6bfa85b7a7,my_67/my_f2_7_7d83695c.jpg,myiasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+7da2af8632c22fa47f06d17a2694e308,be-di_63/be-di_f2_25_7da2af86.jpg,behcets disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+7dabc981c070ef3b157483cc74c78d1a,ac-ke_175/ac-ke_f4_136_7dabc981.jpg,actinic keratosis,2,malignant,4,1,III-IV,dermaamin,val
+7daf3ef55739de51821fc275860add39,scde_309/scde_f2_237_7daf3ef5.jpg,scleroderma,0,non-neoplastic,2,0,I-II,dermaamin,val
+7e5c920dbfe16f45af8959108d620094,pi-ru-pi_278/pi-ru-pi_f2_41_7e5c920d.jpg,pityriasis rubra pilaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+7e64310b908c88dd25544118e6f7dbb6,ur_151/ur_f1_86_7e64310b.jpg,urticaria,0,non-neoplastic,1,0,I-II,dermaamin,val
+7efdbb0b3c5bd0b8a960d6864b8831c8,st-ed_69/st-ed_f4_23_7efdbb0b.jpg,stasis edema,0,non-neoplastic,4,1,III-IV,dermaamin,val
+7f20f29bb997cf5e7bfec6c75c47f9a9,scde_309/scde_f5_143_7f20f29b.jpg,scleroderma,0,non-neoplastic,5,2,V-VI,dermaamin,val
+7f91aece62f98d1569e650bc671e2d87,ne-de_361/ne-de_f2_243_7f91aece.jpg,neutrophilic dermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+7fa9516f572bf13cb7536fdcd6218c3e,co-ne_68/co-ne_f3_43_7fa9516f.jpg,congenital nevus,1,benign,3,1,III-IV,dermaamin,val
+80203c8b58176d8666b6500d6363a5d7,le-ma_83/le-ma_f4_71_80203c8b.jpg,lentigo maligna,2,malignant,4,1,III-IV,dermaamin,val
+807599a20c498561a3e9ff581dfc93f1,lu-su_111/lu-su_f2_44_807599a2.jpg,lupus subacute,0,non-neoplastic,2,0,I-II,dermaamin,val
+807ae149c1714b7aa8ecf7a7cd0cdc83,st-ed_69/st-ed_f3_59_807ae149.jpg,stasis edema,0,non-neoplastic,3,1,III-IV,dermaamin,val
+80dbde8cc18188b153bb7e18c0f49fe3,ps_653/ps_f2_163_80dbde8c.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+8211416ba87e05e21bb976d6852b38a7,le-ma_83/le-ma_f2_36_8211416b.jpg,lentigo maligna,2,malignant,2,0,I-II,dermaamin,val
+83026368073a72c2c61fb53bab7e50c8,ep-ne_91/ep-ne_f2_34_83026368.jpg,epidermal nevus,1,benign,2,0,I-II,dermaamin,val
+831143c89522e5c87c74496e2734050e,eh-da-sy_127/eh-da-sy_f1_18_831143c8.jpg,ehlers danlos syndrome,0,non-neoplastic,1,0,I-II,dermaamin,val
+834190d571d0acbd3f4d2ecf2a1c1211,vi_166/vi_f5_64_834190d5.jpg,vitiligo,0,non-neoplastic,5,2,V-VI,dermaamin,val
+8342432d90da1c3012d4797c6f6280d5,pe-de_61/pe-de_f1_34_8342432d.jpg,perioral dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+835a931b5ddf66e9b58b47421a8c4dad,me_261/me_f4_66_835a931b.jpg,melanoma,2,malignant,4,1,III-IV,dermaamin,val
+838506df7577d4b862ccd09b3007cbbc,po-ac_183/po-ac_f4_48_838506df.jpg,porokeratosis actinic,1,benign,4,1,III-IV,dermaamin,val
+83ed9c6ca94b2d27e62f3e25ac422f8a,gr-an_211/gr-an_f3_67_83ed9c6c.jpg,granuloma annulare,0,non-neoplastic,3,1,III-IV,dermaamin,val
+8432b66282b1e0c019fe70a83cd85a0e,pa_59/pa_f2_19_8432b662.jpg,paronychia,0,non-neoplastic,2,0,I-II,dermaamin,val
+8469304f4c86bcba90430e4e658ebbff,se-ke_69/se-ke_f4_54_8469304f.jpg,seborrheic keratosis,1,benign,4,1,III-IV,dermaamin,val
+848b890b281aea79a460daa86ce9935d,li-pl_491/li-pl_f3_173_848b890b.jpg,lichen planus,0,non-neoplastic,3,1,III-IV,dermaamin,val
+84958eb36201c8a71633caff1817e36d,fo_342/fo_f3_181_84958eb3.jpg,folliculitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+84993623f4cc766e19b092054f545f6b,ac-ke_175/ac-ke_f1_81_84993623.jpg,actinic keratosis,2,malignant,1,0,I-II,dermaamin,val
+849ae62534d029d6d5c80d2c25d77004,st_67/st_f2_23_849ae625.jpg,striae,0,non-neoplastic,2,0,I-II,dermaamin,val
+851055fe0d7026e6d4aa965ca857d5e2,ec_204/ec_f1_96_851055fe.jpg,eczema,0,non-neoplastic,1,0,I-II,dermaamin,val
+8569a455f2db29015757100c109e3e3a,pu-ps_53/pu-ps_f1_20_8569a455.jpg,pustular psoriasis,0,non-neoplastic,1,0,I-II,dermaamin,val
+8579d8e49e2dd64d3969d8a16bf2a8c6,ma-me_111/ma-me_f1_17_8579d8e4.jpg,malignant melanoma,2,malignant,1,0,I-II,dermaamin,val
+85b1948bb4a15798bed15c51952e5658,tu-sc_141/tu-sc_f5_49_85b1948b.jpg,tuberous sclerosis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+85dc916c976e7c6b6e1f2dd123044e77,pi-ru-pi_278/pi-ru-pi_f6_3_85dc916c.jpg,pityriasis rubra pilaris,0,non-neoplastic,6,2,V-VI,dermaamin,val
+865686ca7627d0e2513a94d2a46e6294,dy-ec_83/dy-ec_f2_18_865686ca.jpg,dyshidrotic eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+86600d30bd19f29b5fb5b57f99486252,er-mu_236/er-mu_f1_145_86600d30.jpg,erythema multiforme,0,non-neoplastic,1,0,I-II,dermaamin,val
+8686f8f281dd792d476d1f21c027ad7f,ps_653/ps_f3_273_8686f8f2.jpg,psoriasis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+86b23296ddc0887e79256a1bff832263,ps_653/ps_f2_413_86b23296.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+86dba4c4522de4f16096d566f8388bd4,xe-pi_81/xe-pi_f4_54_86dba4c4.jpg,xeroderma pigmentosum,0,non-neoplastic,4,1,III-IV,dermaamin,val
+86e1fcd26cd823b7b9d2fa717d4165b3,ne-de_361/ne-de_f5_87_86e1fcd2.jpg,neutrophilic dermatoses,0,non-neoplastic,5,2,V-VI,dermaamin,val
+879258b9d5f2c3af988da3942170fee2,er-an-ce_88/er-an-ce_f2_28_879258b9.jpg,erythema annulare centrifigum,0,non-neoplastic,2,0,I-II,dermaamin,val
+87bbc9153dd4d70463b5d63fc0231b5d,ac_183/ac_f4_158_87bbc915.jpg,acne,0,non-neoplastic,4,1,III-IV,dermaamin,val
+87ee921261261f62a96750382099d36e,gr-an_211/gr-an_f1_159_87ee9212.jpg,granuloma annulare,0,non-neoplastic,1,0,I-II,dermaamin,val
+883d97abfb9968464d411057b86522ab,ur-pi_112/ur-pi_f1_19_883d97ab.jpg,urticaria pigmentosa,0,non-neoplastic,1,0,I-II,dermaamin,val
+8865f807490cb7bd0daf8daaa08c781e,ne-in_260/ne-in_f4_119_8865f807.jpg,nematode infection,0,non-neoplastic,4,1,III-IV,dermaamin,val
+890cf5d791c7e738d156ec3ea95fae5d,al-co-de_430/al-co-de_f1_1_890cf5d7.jpg,allergic contact dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+890f8ca947e8942ed43555d7d527121f,my-fu_182/my-fu_f1_53_890f8ca9.jpg,mycosis fungoides,2,malignant,1,0,I-II,dermaamin,val
+8963a41497895baf186a0d5c00d13f5c,scde_309/scde_f4_14_8963a414.jpg,scleroderma,0,non-neoplastic,4,1,III-IV,dermaamin,val
+899def0e9efdaa4ee7d8437c230d52c4,hi_90/hi_f3_33_899def0e.jpg,hidradenitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+89cab8f3e3ce432ce92c72b9067bded2,sa_349/sa_f1_70_89cab8f3.jpg,sarcoidosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+89cc61ce4b941c8609204d3c966a3dff,ac-vu_335/ac-vu_f5_271_89cc61ce.jpg,acne vulgaris,0,non-neoplastic,5,2,V-VI,dermaamin,val
+89dd341fe06734db952682b9003fe3a4,demy_151/demy_f2_73_89dd341f.jpg,dermatomyositis,0,non-neoplastic,2,0,I-II,dermaamin,val
+8a2439728872b0b925452394231e7366,nefi_189/nefi_f5_8_8a243972.jpg,neurofibromatosis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+8a539794b96a6bf2b5ae4d1f53d3faa5,defi_79/defi_f2_26_8a539794.jpg,dermatofibroma,1,benign,2,0,I-II,dermaamin,val
+8a929ffa306b59634a4452447d64363c,ph_348/ph_f4_119_8a929ffa.jpg,photodermatoses,0,non-neoplastic,4,1,III-IV,dermaamin,val
+8b2ea916f0ee04fb32a29475287e78de,li-pl_491/li-pl_f2_199_8b2ea916.jpg,lichen planus,0,non-neoplastic,2,0,I-II,dermaamin,val
+8b5638be16e9921e8d1da07a1aeb4163,ca-cu_80/ca-cu_f2_13_8b5638be.jpg,calcinosis cutis,0,non-neoplastic,2,0,I-II,dermaamin,val
+8b7a068398e205a60dfea6db2ad42f75,ec_204/ec_f2_167_8b7a0683.jpg,eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+8bb8ab3573fe7a45ed25b908a923b7b9,li-pl_491/li-pl_f2_166_8bb8ab35.jpg,lichen planus,0,non-neoplastic,2,0,I-II,dermaamin,val
+8bbcc4ba3fbd5ad284384eecc1178e0e,sa_349/sa_f4_92_8bbcc4ba.jpg,sarcoidosis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+8c2c1f4033ef00e39ab32ac2a3cd5dfc,sq-ce-ca_581/sq-ce-ca_f2_24_8c2c1f40.jpg,squamous cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+8c5eb790121b8b90f5a7601f15bb11a4,ha-ha-di_174/ha-ha-di_f2_75_8c5eb790.jpg,hailey hailey disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+8cb31aa81fca4e58aad1a07e8e9a06ce,ac-ke_175/ac-ke_f2_55_8cb31aa8.jpg,actinic keratosis,2,malignant,2,0,I-II,dermaamin,val
+8e5717074b68aeb89a8c9a3a9df39826,ly-di_129/ly-di_f2_119_8e571707.jpg,lyme disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+8e69042d0e847d09306b9e8c3621b2b0,gr-an_211/gr-an_f2_26_8e69042d.jpg,granuloma annulare,0,non-neoplastic,2,0,I-II,dermaamin,val
+8e7647591008ec5b69a0946326b9912e,ne-ex_73/ne-ex_f2_3_8e764759.jpg,neurotic excoriations,0,non-neoplastic,2,0,I-II,dermaamin,val
+8e78549a9495befba3fc589b855c88c6,sq-ce-ca_581/sq-ce-ca_f1_119_8e78549a.jpg,squamous cell carcinoma,2,malignant,1,0,I-II,dermaamin,val
+8f2c0368a7f10db539fb77c8243d4fb8,dy-ec_83/dy-ec_f5_41_8f2c0368.jpg,dyshidrotic eczema,0,non-neoplastic,5,2,V-VI,dermaamin,val
+8fd58e140e1d47f0a8b1bf92785ca61f,sa_349/sa_f1_302_8fd58e14.jpg,sarcoidosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+8fdb7ba5870799117a242bec36ee7a0d,er-el-di_55/er-el-di_f2_0_8fdb7ba5.jpg,erythema elevatum diutinum,0,non-neoplastic,2,0,I-II,dermaamin,val
+8fed3fba1ef51470265dce18832deeed,ep-bu_70/ep-bu_f1_51_8fed3fba.jpg,epidermolysis bullosa,0,non-neoplastic,1,0,I-II,dermaamin,val
+8ffe549e6cca361dd89224439acd731f,ch_106/ch_f5_80_8ffe549e.jpg,cheilitis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+900304a45859f4f79c60a1ecfecf0918,tu-sc_141/tu-sc_f1_84_900304a4.jpg,tuberous sclerosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+9061d75fa449db370bab342a0c7022b4,scde_309/scde_f1_16_9061d75f.jpg,scleroderma,0,non-neoplastic,1,0,I-II,dermaamin,val
+90c37624ede8bedb2051a85c2d9d7a0a,py-gr_113/py-gr_f1_85_90c37624.jpg,pyogenic granuloma,1,benign,1,0,I-II,dermaamin,val
+912580440e983bf6075a06dea7cfb2e5,po_127/po_f3_56_91258044.jpg,porphyria,0,non-neoplastic,3,1,III-IV,dermaamin,val
+915cd6aa45a7cc156d071e6e024f40aa,scde_309/scde_f4_213_915cd6aa.jpg,scleroderma,0,non-neoplastic,4,1,III-IV,dermaamin,val
+919c5a416f0cfaaf2da1727eda873ef3,mu_92/mu_f5_27_919c5a41.jpg,mucinosis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+91a0742ae1eea95e536d3e70510d2840,ep-ne_91/ep-ne_f2_60_91a0742a.jpg,epidermal nevus,1,benign,2,0,I-II,dermaamin,val
+91f03ff75610f103b1738877e19b4038,dr-er_200/dr-er_f2_150_91f03ff7.jpg,drug eruption,0,non-neoplastic,2,0,I-II,dermaamin,val
+922c1d83a972a6554c7ed9e4382ec3b4,dr-er_200/dr-er_f1_22_922c1d83.jpg,drug eruption,0,non-neoplastic,1,0,I-II,dermaamin,val
+924682556bc300d6ed14ed7ae86462d4,in-pi_102/in-pi_f2_5_92468255.jpg,incontinentia pigmenti,0,non-neoplastic,2,0,I-II,dermaamin,val
+924acae61840d0e0e6ad71c137dbadbc,ec_204/ec_f4_145_924acae6.jpg,eczema,0,non-neoplastic,4,1,III-IV,dermaamin,val
+92549951789c065482a6aca0e2c7b91a,li-pl_491/li-pl_f1_7_92549951.jpg,lichen planus,0,non-neoplastic,1,0,I-II,dermaamin,val
+9295b5fbfe7f219e4a73ef0d9d93ac05,ps_653/ps_f3_119_9295b5fb.jpg,psoriasis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+92afd771a20a081d0ba107e26ae8ad99,be-di_63/be-di_f2_7_92afd771.jpg,behcets disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+92d3eaf91e30a606a937f45392cf26e8,ac_183/ac_f1_138_92d3eaf9.jpg,acne,0,non-neoplastic,1,0,I-II,dermaamin,val
+92fbc59d8f01e9b17f1b2be5fdbcf097,ne-se-ja_95/ne-se-ja_f5_49_92fbc59d.jpg,nevus sebaceous of jadassohn,1,benign,5,2,V-VI,dermaamin,val
+9360b4fb151ca5928e9f11a32cf60046,ly_100/ly_f3_53_9360b4fb.jpg,lymphangioma,1,benign,3,1,III-IV,dermaamin,val
+93d60c6f20e1b5b4e08eaaf077a093c5,mu-cy_79/mu-cy_f1_22_93d60c6f.jpg,mucous cyst,1,benign,1,0,I-II,dermaamin,val
+94133a99091c1ca6e080a333f94299b7,mu_92/mu_f1_18_94133a99.jpg,mucinosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+945c7b1a4ae963372eb00a3919ef9b5d,ac_183/ac_f1_3_945c7b1a.jpg,acne,0,non-neoplastic,1,0,I-II,dermaamin,val
+9491ca70ec3ced2b5cf87598fcfdff40,ur_151/ur_f3_45_9491ca70.jpg,urticaria,0,non-neoplastic,3,1,III-IV,dermaamin,val
+94937a8ab45b71486731a59c5e5448e4,ba-ce-ca_468/ba-ce-ca_f2_55_94937a8a.jpg,basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+94e13acda71bc8d340d30f23dedcecf3,pi-cy_93/pi-cy_f2_46_94e13acd.jpg,pilar cyst,1,benign,2,0,I-II,dermaamin,val
+95189ee05b838eae30e5e28a3e2b28cc,ac-ke_175/ac-ke_f4_64_95189ee0.jpg,actinic keratosis,2,malignant,4,1,III-IV,dermaamin,val
+95f90a8a7c58c5ac065543959c3cb9e0,ep-bu_70/ep-bu_f2_48_95f90a8a.jpg,epidermolysis bullosa,0,non-neoplastic,2,0,I-II,dermaamin,val
+96b964a9fec20aac3382afacf1458ed5,pe-li_151/pe-li_f1_25_96b964a9.jpg,pediculosis lids,0,non-neoplastic,1,0,I-II,dermaamin,val
+96bd593f6fb20d9cc5671d266112ba14,ps_653/ps_f1_35_96bd593f.jpg,psoriasis,0,non-neoplastic,1,0,I-II,dermaamin,val
+96dde1402d8e7aef0727408efc103fb7,ur_151/ur_f2_87_96dde140.jpg,urticaria,0,non-neoplastic,2,0,I-II,dermaamin,val
+96fb3278a66db2b57932b160bcab548b,al-co-de_430/al-co-de_f2_135_96fb3278.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+972efb007a9b1727f9f8c9385ee31130,ur-pi_112/ur-pi_f3_10_972efb00.jpg,urticaria pigmentosa,0,non-neoplastic,3,1,III-IV,dermaamin,val
+976bcb2a807e4e33e44c3c6631d4899b,ka-sa_156/ka-sa_f4_63_976bcb2a.jpg,kaposi sarcoma,2,malignant,4,1,III-IV,dermaamin,val
+9777ed43d78a37f2b852f6b33a5fb328,lu-su_111/lu-su_f2_60_9777ed43.jpg,lupus subacute,0,non-neoplastic,2,0,I-II,dermaamin,val
+978825e979bffe2f531ff2c0fd9950f3,ne-de_361/ne-de_f1_183_978825e9.jpg,neutrophilic dermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+980a5e0b9736ee5349baf5fed18cabc6,ur_151/ur_f2_36_980a5e0b.jpg,urticaria,0,non-neoplastic,2,0,I-II,dermaamin,val
+98ae03f4644e99d0fcc4612170a684af,ps_653/ps_f2_224_98ae03f4.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+98c8c173707c296687a67fade1e0cc5b,ba-ce-ca_468/ba-ce-ca_f4_117_98c8c173.jpg,basal cell carcinoma,2,malignant,4,1,III-IV,dermaamin,val
+98da7d1c1420c1ecbf2ee4979907799e,sy_127/sy_f2_21_98da7d1c.jpg,syringoma,1,benign,2,0,I-II,dermaamin,val
+9902a2d37f51c86ecca589450e920d01,ne-de_361/ne-de_f5_122_9902a2d3.jpg,neutrophilic dermatoses,0,non-neoplastic,5,2,V-VI,dermaamin,val
+993dbe0a3d2d4ee0306b181bd6e86121,ac-vu_335/ac-vu_f2_308_993dbe0a.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+998150ba0ba83041d15625d6ec14f39d,ap-cu_72/ap-cu_f1_45_998150ba.jpg,aplasia cutis,0,non-neoplastic,1,0,I-II,dermaamin,val
+99ba2c8a842169e959ed28d2bc2b10df,al-co-de_430/al-co-de_f2_168_99ba2c8a.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+9a049a3ca3f96ae3356d30d1486f7bef,ha-ne_82/ha-ne_f5_34_9a049a3c.jpg,halo nevus,1,benign,5,2,V-VI,dermaamin,val
+9a6b829df9d76e9c0687a5be1c949f32,ro_102/ro_f2_74_9a6b829d.jpg,rosacea,0,non-neoplastic,2,0,I-II,dermaamin,val
+9a83d251748a70f86a367787d3bb4c72,fa-de_66/fa-de_f1_21_9a83d251.jpg,factitial dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+9c0d392330bf26d4172a7abd33f6cd95,se-de_126/se-de_f3_42_9c0d3923.jpg,seborrheic dermatitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+9d2b27dce2099db27cd8e21e6269e6db,tu-sc_141/tu-sc_f2_30_9d2b27dc.jpg,tuberous sclerosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+9d7527034ecf9c7902855cbb8f9de90a,pi-li-ch_73/pi-li-ch_f3_22_9d752703.jpg,pityriasis lichenoides chronica,0,non-neoplastic,3,1,III-IV,dermaamin,val
+9da267f5d7758d3df1bf5de382c9ccae,sa_349/sa_f2_129_9da267f5.jpg,sarcoidosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+9dad2b2ac92ed1369335725d79859d9d,hi_90/hi_f3_53_9dad2b2a.jpg,hidradenitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+9e786fc02348a20844d3e72f27fe89b1,ac-ni_92/ac-ni_f3_58_9e786fc0.jpg,acanthosis nigricans,0,non-neoplastic,3,1,III-IV,dermaamin,val
+9ed9d719c89699b8d51635b187bfbe8b,ac_183/ac_f2_113_9ed9d719.jpg,acne,0,non-neoplastic,2,0,I-II,dermaamin,val
+9edd8cb77452f8ea4a1deec12d2c8181,ps_653/ps_f1_432_9edd8cb7.jpg,psoriasis,0,non-neoplastic,1,0,I-II,dermaamin,val
+9f2c730a033250b0eb3db092456317b9,li-re_60/li-re_f3_49_9f2c730a.jpg,livedo reticularis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+9f94f5bfdda882d65aa219ff0983ca77,xa_53/xa_f4_15_9f94f5bf.jpg,xanthomas,0,non-neoplastic,4,1,III-IV,dermaamin,val
+9fa0afba0466d63c370ab72aa0f9bb5c,ac-vu_335/ac-vu_f4_209_9fa0afba.jpg,acne vulgaris,0,non-neoplastic,4,1,III-IV,dermaamin,val
+9fb08948a72d4aacdd2a401136c83049,ca-cu_80/ca-cu_f1_6_9fb08948.jpg,calcinosis cutis,0,non-neoplastic,1,0,I-II,dermaamin,val
+9fdce37d28639777a8cdd4d1d1fc13ef,ur-pi_112/ur-pi_f1_28_9fdce37d.jpg,urticaria pigmentosa,0,non-neoplastic,1,0,I-II,dermaamin,val
+a038d1a2b7fcfd66f8f9ebbd8f711deb,scde_309/scde_f3_32_a038d1a2.jpg,scleroderma,0,non-neoplastic,3,1,III-IV,dermaamin,val
+a10a2cf331063d7221cc76d24b31c5e3,se-de_126/se-de_f1_29_a10a2cf3.jpg,seborrheic dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+a1652bdbd557bece0502dab0bcc68108,ps_653/ps_f2_514_a1652bdb.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+a1974d8c12508fec217802a12900bcc7,pi-ro_193/pi-ro_f2_40_a1974d8c.jpg,pityriasis rosea,0,non-neoplastic,2,0,I-II,dermaamin,val
+a1eb1ad0342b04aa3ccf759916a4feb3,ps_653/ps_f2_129_a1eb1ad0.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+a2170e425512ffeb28953fa26bb90e02,nede_69/nede_f1_0_a2170e42.jpg,neurodermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+a267188f54257d4f11937ace17a7e6bd,ac-vu_335/ac-vu_f1_270_a267188f.jpg,acne vulgaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+a2a7f1a18d69491b1a7c77f4f85670d4,vi_166/vi_f4_11_a2a7f1a1.jpg,vitiligo,0,non-neoplastic,4,1,III-IV,dermaamin,val
+a3308a1ba83738f6914b390a23c12256,le-ma_83/le-ma_f1_31_a3308a1b.jpg,lentigo maligna,2,malignant,1,0,I-II,dermaamin,val
+a3cb3c7883985c13b768d90fe89f297d,rh_91/rh_f2_46_a3cb3c78.jpg,rhinophyma,0,non-neoplastic,2,0,I-II,dermaamin,val
+a3cb5d0e0904a32c4a0cf3049104fda3,ac_183/ac_f3_4_a3cb5d0e.jpg,acne,0,non-neoplastic,3,1,III-IV,dermaamin,val
+a4486c942e8c082a1cdf953f0a229f7c,pi-li-ch_73/pi-li-ch_f4_26_a4486c94.jpg,pityriasis lichenoides chronica,0,non-neoplastic,4,1,III-IV,dermaamin,val
+a45915293056dfe43c55551de8d4917d,ly-di_129/ly-di_f2_24_a4591529.jpg,lyme disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+a4919a2179aaa0db6204eff7a7eee7a4,ph_348/ph_f2_11_a4919a21.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+a4a41ecfe71f94927ec8c3bcebb5eb80,defi_79/defi_f3_39_a4a41ecf.jpg,dermatofibroma,1,benign,3,1,III-IV,dermaamin,val
+a4c6b049eff3dc3080aa26feea752ef0,ly-di_129/ly-di_f2_0_a4c6b049.jpg,lyme disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+a4fbe129fc29a16cfe5dbc7d1fa483b8,po-wi-st_59/po-wi-st_f2_28_a4fbe129.jpg,port wine stain,1,benign,2,0,I-II,dermaamin,val
+a5caf184b8e343e568d0d250f061739f,ma-me_111/ma-me_f1_98_a5caf184.jpg,malignant melanoma,2,malignant,1,0,I-II,dermaamin,val
+a663cd05b63451ccfa4e189eebc14ebc,my-fu_182/my-fu_f5_52_a663cd05.jpg,mycosis fungoides,2,malignant,5,2,V-VI,dermaamin,val
+a6a7271b4e9b5e679d08e6677272e15d,li-pl_491/li-pl_f6_123_a6a7271b.jpg,lichen planus,0,non-neoplastic,6,2,V-VI,dermaamin,val
+a723101108b3542e3c13d9ebcfe9abb0,fi-er_125/fi-er_f1_36_a7231011.jpg,fixed eruptions,0,non-neoplastic,1,0,I-II,dermaamin,val
+a73c5ecd524b5510f0b7892b3b7d1801,ps_653/ps_f2_446_a73c5ecd.jpg,psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+a7a5cd82ebb1724ae67c7b592419387c,py-gr_113/py-gr_f2_48_a7a5cd82.jpg,pyogenic granuloma,1,benign,2,0,I-II,dermaamin,val
+a7aa6149905bd27f9ff817f6c5e87490,gr-an_211/gr-an_f4_65_a7aa6149.jpg,granuloma annulare,0,non-neoplastic,4,1,III-IV,dermaamin,val
+a7c9713fcebd71f48e3f839ebaf506c8,ph_348/ph_f1_83_a7c9713f.jpg,photodermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+a7ef35e99387ff1227baced72467dc1f,fo-sp_100/fo-sp_f1_56_a7ef35e9.jpg,fordyce spots,1,benign,1,0,I-II,dermaamin,val
+a80e6846c0209f0db4190ff2a2e45c74,di-ac-po_60/di-ac-po_f1_20_a80e6846.jpg,disseminated actinic porokeratosis,1,benign,1,0,I-II,dermaamin,val
+a80f2bb9c7c77d0bfc43fdb36b0a1695,hi_90/hi_f1_4_a80f2bb9.jpg,hidradenitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+a8583006eb83757f8a183bb8aef23f14,co-ne_68/co-ne_f4_2_a8583006.jpg,congenital nevus,1,benign,4,1,III-IV,dermaamin,val
+a86effe0ae5a3e21a3b8a318a3a2f39d,pi-cy_93/pi-cy_f3_61_a86effe0.jpg,pilar cyst,1,benign,3,1,III-IV,dermaamin,val
+a8c08380283e781f6382e9ff8bfa3511,ac-au-bu-di-ge_67/ac-au-bu-di-ge_f2_33_a8c08380.jpg,acquired autoimmune bullous diseaseherpes gestationis,0,non-neoplastic,2,0,I-II,dermaamin,val
+a933cf003cc523204544c8820bc5c73e,me_261/me_f1_137_a933cf00.jpg,melanoma,2,malignant,1,0,I-II,dermaamin,val
+a95bbbeea58f515effc03b3a8a145926,al-co-de_430/al-co-de_f2_77_a95bbbee.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+a981721b89a6b2a34d01133a134709af,ac-vu_335/ac-vu_f4_224_a981721b.jpg,acne vulgaris,0,non-neoplastic,4,1,III-IV,dermaamin,val
+a9e4e7146043a7f1c9be4cbe87bd87fe,scde_309/scde_f3_155_a9e4e714.jpg,scleroderma,0,non-neoplastic,3,1,III-IV,dermaamin,val
+a9ec397cb5c5fd7006ad8fd4e58579f8,ac-vu_335/ac-vu_f2_14_a9ec397c.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+aa24d1018ed782f908edc2e8c172b79c,pi-ru-pi_278/pi-ru-pi_f4_39_aa24d101.jpg,pityriasis rubra pilaris,0,non-neoplastic,4,1,III-IV,dermaamin,val
+aa818113e5f01c422c246e39ded0efe4,sq-ce-ca_581/sq-ce-ca_f3_348_aa818113.jpg,squamous cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+aabd3637bc4f2b810e51aa99e4ea4eb7,ac_183/ac_f3_27_aabd3637.jpg,acne,0,non-neoplastic,3,1,III-IV,dermaamin,val
+aafc6602c9371da05c3a8567ab87c617,mi_112/mi_f1_40_aafc6602.jpg,milia,1,benign,1,0,I-II,dermaamin,val
+aba84409bff66c874f8541ac2be847f5,pa_59/pa_f2_30_aba84409.jpg,paronychia,0,non-neoplastic,2,0,I-II,dermaamin,val
+abb8804018904abb339c00dc677569ef,xa_53/xa_f3_47_abb88040.jpg,xanthomas,0,non-neoplastic,3,1,III-IV,dermaamin,val
+abc5d1da3d9ae07f45043c766e0ef2e2,li-pl_491/li-pl_f6_138_abc5d1da.jpg,lichen planus,0,non-neoplastic,6,2,V-VI,dermaamin,val
+ac49cb13a50ae43e831a7452f51d14fd,pi-ro_193/pi-ro_f2_8_ac49cb13.jpg,pityriasis rosea,0,non-neoplastic,2,0,I-II,dermaamin,val
+acee1d288d6b413c0f4ceb3e0efbdf86,pa_59/pa_f2_33_acee1d28.jpg,paronychia,0,non-neoplastic,2,0,I-II,dermaamin,val
+ada6e01339a77d600a593b38706de094,ly-di_129/ly-di_f2_38_ada6e013.jpg,lyme disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+adc6e16a589acc1c0cdd9aaa4d6303d3,ps_653/ps_f6_363_adc6e16a.jpg,psoriasis,0,non-neoplastic,6,2,V-VI,dermaamin,val
+aeb4bac098a63d12ac06916110c2fedf,sa_349/sa_f1_279_aeb4bac0.jpg,sarcoidosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+aec1e76dfe2266c73db2794889443ed7,te_126/te_f4_97_aec1e76d.jpg,telangiectases,1,benign,4,1,III-IV,dermaamin,val
+aedc43302200cc1743842a25a2e2b34e,ha-ne_82/ha-ne_f1_10_aedc4330.jpg,halo nevus,1,benign,1,0,I-II,dermaamin,val
+afce09d46b31081f35b4aecce877d843,in-pi_102/in-pi_f5_92_afce09d4.jpg,incontinentia pigmenti,0,non-neoplastic,5,2,V-VI,dermaamin,val
+afe1836202330046da2bdee407dd6e2f,scde_309/scde_f2_150_afe18362.jpg,scleroderma,0,non-neoplastic,2,0,I-II,dermaamin,val
+b0963f057dfa2e62de48a0e3ae5da3f3,ur-pi_112/ur-pi_f4_13_b0963f05.jpg,urticaria pigmentosa,0,non-neoplastic,4,1,III-IV,dermaamin,val
+b0d3a19e5486ce74344f8fa5ebc55e73,li-pl_491/li-pl_f4_50_b0d3a19e.jpg,lichen planus,0,non-neoplastic,4,1,III-IV,dermaamin,val
+b19279710e72cba26ed412e457797098,ps_653/ps_f1_140_b1927971.jpg,psoriasis,0,non-neoplastic,1,0,I-II,dermaamin,val
+b1ef89446212681c2eac7dde82654133,ba-ce-ca_468/ba-ce-ca_f1_132_b1ef8944.jpg,basal cell carcinoma,2,malignant,1,0,I-II,dermaamin,val
+b1fed8d980864611cd0a7cc0b77035ab,mu_92/mu_f3_5_b1fed8d9.jpg,mucinosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+b2413c3578edf4a33ab4f56e9c7d0aa1,ma-me_111/ma-me_f1_94_b2413c35.jpg,malignant melanoma,2,malignant,1,0,I-II,dermaamin,val
+b26064c02eae1fac1547c843c9e48624,demy_151/demy_f1_5_b26064c0.jpg,dermatomyositis,0,non-neoplastic,1,0,I-II,dermaamin,val
+b2f21eae31cf03fb9a11d6f3070e2efc,er-no_81/er-no_f1_16_b2f21eae.jpg,erythema nodosum,0,non-neoplastic,1,0,I-II,dermaamin,val
+b3400ea8c5dbb5cf204b13236ac4c9f5,xa_53/xa_f2_43_b3400ea8.jpg,xanthomas,0,non-neoplastic,2,0,I-II,dermaamin,val
+b3c86bb9fac904880ece450b882ee8d6,ma-me_111/ma-me_f1_103_b3c86bb9.jpg,malignant melanoma,2,malignant,1,0,I-II,dermaamin,val
+b475283f3a59087bdede46c463753b12,ju-xa_149/ju-xa_f3_41_b475283f.jpg,juvenile xanthogranuloma,0,non-neoplastic,3,1,III-IV,dermaamin,val
+b50593fbab284441423b0f25ace22908,st_67/st_f1_20_b50593fb.jpg,striae,0,non-neoplastic,1,0,I-II,dermaamin,val
+b5f635cc972221033ffba28dff5ca7bb,ph_348/ph_f2_192_b5f635cc.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+b7132d088e07158704bfd67d3178681c,demy_151/demy_f4_48_b7132d08.jpg,dermatomyositis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+b77dbc8320fad972ba6be08e8baba6f6,fi-er_125/fi-er_f4_6_b77dbc83.jpg,fixed eruptions,0,non-neoplastic,4,1,III-IV,dermaamin,val
+b7969c6c59a5783c9d2284e45dfc2c74,ep-bu_70/ep-bu_f5_28_b7969c6c.jpg,epidermolysis bullosa,0,non-neoplastic,5,2,V-VI,dermaamin,val
+b7a2e8937bb8f5ba34015727d7fed227,po-wi-st_59/po-wi-st_f5_4_b7a2e893.jpg,port wine stain,1,benign,5,2,V-VI,dermaamin,val
+b7bef6a70726af17d4945654d94e413a,ba-ce-ca-mo_62/ba-ce-ca-mo_f1_19_b7bef6a7.jpg,basal cell carcinoma morpheiform,2,malignant,1,0,I-II,dermaamin,val
+b7c9c9e7e0eea10cd8262115ccf514d9,ap-cu_72/ap-cu_f3_34_b7c9c9e7.jpg,aplasia cutis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+b8b10fd021b717ac6fbc16228fac527f,ep-ne_91/ep-ne_f2_47_b8b10fd0.jpg,epidermal nevus,1,benign,2,0,I-II,dermaamin,val
+b8bf2ccc8ceeb97d4bc30c16d536834f,nefi_189/nefi_f2_2_b8bf2ccc.jpg,neurofibromatosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+b91c83b771f230c29cc22d034200bdae,ne-ne_86/ne-ne_f1_48_b91c83b7.jpg,nevocytic nevus,1,benign,1,0,I-II,dermaamin,val
+b9677d43bff719c0303324b815f45ce3,scmy_108/scmy_f2_0_b9677d43.jpg,scleromyxedema,0,non-neoplastic,2,0,I-II,dermaamin,val
+b9830cce29d05b9664aaef955890b07e,scde_309/scde_f2_197_b9830cce.jpg,scleroderma,0,non-neoplastic,2,0,I-II,dermaamin,val
+b9895f11b835c71e9039eed62c63592c,scab_339/scab_f5_91_b9895f11.jpg,scabies,0,non-neoplastic,5,2,V-VI,dermaamin,val
+b995b00ca0f6e3a5ac881db2d40a5c34,su-sp-me-ss_118/su-sp-me-ss_f1_77_b995b00c.jpg,superficial spreading melanoma ssm,2,malignant,1,0,I-II,dermaamin,val
+ba188c63a750b85546eaa07c06f5c796,demy_151/demy_f2_38_ba188c63.jpg,dermatomyositis,0,non-neoplastic,2,0,I-II,dermaamin,val
+ba27cb751e2206d835f02b35aea42a7c,sq-ce-ca_581/sq-ce-ca_f1_216_ba27cb75.jpg,squamous cell carcinoma,2,malignant,1,0,I-II,dermaamin,val
+ba3c6812b30415ab25aecd8fac72e634,ne-de_361/ne-de_f4_223_ba3c6812.jpg,neutrophilic dermatoses,0,non-neoplastic,4,1,III-IV,dermaamin,val
+ba54c4b58038f4b892fbf09bde4912c9,al-co-de_430/al-co-de_f2_34_ba54c4b5.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+ba807276a070010ad3231795bb61eb2c,pr-no_170/pr-no_f4_84_ba807276.jpg,prurigo nodularis,1,benign,4,1,III-IV,dermaamin,val
+bb0c7512e5b53519da44d300d5c97a52,al-co-de_430/al-co-de_f2_205_bb0c7512.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+bb50db007a517645b895d1dde3b3714f,al-co-de_430/al-co-de_f2_285_bb50db00.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+bcc9120c49a88f03940d0171d4c4e02a,vi_166/vi_f4_99_bcc9120c.jpg,vitiligo,0,non-neoplastic,4,1,III-IV,dermaamin,val
+bdcae0870e1f74a597b701531313eb76,ti-bi_73/ti-bi_f1_19_bdcae087.jpg,tick bite,0,non-neoplastic,1,0,I-II,dermaamin,val
+bdd9c8bff47f5632376d1438030395c2,ph_348/ph_f2_255_bdd9c8bf.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+bebaf5073093ee147a5b4a64d6b6adcd,ac-ni_92/ac-ni_f4_15_bebaf507.jpg,acanthosis nigricans,0,non-neoplastic,4,1,III-IV,dermaamin,val
+becd5bd020c3c10ad6d68daa8dd13ca4,scmy_108/scmy_f2_43_becd5bd0.jpg,scleromyxedema,0,non-neoplastic,2,0,I-II,dermaamin,val
+bee88dc65d5e44cd737ec52175801940,sq-ce-ca_581/sq-ce-ca_f2_218_bee88dc6.jpg,squamous cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+bf0ac1fa54c864abb0672fd6bab8722c,di-ac-po_60/di-ac-po_f4_24_bf0ac1fa.jpg,disseminated actinic porokeratosis,1,benign,4,1,III-IV,dermaamin,val
+bf1264ef56aea8a76c2e36654bf545ec,ne-li_123/ne-li_f4_61_bf1264ef.jpg,necrobiosis lipoidica,0,non-neoplastic,4,1,III-IV,dermaamin,val
+bfb31ace3fade7c1e951589415ccb544,vi_166/vi_f1_8_bfb31ace.jpg,vitiligo,0,non-neoplastic,1,0,I-II,dermaamin,val
+bfeede852aaa590eeae10fd7607163f9,se-ke_69/se-ke_f3_33_bfeede85.jpg,seborrheic keratosis,1,benign,3,1,III-IV,dermaamin,val
+c067262614a13f599b26c55474b3dd82,rh_91/rh_f2_28_c0672626.jpg,rhinophyma,0,non-neoplastic,2,0,I-II,dermaamin,val
+c0b9abe0d45e9cafe1c77d3a29c567b1,rh_91/rh_f1_73_c0b9abe0.jpg,rhinophyma,0,non-neoplastic,1,0,I-II,dermaamin,val
+c0de110fb3fb880b122cc8f058b731af,su-sp-me-ss_118/su-sp-me-ss_f2_35_c0de110f.jpg,superficial spreading melanoma ssm,2,malignant,2,0,I-II,dermaamin,val
+c0fc80d4c53cd71ca429e891c75043d4,ne-de_361/ne-de_f2_194_c0fc80d4.jpg,neutrophilic dermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+c118b6069451caeb0ced3cec5ca41fb1,mu_92/mu_f1_17_c118b606.jpg,mucinosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+c211433ad5840b99351e89e03f8d35f7,ly_100/ly_f2_79_c211433a.jpg,lymphangioma,1,benign,2,0,I-II,dermaamin,val
+c28a8c3ba8a8faf7ba61596fa5138970,ac-au-bu-di-ge_67/ac-au-bu-di-ge_f2_12_c28a8c3b.jpg,acquired autoimmune bullous diseaseherpes gestationis,0,non-neoplastic,2,0,I-II,dermaamin,val
+c2c8d2bd931021a5f16735f1f25d8474,fo_342/fo_f4_160_c2c8d2bd.jpg,folliculitis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+c3c2f409e868f7b33a6d0d35849fa048,se-de_126/se-de_f1_46_c3c2f409.jpg,seborrheic dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+c3ca512f04f1385d42ecefa62b76fb02,ro_102/ro_f4_71_c3ca512f.jpg,rosacea,0,non-neoplastic,4,1,III-IV,dermaamin,val
+c46504f54b55c023729718e3f26fe364,se-de_126/se-de_f1_21_c46504f5.jpg,seborrheic dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+c4661ae90f74af86143c4e32f2b4495f,lu-er_410/lu-er_f3_77_c4661ae9.jpg,lupus erythematosus,0,non-neoplastic,3,1,III-IV,dermaamin,val
+c52074f991a37d6570d1b82ff645a0d4,li-pl_491/li-pl_f2_31_c52074f9.jpg,lichen planus,0,non-neoplastic,2,0,I-II,dermaamin,val
+c531ae0dde8ce4f00b0c2dafa921b051,hi_90/hi_f2_54_c531ae0d.jpg,hidradenitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+c544508bcf0798b937aad5dfc2d01605,ph_348/ph_f1_253_c544508b.jpg,photodermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+c572567082b1dd060aa66019a85b9d6a,scmy_108/scmy_f2_25_c5725670.jpg,scleromyxedema,0,non-neoplastic,2,0,I-II,dermaamin,val
+c5af585a16245dc7a70c02a7df8157b6,sy_127/sy_f2_5_c5af585a.jpg,syringoma,1,benign,2,0,I-II,dermaamin,val
+c5e27c3e2b64d8d39b1318ed1291d9db,py-gr_113/py-gr_f3_15_c5e27c3e.jpg,pyogenic granuloma,1,benign,3,1,III-IV,dermaamin,val
+c605f6e202e48de1f624e085f5316ffe,pr-no_170/pr-no_f3_109_c605f6e2.jpg,prurigo nodularis,1,benign,3,1,III-IV,dermaamin,val
+c6501c4135e1a60db7ecc056b993c999,ic-vu_65/ic-vu_f2_2_c6501c41.jpg,ichthyosis vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+c66ac6fc9cc07f8640aee8d82f033e75,scde_309/scde_f3_242_c66ac6fc.jpg,scleroderma,0,non-neoplastic,3,1,III-IV,dermaamin,val
+c709e2c009ba0746266fe898ee19a2a2,fi-er_125/fi-er_f1_42_c709e2c0.jpg,fixed eruptions,0,non-neoplastic,1,0,I-II,dermaamin,val
+c85a414180c75d978fb7259f2781b72e,su-sp-me-ss_118/su-sp-me-ss_f2_117_c85a4141.jpg,superficial spreading melanoma ssm,2,malignant,2,0,I-II,dermaamin,val
+c85eedc89cbdfd839248e8f58a20234e,li-pl_491/li-pl_f2_62_c85eedc8.jpg,lichen planus,0,non-neoplastic,2,0,I-II,dermaamin,val
+c8c63f5f347e408981de99a00cbd255d,co-ne_68/co-ne_f3_0_c8c63f5f.jpg,congenital nevus,1,benign,3,1,III-IV,dermaamin,val
+c9520239ed47055409f8f9e0aabcbdbe,ur_151/ur_f1_72_c9520239.jpg,urticaria,0,non-neoplastic,1,0,I-II,dermaamin,val
+ca10879dce875ad5379b9a5198ffcf0f,mu-cy_79/mu-cy_f2_13_ca10879d.jpg,mucous cyst,1,benign,2,0,I-II,dermaamin,val
+ca33407ab1e504ec6249e22d0436490a,ka-sa_156/ka-sa_f4_23_ca33407a.jpg,kaposi sarcoma,2,malignant,4,1,III-IV,dermaamin,val
+ca60549b844123b023a964bed4a2de16,su-da-sk_66/su-da-sk_f3_18_ca60549b.jpg,sun damaged skin,0,non-neoplastic,3,1,III-IV,dermaamin,val
+cac27ffb85498c41d0759b81400720dc,ep-bu_70/ep-bu_f3_30_cac27ffb.jpg,epidermolysis bullosa,0,non-neoplastic,3,1,III-IV,dermaamin,val
+cb0b1cf45773e9d1d0630386b52ae71e,sa_349/sa_f1_76_cb0b1cf4.jpg,sarcoidosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+cb0bd0c2a0c3050db2384a371a5a83c9,ec_204/ec_f2_81_cb0bd0c2.jpg,eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+cb399ec010d1031fbaa1dad093a3a328,ka-sa_156/ka-sa_f1_3_cb399ec0.jpg,kaposi sarcoma,2,malignant,1,0,I-II,dermaamin,val
+cb909e8c25dd2bbb91b0995654bd5a72,ke_156/ke_f1_85_cb909e8c.jpg,keloid,0,non-neoplastic,1,0,I-II,dermaamin,val
+cbaf62a632c770604eed40ca3c43adf6,li-si_97/li-si_f2_53_cbaf62a6.jpg,lichen simplex,0,non-neoplastic,2,0,I-II,dermaamin,val
+cbce0a9f9ef16752dc6ac47637b0748f,py-gr_113/py-gr_f2_37_cbce0a9f.jpg,pyogenic granuloma,1,benign,2,0,I-II,dermaamin,val
+cc25be52fe822626a6aa08b62b6517fd,fa-de_66/fa-de_f2_53_cc25be52.jpg,factitial dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+cc656faa35656d6e2a4ae7137283f5f5,pi-ru-pi_278/pi-ru-pi_f2_18_cc656faa.jpg,pityriasis rubra pilaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+cc7e7038d92b35a2d0900535ca263c81,eh-da-sy_127/eh-da-sy_f1_79_cc7e7038.jpg,ehlers danlos syndrome,0,non-neoplastic,1,0,I-II,dermaamin,val
+cccc3f58380836361e94814c3ce1e520,ur-pi_112/ur-pi_f3_20_cccc3f58.jpg,urticaria pigmentosa,0,non-neoplastic,3,1,III-IV,dermaamin,val
+ccd53f1e32fc82a22fbabb832ac5c073,sa_349/sa_f4_29_ccd53f1e.jpg,sarcoidosis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+cd0333364acb437aa8effd11871c147a,li-pl_491/li-pl_f1_206_cd033336.jpg,lichen planus,0,non-neoplastic,1,0,I-II,dermaamin,val
+cd14790c99157e0b15cb94e6c6cf8416,ly-di_129/ly-di_f1_87_cd14790c.jpg,lyme disease,0,non-neoplastic,1,0,I-II,dermaamin,val
+cd1ae8fce91885a08911a68aff7d5a20,demy_151/demy_f3_71_cd1ae8fc.jpg,dermatomyositis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+cd230500816d55addbbecd89a969d851,pi-ro_193/pi-ro_f6_90_cd230500.jpg,pityriasis rosea,0,non-neoplastic,6,2,V-VI,dermaamin,val
+cd67345f9cd8e83b80706726a076ce66,fo_342/fo_f4_38_cd67345f.jpg,folliculitis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+cd97c4945d1b6e8604c300412a32218a,fo-sp_100/fo-sp_f2_20_cd97c494.jpg,fordyce spots,1,benign,2,0,I-II,dermaamin,val
+cd9c346e519815f7bce846aefd4f6306,be-di_63/be-di_f4_9_cd9c346e.jpg,behcets disease,0,non-neoplastic,4,1,III-IV,dermaamin,val
+ce123c8a38d3da4112480b175c948142,ma-me_111/ma-me_f2_84_ce123c8a.jpg,malignant melanoma,2,malignant,2,0,I-II,dermaamin,val
+ce8de2c3a4abaf5486cb271d29358369,sa_349/sa_f3_79_ce8de2c3.jpg,sarcoidosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+ce926c067e7b7482107fb9788195eac7,er-an-ce_88/er-an-ce_f3_30_ce926c06.jpg,erythema annulare centrifigum,0,non-neoplastic,3,1,III-IV,dermaamin,val
+ced8afb9a0ce6e8ef2dee8739222231f,ac-au-bu-di-ge_67/ac-au-bu-di-ge_f2_16_ced8afb9.jpg,acquired autoimmune bullous diseaseherpes gestationis,0,non-neoplastic,2,0,I-II,dermaamin,val
+ceef2b4e04aa77f1e8770b02bea8d55e,scmy_108/scmy_f3_65_ceef2b4e.jpg,scleromyxedema,0,non-neoplastic,3,1,III-IV,dermaamin,val
+cf2354dad42f309dfffae14e76888cff,sa_349/sa_f3_192_cf2354da.jpg,sarcoidosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+cfd8694ca639f7a637cb5b423bc848df,po-wi-st_59/po-wi-st_f2_41_cfd8694c.jpg,port wine stain,1,benign,2,0,I-II,dermaamin,val
+d000bb6cd83fee0b24618fce9e008c2b,sa_349/sa_f2_104_d000bb6c.jpg,sarcoidosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+d05a9fe83cf48fc727d48995f4ff06b5,ec_204/ec_f2_94_d05a9fe8.jpg,eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+d06e317117c8d09d7b98e550af521d46,ac-vu_335/ac-vu_f2_66_d06e3171.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+d08d2ffc6fadc4d899904d9a63089ca2,ac_183/ac_f2_44_d08d2ffc.jpg,acne,0,non-neoplastic,2,0,I-II,dermaamin,val
+d09fabea9055615af7dba6136f2e21fd,ac-vu_335/ac-vu_f1_111_d09fabea.jpg,acne vulgaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+d0b0400c882ead562db99693b7548504,sq-ce-ca_581/sq-ce-ca_f3_138_d0b0400c.jpg,squamous cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+d123b19c0ea47f26eef7a9847b1baf8d,ne-se-ja_95/ne-se-ja_f1_12_d123b19c.jpg,nevus sebaceous of jadassohn,1,benign,1,0,I-II,dermaamin,val
+d1f747c044909bf6d6fd62d8e74bec0d,lu-su_111/lu-su_f1_76_d1f747c0.jpg,lupus subacute,0,non-neoplastic,1,0,I-II,dermaamin,val
+d2759e6c59ad633ba331d11c404a81f6,dy-ec_83/dy-ec_f3_64_d2759e6c.jpg,dyshidrotic eczema,0,non-neoplastic,3,1,III-IV,dermaamin,val
+d28d3c4548f7d21b34cd5908b110984f,te_126/te_f2_81_d28d3c45.jpg,telangiectases,1,benign,2,0,I-II,dermaamin,val
+d29300ed31f22f17c073801d27b44d61,li-pl_491/li-pl_f5_182_d29300ed.jpg,lichen planus,0,non-neoplastic,5,2,V-VI,dermaamin,val
+d2aca2ffeb99dbc953b1ebd8ed92cc24,pi_53/pi_f2_5_d2aca2ff.jpg,pilomatricoma,1,benign,2,0,I-II,dermaamin,val
+d2bf94754da3228049ba1ebb97e8b496,ne-se-ja_95/ne-se-ja_f5_15_d2bf9475.jpg,nevus sebaceous of jadassohn,1,benign,5,2,V-VI,dermaamin,val
+d320e0627e519f41c9adee8e081561c6,ac-vu_335/ac-vu_f5_90_d320e062.jpg,acne vulgaris,0,non-neoplastic,5,2,V-VI,dermaamin,val
+d37f6e140d30bc85a3ed75e47b6c9525,ph_348/ph_f2_215_d37f6e14.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+d3d5cfff71416d2044cde529ceeb406b,al-co-de_430/al-co-de_f2_103_d3d5cfff.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+d43eb00c53afd7b8acf4a2d3f5c4954a,lu-er_410/lu-er_f2_147_d43eb00c.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+d44a546f078bbcafcdeee1b467e35c6c,mu-cy_79/mu-cy_f3_60_d44a546f.jpg,mucous cyst,1,benign,3,1,III-IV,dermaamin,val
+d47e50b619f2a6f4493375a247e0a134,da-di_153/da-di_f3_76_d47e50b6.jpg,dariers disease,0,non-neoplastic,3,1,III-IV,dermaamin,val
+d507ee3b2cb5a8e77c184e11b5a67727,ph_348/ph_f2_77_d507ee3b.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+d5c29908cd18646863ac71c62179837c,fi-er_125/fi-er_f3_78_d5c29908.jpg,fixed eruptions,0,non-neoplastic,3,1,III-IV,dermaamin,val
+d5e975424bd03500c176cb103f90fe22,po_127/po_f1_3_d5e97542.jpg,porphyria,0,non-neoplastic,1,0,I-II,dermaamin,val
+d662d1dc3e783fc7705051c756069f42,mi_112/mi_f1_101_d662d1dc.jpg,milia,1,benign,1,0,I-II,dermaamin,val
+d66375120f60d71f2c14adc76f047b3a,py-gr_113/py-gr_f1_106_d6637512.jpg,pyogenic granuloma,1,benign,1,0,I-II,dermaamin,val
+d68a4226d8f70923c584383e5c434cfa,dr-er_200/dr-er_f2_48_d68a4226.jpg,drug eruption,0,non-neoplastic,2,0,I-II,dermaamin,val
+d7736d209254bcc450b1349762990411,ac-ni_92/ac-ni_f1_23_d7736d20.jpg,acanthosis nigricans,0,non-neoplastic,1,0,I-II,dermaamin,val
+d80eb8dcd60ddbbadecd602d7e3234be,sq-ce-ca_581/sq-ce-ca_f3_13_d80eb8dc.jpg,squamous cell carcinoma,2,malignant,3,1,III-IV,dermaamin,val
+d888164ff416adf7a9049f5e5fe3efe3,me_261/me_f2_58_d888164f.jpg,melanoma,2,malignant,2,0,I-II,dermaamin,val
+d8b3dc2a65b4cec451a05d16dba218a1,na-co_73/na-co_f5_42_d8b3dc2a.jpg,naevus comedonicus,1,benign,5,2,V-VI,dermaamin,val
+d8df89bb128c714499234847d0a790df,ne-de_361/ne-de_f1_88_d8df89bb.jpg,neutrophilic dermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+d8f122b99779ad61a1fda1ee1cadeb84,scde_309/scde_f1_124_d8f122b9.jpg,scleroderma,0,non-neoplastic,1,0,I-II,dermaamin,val
+d98bea04bd38bb2f6591bcb2a0336eff,so-cy-ba-ce-ca_66/so-cy-ba-ce-ca_f2_38_d98bea04.jpg,solid cystic basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+d9f812b38d451cd2ecdfea22ce8d133c,be-ne_63/be-ne_f2_56_d9f812b3.jpg,becker nevus,1,benign,2,0,I-II,dermaamin,val
+da2990238533feb26d7d0b8f61a6f528,ps_653/ps_f3_386_da299023.jpg,psoriasis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+da9dd5166cb550ea248b2afdbc89900d,in-pi_102/in-pi_f2_43_da9dd516.jpg,incontinentia pigmenti,0,non-neoplastic,2,0,I-II,dermaamin,val
+daa62b843848a57cf43017597935af45,ac-ke_175/ac-ke_f2_130_daa62b84.jpg,actinic keratosis,2,malignant,2,0,I-II,dermaamin,val
+dac0d205a642300f6587763abb5f0e15,xe-pi_81/xe-pi_f2_27_dac0d205.jpg,xeroderma pigmentosum,0,non-neoplastic,2,0,I-II,dermaamin,val
+daea05561ea23255a785dc95465013bf,dr-er_200/dr-er_f3_115_daea0556.jpg,drug eruption,0,non-neoplastic,3,1,III-IV,dermaamin,val
+dafd1b7a4729d0ad166716d8d52702f2,lu-er_410/lu-er_f2_301_dafd1b7a.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+db021a920b2e61c5c6b89e51c4dbb838,li-si_97/li-si_f3_45_db021a92.jpg,lichen simplex,0,non-neoplastic,3,1,III-IV,dermaamin,val
+db4a08b4024363b4d2eaa3026e84e764,ur-pi_112/ur-pi_f1_30_db4a08b4.jpg,urticaria pigmentosa,0,non-neoplastic,1,0,I-II,dermaamin,val
+db670ef93470e6251ab56e40e3302c87,pu-ps_53/pu-ps_f2_19_db670ef9.jpg,pustular psoriasis,0,non-neoplastic,2,0,I-II,dermaamin,val
+db8bd9fc4ed9cd372a217763e4a6b76c,mi_112/mi_f2_82_db8bd9fc.jpg,milia,1,benign,2,0,I-II,dermaamin,val
+dbaaaf438d822950b52e1ccc75435333,se-ke_69/se-ke_f4_13_dbaaaf43.jpg,seborrheic keratosis,1,benign,4,1,III-IV,dermaamin,val
+dc753ad55344577ded9155f9dc7bd176,dr-er_200/dr-er_f1_175_dc753ad5.jpg,drug eruption,0,non-neoplastic,1,0,I-II,dermaamin,val
+dd1706ef3de5fc42423745ab67f964db,sy_127/sy_f2_74_dd1706ef.jpg,syringoma,1,benign,2,0,I-II,dermaamin,val
+ddae49c6b9f879444bfcdd1e6abd8325,ba-ce-ca_468/ba-ce-ca_f1_49_ddae49c6.jpg,basal cell carcinoma,2,malignant,1,0,I-II,dermaamin,val
+de0b8a88c10b392c990a4109d7483e95,ec_204/ec_f6_163_de0b8a88.jpg,eczema,0,non-neoplastic,6,2,V-VI,dermaamin,val
+de0e9bac04cb88feac8916e559538b7e,na-co_73/na-co_f2_52_de0e9bac.jpg,naevus comedonicus,1,benign,2,0,I-II,dermaamin,val
+de2514c9568c09a89158a1b7fa0f99c5,er-mu_236/er-mu_f1_18_de2514c9.jpg,erythema multiforme,0,non-neoplastic,1,0,I-II,dermaamin,val
+de49050472666ae8573048c5d768c8b7,ne-ne_86/ne-ne_f1_72_de490504.jpg,nevocytic nevus,1,benign,1,0,I-II,dermaamin,val
+dec1aaa95856ce82fe80154b36fdba46,st-jo-sy_113/st-jo-sy_f1_81_dec1aaa9.jpg,stevens johnson syndrome,0,non-neoplastic,1,0,I-II,dermaamin,val
+df793da81b7dca0e34644d8382ecba89,be-ne_63/be-ne_f1_48_df793da8.jpg,becker nevus,1,benign,1,0,I-II,dermaamin,val
+df92d66f6b5d89715b690be50a36424e,pi-ru-pi_278/pi-ru-pi_f6_49_df92d66f.jpg,pityriasis rubra pilaris,0,non-neoplastic,6,2,V-VI,dermaamin,val
+df97967c86e9834c2d8015e643417ae7,fi-er_125/fi-er_f5_69_df97967c.jpg,fixed eruptions,0,non-neoplastic,5,2,V-VI,dermaamin,val
+dfae71d76e84de3d240a296bd40ff341,fo_342/fo_f1_162_dfae71d7.jpg,folliculitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+e05c59f6b34de41abd2c7587c41db077,ac-vu_335/ac-vu_f2_56_e05c59f6.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+e078907f52647e0799b69779079306c7,al-co-de_430/al-co-de_f2_350_e078907f.jpg,allergic contact dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+e09144b47d6b191678bda27f51ece0e5,scde_309/scde_f1_47_e09144b4.jpg,scleroderma,0,non-neoplastic,1,0,I-II,dermaamin,val
+e09f83c86ad0774ccc8c7b2c64e79a5c,ac-vu_335/ac-vu_f1_164_e09f83c8.jpg,acne vulgaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+e0a38024961fc28959c68774b661307f,fo_342/fo_f2_87_e0a38024.jpg,folliculitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+e11acfd663ce5433a07ab25e83d6a89a,pa_59/pa_f5_44_e11acfd6.jpg,paronychia,0,non-neoplastic,5,2,V-VI,dermaamin,val
+e1339d1889aa8ca20309c93c3994c548,nefi_189/nefi_f3_3_e1339d18.jpg,neurofibromatosis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+e1432f0b65c1489701929f89a01f192e,ac-vu_335/ac-vu_f1_208_e1432f0b.jpg,acne vulgaris,0,non-neoplastic,1,0,I-II,dermaamin,val
+e1673c9de5483c8f06c57d9b8b6a99df,ba-ce-ca_468/ba-ce-ca_f4_53_e1673c9d.jpg,basal cell carcinoma,2,malignant,4,1,III-IV,dermaamin,val
+e1dd242abfe4773794543f690ed99916,scab_339/scab_f5_183_e1dd242a.jpg,scabies,0,non-neoplastic,5,2,V-VI,dermaamin,val
+e21505fd85dd87707bdf819a90ca8306,ca-cu_80/ca-cu_f2_14_e21505fd.jpg,calcinosis cutis,0,non-neoplastic,2,0,I-II,dermaamin,val
+e2211feaccfd1bf07b4852601c37f9b6,li-pl_491/li-pl_f1_183_e2211fea.jpg,lichen planus,0,non-neoplastic,1,0,I-II,dermaamin,val
+e22fa7d3d665b0aae167876a5df06fdf,sq-ce-ca_581/sq-ce-ca_f4_309_e22fa7d3.jpg,squamous cell carcinoma,2,malignant,4,1,III-IV,dermaamin,val
+e27acdfe0da10605ec0a4ae3ca76f22e,ju-xa_149/ju-xa_f3_66_e27acdfe.jpg,juvenile xanthogranuloma,0,non-neoplastic,3,1,III-IV,dermaamin,val
+e2f30b555c046526f71c7dfd0cb19498,ly-di_129/ly-di_f6_74_e2f30b55.jpg,lyme disease,0,non-neoplastic,6,2,V-VI,dermaamin,val
+e2fbcd95df99653b88ce4c86406d86fc,ic-vu_65/ic-vu_f6_39_e2fbcd95.jpg,ichthyosis vulgaris,0,non-neoplastic,6,2,V-VI,dermaamin,val
+e330d92c592d7865e93658aca6a51323,sq-ce-ca_581/sq-ce-ca_f2_122_e330d92c.jpg,squamous cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+e36a4c4eec75df99bd208175e4279e50,sq-ce-ca_581/sq-ce-ca_f5_191_e36a4c4e.jpg,squamous cell carcinoma,2,malignant,5,2,V-VI,dermaamin,val
+e40a7afeeb13297d03ea4b996d60190d,ap-cu_72/ap-cu_f5_29_e40a7afe.jpg,aplasia cutis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+e4c5846a47bbe3b5370b5b3dc2e8d2ed,pi_53/pi_f1_34_e4c5846a.jpg,pilomatricoma,1,benign,1,0,I-II,dermaamin,val
+e61194e04e5e450a4d3d40de07d9f2ed,me_261/me_f5_150_e61194e0.jpg,melanoma,2,malignant,5,2,V-VI,dermaamin,val
+e64bc4a3e3dfc2db301f0b8c64253da5,me_261/me_f4_23_e64bc4a3.jpg,melanoma,2,malignant,4,1,III-IV,dermaamin,val
+e6919d4f7cf524992736b9a0cb7b2589,defi_79/defi_f4_27_e6919d4f.jpg,dermatofibroma,1,benign,4,1,III-IV,dermaamin,val
+e74b6e2c4948d21c738e190208e599e5,py-gr_113/py-gr_f3_107_e74b6e2c.jpg,pyogenic granuloma,1,benign,3,1,III-IV,dermaamin,val
+e770d054a79097cdc9a9d0fa93aa4048,demy_151/demy_f1_62_e770d054.jpg,dermatomyositis,0,non-neoplastic,1,0,I-II,dermaamin,val
+e79535703990d010134d60bde7afcf50,ps_653/ps_f3_239_e7953570.jpg,psoriasis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+e84edfc20dd37c3fce19f0f0e48c0560,ac-vu_335/ac-vu_f2_207_e84edfc2.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+e8eaa2fe5cdccbadf1e9eccf25b1ace4,pi-ro_193/pi-ro_f1_26_e8eaa2fe.jpg,pityriasis rosea,0,non-neoplastic,1,0,I-II,dermaamin,val
+e90b95902d55732b24595b9a6433cb8d,pi-cy_93/pi-cy_f2_20_e90b9590.jpg,pilar cyst,1,benign,2,0,I-II,dermaamin,val
+e912bad5716487bf8367b8f80f490c8c,fa-de_66/fa-de_f2_48_e912bad5.jpg,factitial dermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+e9550ec93d0ab041c7aac77e7e933b48,po-wi-st_59/po-wi-st_f3_10_e9550ec9.jpg,port wine stain,1,benign,3,1,III-IV,dermaamin,val
+e968f15efa4b4f00dfa7afe8cab22577,ne-li_123/ne-li_f1_42_e968f15e.jpg,necrobiosis lipoidica,0,non-neoplastic,1,0,I-II,dermaamin,val
+e977b48be6fb46a444908fb3b6f02f12,lu-er_410/lu-er_f2_246_e977b48b.jpg,lupus erythematosus,0,non-neoplastic,2,0,I-II,dermaamin,val
+ea17f0c0a04df6e65b171cc976ff0ba7,ac-vu_335/ac-vu_f2_61_ea17f0c0.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+ea19152434347b623f2e98c92ebd7938,me_261/me_f2_149_ea191524.jpg,melanoma,2,malignant,2,0,I-II,dermaamin,val
+eac5fe349143bfa8346ca7d7ca481627,ti-bi_73/ti-bi_f1_38_eac5fe34.jpg,tick bite,0,non-neoplastic,1,0,I-II,dermaamin,val
+eacc89d87bba39db2f6168c1a7a6d117,demy_151/demy_f3_84_eacc89d8.jpg,dermatomyositis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+eb7652e04c1c3ba509e0e6269cae7b5d,se-ke_69/se-ke_f2_57_eb7652e0.jpg,seborrheic keratosis,1,benign,2,0,I-II,dermaamin,val
+eb8fc90c6716f948a533986727bca286,ba-ce-ca_468/ba-ce-ca_f1_110_eb8fc90c.jpg,basal cell carcinoma,2,malignant,1,0,I-II,dermaamin,val
+ebbb5a35ed84c1979be363aab1e41170,ps_653/ps_f1_246_ebbb5a35.jpg,psoriasis,0,non-neoplastic,1,0,I-II,dermaamin,val
+ebd43efb0d832ecf4524e3f99a9be7f5,dr-er_200/dr-er_f4_126_ebd43efb.jpg,drug eruption,0,non-neoplastic,4,1,III-IV,dermaamin,val
+ec61f2a80eb538e8a65683ed35a325b0,my-fu_182/my-fu_f1_61_ec61f2a8.jpg,mycosis fungoides,2,malignant,1,0,I-II,dermaamin,val
+ec8afda6ecbc7b021e90222ad4b9e181,st-ed_69/st-ed_f4_21_ec8afda6.jpg,stasis edema,0,non-neoplastic,4,1,III-IV,dermaamin,val
+eca2a213da1b17b7ecb6d5ba39410530,ur_151/ur_f3_24_eca2a213.jpg,urticaria,0,non-neoplastic,3,1,III-IV,dermaamin,val
+ecb358bd112ba5da490e99bb9c015fca,ec_204/ec_f4_135_ecb358bd.jpg,eczema,0,non-neoplastic,4,1,III-IV,dermaamin,val
+eceba960d5e7046152318e4a2b3b1714,ro_102/ro_f3_24_eceba960.jpg,rosacea,0,non-neoplastic,3,1,III-IV,dermaamin,val
+eceed388f93e0672bc80fc57b5f74709,ur_151/ur_f3_43_eceed388.jpg,urticaria,0,non-neoplastic,3,1,III-IV,dermaamin,val
+ed228a344a6ebf37caa14185c953bcd7,ca-cu_80/ca-cu_f1_41_ed228a34.jpg,calcinosis cutis,0,non-neoplastic,1,0,I-II,dermaamin,val
+ed277f414662d8203eeb4a5ddbd58644,ma-me_111/ma-me_f1_37_ed277f41.jpg,malignant melanoma,2,malignant,1,0,I-II,dermaamin,val
+ed98e6a44d55f939150cd6a2983bf0db,ne-se-ja_95/ne-se-ja_f4_84_ed98e6a4.jpg,nevus sebaceous of jadassohn,1,benign,4,1,III-IV,dermaamin,val
+ee1b587b6fc0aece6127f7d63954b646,nede_69/nede_f2_32_ee1b587b.jpg,neurodermatitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+ee7324b30b40ace839aa4f8b795f2abb,da-di_153/da-di_f2_50_ee7324b3.jpg,dariers disease,0,non-neoplastic,2,0,I-II,dermaamin,val
+ee93be8080b3d5f5535f4e4273033bb1,me_261/me_f2_157_ee93be80.jpg,melanoma,2,malignant,2,0,I-II,dermaamin,val
+eeb21ba99caa8e290c9db14eb9dee83b,ac-vu_335/ac-vu_f2_190_eeb21ba9.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+ef5608af30faac7773fed034987555c7,ph_348/ph_f2_276_ef5608af.jpg,photodermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+ef8eaf8b22691f41c206a6fff4933c49,dr-in-pi-ch_71/dr-in-pi-ch_f4_28_ef8eaf8b.jpg,drug induced pigmentary changes,0,non-neoplastic,4,1,III-IV,dermaamin,val
+f015e205eb8167043a2d3b8b75684e29,ep-bu_70/ep-bu_f1_40_f015e205.jpg,epidermolysis bullosa,0,non-neoplastic,1,0,I-II,dermaamin,val
+f0337540e6a56b4ac37469d1ab1183e9,mu-cy_79/mu-cy_f4_54_f0337540.jpg,mucous cyst,1,benign,4,1,III-IV,dermaamin,val
+f05814b16c942870efac8b0a98d51a0f,ac-vu_335/ac-vu_f3_332_f05814b1.jpg,acne vulgaris,0,non-neoplastic,3,1,III-IV,dermaamin,val
+f05ac72af29232518ba696da00c977e9,scde_309/scde_f3_236_f05ac72a.jpg,scleroderma,0,non-neoplastic,3,1,III-IV,dermaamin,val
+f0ef32fb0f69628ecdf8b28e4bc75da3,al-co-de_430/al-co-de_f1_312_f0ef32fb.jpg,allergic contact dermatitis,0,non-neoplastic,1,0,I-II,dermaamin,val
+f114c236f85ad835bb2a56a83e33219f,vi_166/vi_f4_85_f114c236.jpg,vitiligo,0,non-neoplastic,4,1,III-IV,dermaamin,val
+f128b4331ee4e8a26ed43c0082a64b98,ma-me_111/ma-me_f1_29_f128b433.jpg,malignant melanoma,2,malignant,1,0,I-II,dermaamin,val
+f15bc382e70cb3a1daec7092a79f4749,ec_204/ec_f1_67_f15bc382.jpg,eczema,0,non-neoplastic,1,0,I-II,dermaamin,val
+f1a0afa59c9e2602366067da6fbb9bae,fo_342/fo_f2_147_f1a0afa5.jpg,folliculitis,0,non-neoplastic,2,0,I-II,dermaamin,val
+f1b9042821c32197c1404685fe815d13,po-mi_78/po-mi_f2_64_f1b90428.jpg,porokeratosis of mibelli,1,benign,2,0,I-II,dermaamin,val
+f1bde18a426bbe28f463cff1f996bc0e,sa_349/sa_f1_197_f1bde18a.jpg,sarcoidosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+f1dec1f8072f0d430f6192e9e33a9dc3,pi_53/pi_f1_14_f1dec1f8.jpg,pilomatricoma,1,benign,1,0,I-II,dermaamin,val
+f23510d480f94688cac57996755d7ee8,fo_342/fo_f3_71_f23510d4.jpg,folliculitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+f23e351821a02c82d15b8873413dcf93,pr-no_170/pr-no_f2_102_f23e3518.jpg,prurigo nodularis,1,benign,2,0,I-II,dermaamin,val
+f2525ecb0c3d7fe29904578c14f19faa,pr-no_170/pr-no_f2_45_f2525ecb.jpg,prurigo nodularis,1,benign,2,0,I-II,dermaamin,val
+f3f52a4299c36393389378ad3cd32c80,su-da-sk_66/su-da-sk_f5_38_f3f52a42.jpg,sun damaged skin,0,non-neoplastic,5,2,V-VI,dermaamin,val
+f4095624923113ae2ab74e01f50e99eb,mi_112/mi_f1_51_f4095624.jpg,milia,1,benign,1,0,I-II,dermaamin,val
+f44fca3a13bdeb9e58b71a47814e4f46,sa_349/sa_f2_203_f44fca3a.jpg,sarcoidosis,0,non-neoplastic,2,0,I-II,dermaamin,val
+f4875d868b13d641edb2e0d87979a06c,nefi_189/nefi_f1_41_f4875d86.jpg,neurofibromatosis,0,non-neoplastic,1,0,I-II,dermaamin,val
+f48a8789a75eba7ef195c5fc8209550a,scde_309/scde_f1_185_f48a8789.jpg,scleroderma,0,non-neoplastic,1,0,I-II,dermaamin,val
+f5131b17762770c343563dbe376baf2a,al-co-de_430/al-co-de_f4_109_f5131b17.jpg,allergic contact dermatitis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+f5ac686229ec10ad69d9175606413329,ac-en_92/ac-en_f2_15_f5ac6862.jpg,acrodermatitis enteropathica,0,non-neoplastic,2,0,I-II,dermaamin,val
+f5d90ff7e670fa17a58c43eeb33d4b6a,ac_183/ac_f2_48_f5d90ff7.jpg,acne,0,non-neoplastic,2,0,I-II,dermaamin,val
+f5ef49a0de544750347a8516eb7bb3c1,my-fu_182/my-fu_f4_55_f5ef49a0.jpg,mycosis fungoides,2,malignant,4,1,III-IV,dermaamin,val
+f63bd076db52c4c0c0d05c277f9491e9,be-ne_63/be-ne_f1_14_f63bd076.jpg,becker nevus,1,benign,1,0,I-II,dermaamin,val
+f649c96aeb7ac1b46e5907dcb8f27ff7,ne-li_123/ne-li_f1_41_f649c96a.jpg,necrobiosis lipoidica,0,non-neoplastic,1,0,I-II,dermaamin,val
+f6a4ea5cfd04edb74ab3446cb8df11ca,my-fu_182/my-fu_f1_96_f6a4ea5c.jpg,mycosis fungoides,2,malignant,1,0,I-II,dermaamin,val
+f706cf617d49155bacd485fd0a3c3953,ne-de_361/ne-de_f1_59_f706cf61.jpg,neutrophilic dermatoses,0,non-neoplastic,1,0,I-II,dermaamin,val
+f77f8cc0a7c0bd4931b3dcfebc600453,ne-de_361/ne-de_f2_230_f77f8cc0.jpg,neutrophilic dermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+f78b8cea183120686879378e204a6c22,ac-vu_335/ac-vu_f2_182_f78b8cea.jpg,acne vulgaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+f8973fa83f06a5afe28e9f9a63e0239e,dr-er_200/dr-er_f5_143_f8973fa8.jpg,drug eruption,0,non-neoplastic,5,2,V-VI,dermaamin,val
+f8f48995a2ae8a1c7ee368478ac52bce,ne-de_361/ne-de_f3_205_f8f48995.jpg,neutrophilic dermatoses,0,non-neoplastic,3,1,III-IV,dermaamin,val
+f93cefdc0718199fa2877d03cfba5c7a,lu-er_410/lu-er_f3_88_f93cefdc.jpg,lupus erythematosus,0,non-neoplastic,3,1,III-IV,dermaamin,val
+f99d69b5bfedb551536ae12279ca9ab9,ke-pi_78/ke-pi_f2_27_f99d69b5.jpg,keratosis pilaris,0,non-neoplastic,2,0,I-II,dermaamin,val
+fa13dce3111cf676f6ac05ac8a942cc4,gr-an_211/gr-an_f1_107_fa13dce3.jpg,granuloma annulare,0,non-neoplastic,1,0,I-II,dermaamin,val
+fa13f97cd615583f9f04d482b51c18ea,ps_653/ps_f5_269_fa13f97c.jpg,psoriasis,0,non-neoplastic,5,2,V-VI,dermaamin,val
+fac177c114ee529df63eb023611cfd0b,in-pi_102/in-pi_f3_75_fac177c1.jpg,incontinentia pigmenti,0,non-neoplastic,3,1,III-IV,dermaamin,val
+faf05b4143793e6704d256f04af590f8,ac-ni_92/ac-ni_f2_51_faf05b41.jpg,acanthosis nigricans,0,non-neoplastic,2,0,I-II,dermaamin,val
+faf0a7869859569ca04155f81005c11f,ac_183/ac_f3_101_faf0a786.jpg,acne,0,non-neoplastic,3,1,III-IV,dermaamin,val
+faf2bea7e796f71d1661dd5d75d8454e,vi_166/vi_f2_84_faf2bea7.jpg,vitiligo,0,non-neoplastic,2,0,I-II,dermaamin,val
+fb1feb5dbf0038eee9348a3740cef6f9,su-sp-me-ss_118/su-sp-me-ss_f1_52_fb1feb5d.jpg,superficial spreading melanoma ssm,2,malignant,1,0,I-II,dermaamin,val
+fb416b58b48ab0a336a9827c4699cca0,ur_151/ur_f1_95_fb416b58.jpg,urticaria,0,non-neoplastic,1,0,I-II,dermaamin,val
+fb57531df8274f14fe60e71ac27095d2,ec_204/ec_f2_79_fb57531d.jpg,eczema,0,non-neoplastic,2,0,I-II,dermaamin,val
+fb7c974e189e0dc9cbd83e2d22835e94,ba-ce-ca_468/ba-ce-ca_f2_35_fb7c974e.jpg,basal cell carcinoma,2,malignant,2,0,I-II,dermaamin,val
+fbd17e3c67810488777ba372cb4d15c3,sa_349/sa_f4_304_fbd17e3c.jpg,sarcoidosis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+fc0dc3314d834e0963ca33b316e4eca8,fa-de_66/fa-de_f3_36_fc0dc331.jpg,factitial dermatitis,0,non-neoplastic,3,1,III-IV,dermaamin,val
+fc164f781ecb65dcc1740373f516dfa8,pa-co-re_150/pa-co-re_f5_44_fc164f78.jpg,papilomatosis confluentes and reticulate,0,non-neoplastic,5,2,V-VI,dermaamin,val
+fcad83c237e9001fd33a3cf22344801b,ps_653/ps_f4_70_fcad83c2.jpg,psoriasis,0,non-neoplastic,4,1,III-IV,dermaamin,val
+fcb0ed3a3f826ffe45b6aa794d9b6299,ur_151/ur_f1_69_fcb0ed3a.jpg,urticaria,0,non-neoplastic,1,0,I-II,dermaamin,val
+fd4ed381044a6bd3f6173a2d6e88540d,pr-no_170/pr-no_f2_98_fd4ed381.jpg,prurigo nodularis,1,benign,2,0,I-II,dermaamin,val
+fe1d319bf00127bf0cb755abddf2ee15,st_67/st_f1_3_fe1d319b.jpg,striae,0,non-neoplastic,1,0,I-II,dermaamin,val
+fe6768bdccbc4784eee03807361b0ac8,gr-an_211/gr-an_f4_86_fe6768bd.jpg,granuloma annulare,0,non-neoplastic,4,1,III-IV,dermaamin,val
+ff21a4d5aa612fb3143fc9c823a6f55b,ne-de_361/ne-de_f2_265_ff21a4d5.jpg,neutrophilic dermatoses,0,non-neoplastic,2,0,I-II,dermaamin,val
+ff27aa2fa61a28227ed8e2866eb9cbd1,ba-ce-ca_468/ba-ce-ca_f4_152_ff27aa2f.jpg,basal cell carcinoma,2,malignant,4,1,III-IV,dermaamin,val
+ff376d7fda946563d0b03d6649451d66,te_126/te_f2_109_ff376d7f.jpg,telangiectases,1,benign,2,0,I-II,dermaamin,val
+ff90a72933d50ce7dfe1788e4804d203,sq-ce-ca_581/sq-ce-ca_f1_113_ff90a729.jpg,squamous cell carcinoma,2,malignant,1,0,I-II,dermaamin,val

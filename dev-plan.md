@@ -92,12 +92,17 @@
 | Dec 1 | **Corrects Nov 24:** the desktop runs **Ubuntu 22.04 with Python 3.10.12**, not 24.04 / 3.12. Kept as is (code supports 3.10+; upgrading would cost time and risk the ROS setup on this machine) | B1 run on the desktop |
 | Dec 1 | ROS 2 Humble, sourced in `~/.bashrc`, sets `PYTHONPATH`; the project venv's `activate` script unsets it so ROS packages don't leak into the project or the lock file | B1 run on the desktop |
 | Dec 1 | **B1 closed.** torch 2.14.1+cu130 sees the RTX 4060. Batch 32, fp16 autocast, 224 px: ResNet-50 326 img/s, 1.8 GB peak; DINOv2 ViT-S/14 329 img/s, 1.95 GB; ViT-B/14 113 img/s, 4.4 GB, so ViT-B is a viable B3 candidate. Versions pinned in `requirements-lock.txt` | `results/env_check.json` |
+| Dec 1 | **Compressed schedule:** B2 Dec 1–2, B3 Dec 2–3, B4 Dec 4–5, B5 (Grad-CAM figure) Dec 6, B6 Dec 6–8, B7 Dec 9–15; demo moved after the poster or cut | User approval; schedule slipped ~1 week |
+| Dec 1 | **Training label: 3-way** (non-neoplastic / benign / malignant) on all F17k-C images; score = P(malignant). Primary metric malignant vs. benign (matches DDI's biopsied tumors); malignant vs. rest secondary | User decision; keeps all data while matching DDI's task |
+| Dec 1 | **Interim external test: Atlas Dermatologico hold-out.** Train/val on DermaAmin images; test on all Atlas images (site shift; 56 malignant + 23 benign FST V–VI vs. 48 in the official test split). Replaces "held-out F17k-C subset" (Nov 24) | User decision |
+| Dec 1 | Drop the 296 F17k-C images with unknown FST | Fairness metrics and Group DRO need a skin type per image (2.6% of data) |
+| Dec 1 | Images from the F17k-C authors' renamed archive (Zenodo 11101338, `Fitzpatrick17k_CategorizedAbbrvs.zip`), downloaded by the user in a browser: sampled DermaAmin URLs (79% of images) all 404, and Zenodo blocks this machine with a 403 | B2 data check; user decision |
+| Dec 2 | Splits keep F17k-C's own train/val/test partition for DermaAmin images (its duplicate-aware split) → train 6,119 / val 885 / internal test 1,736; Atlas → external test 2,325. Also dropped 33 images with no source URL (site unknown) | B2 build; follows from the Dec 1 Atlas hold-out decision |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open
 | Decision | Options | Decide at | Input needed |
 |---|---|---|---|
-| Training label | Binary malignant vs. not, or F17k 3-way (collapsed to binary for DDI) | B2 checkpoint | How F17k-C labels map to DDI's |
 | Backbone | ResNet-50, DINOv2 ViT-S/14, ViT-B/14 (fits at batch 32: 4.4 GB) | B3 checkpoint | Validation results + memory/speed on the 4060 |
 | Diffusion model (stretch) | e.g., Stable Diffusion 1.5 / SDXL-Turbo | Only if starting the stretch | Fits in 8 GB? |
 
@@ -106,7 +111,8 @@
 - [x] B0 charter approved (Nov 24)
 - [x] B1: repo files written (Nov 24); env check passed on the RTX 4060 (Dec 1)
 - [x] Environment set up (Dec 1)
-- [ ] F17k-C images downloaded
+- [x] F17k-C images downloaded and verified (Dec 2): 11,065 split images, none missing or unreadable
+- [x] B2 checkpoint (Dec 2)
 
 ---
 
@@ -122,7 +128,8 @@
 
 **Data rules**
 - DDI is never used for training, tuning, threshold selection or early stopping.
-- Until DDI arrives, a held-out F17k-C subset (grouped as FST I–II, III–IV, V–VI to match DDI) stands in as the external test. It is never used for training or tuning either.
+- Until DDI arrives, the **Atlas Dermatologico** images of F17k-C (grouped as FST I–II, III–IV, V–VI to match DDI) stand in as the external test; training and validation use DermaAmin images only. The Atlas set is never used for training or tuning.
+- F17k-C images with unknown FST (`fst` = 0, 296 images) are dropped.
 - Stratify splits by FST and diagnosis; fix seeds; commit split CSVs (not images) to the repo.
 - Keep raw images out of git (`data/` in `.gitignore`).
 
@@ -193,14 +200,14 @@ Each bucket starts with a short plan for approval and ends at a checkpoint where
 
 | # | Bucket | Target dates | Output | Decision verified at checkpoint |
 |---|---|---|---|---|
-| B0 | Charter + decision log | Nov 24 | This document updated with charter, decision log and bucket list | Charter wording |
-| B1 | Repo skeleton + environment | Nov 24–25 | Repo layout, `requirements.txt`, `.gitignore`, GPU smoke-test script, README setup steps | Environment works on WSL (your run output); repo name |
-| B2 | Data pipeline | Nov 25–27 | F17k-C download/verify script, label mapping, split CSVs, split-statistics table, interim external-test set, DDI loader | **Training label**; split sizes per FST group |
-| B3 | Training + evaluation harness + baselines | Nov 27–30 | `train.py`, `evaluate.py` (per-FST ROC-AUC, gap, bootstrap CIs), ResNet-50 vs. DINOv2 ViT-S runs, **Figure: baseline gap** | **Backbone**; baseline gap is measurable |
-| B4 | Mitigations + ablation | Nov 30–Dec 3 | Color aug, balanced sampling, Group DRO; ablation table; **Figure: gap by method**; failed-run log | **Winning fix** by the DDI gap metric |
-| B5 | Explanations + minimal demo | Dec 3–4 | Grad-CAM figure (light vs. dark skin), minimal Streamlit page | Demo stays minimal |
-| B6 | Poster | Dec 4–8 | Poster sections mapped to the rubric, 5-minute script | Rubric coverage |
-| B7 | Final report | Dec 9–15 | IEEE report, 4–6 pages, ≥ 3 figures, code availability, member roles | Rubric coverage; repo made public |
+| B0 | Charter + decision log | Nov 24 ✅ | This document updated with charter, decision log and bucket list | Charter wording |
+| B1 | Repo skeleton + environment | Dec 1 ✅ | Repo layout, `requirements.txt`, `.gitignore`, GPU smoke-test script, README setup steps | Environment works on WSL (your run output); repo name |
+| B2 | Data pipeline | **Dec 1–2** | F17k-C download/verify script, label mapping, split CSVs, split-statistics table, interim external-test set, DDI loader | **Training label**; split sizes per FST group |
+| B3 | Training + evaluation harness + baselines | **Dec 2–3** | `train.py`, `evaluate.py` (per-FST ROC-AUC, gap, bootstrap CIs), ResNet-50 vs. DINOv2 ViT-S runs, **Figure: baseline gap** | **Backbone**; baseline gap is measurable |
+| B4 | Mitigations + ablation | **Dec 4–5** | Color aug, balanced sampling, Group DRO; ablation table; **Figure: gap by method**; failed-run log | **Winning fix** by the DDI gap metric |
+| B5 | Explanations (+ demo after poster, or cut) | **Dec 6** | Grad-CAM figure (light vs. dark skin); minimal Streamlit page only after the poster | Demo stays minimal |
+| B6 | Poster | **Dec 6–8** | Poster sections mapped to the rubric, 5-minute script | Rubric coverage |
+| B7 | Final report | Dec 9–15 | IEEE report, 4–6 pages, ≥ 3 figures, code availability, member roles; swap in DDI if access arrives | Rubric coverage; repo made public |
 | — | Stretch (only if B1–B5 are done) | — | Diffusion-generated darker-skin images; ISIC pretraining; OOD warning | — |
 
 ### Course deadlines inside the buckets

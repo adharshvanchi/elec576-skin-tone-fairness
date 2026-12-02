@@ -1,0 +1,37 @@
+{
+  "images_found": 16577,
+  "splits": {
+    "f17kc_test_external": {
+      "rows": 2325,
+      "missing": 0,
+      "unreadable": 0,
+      "ambiguous_names": 0,
+      "examples_missing": [],
+      "examples_unreadable": []
+    },
+    "f17kc_test_internal": {
+      "rows": 1736,
+      "missing": 0,
+      "unreadable": 0,
+      "ambiguous_names": 0,
+      "examples_missing": [],
+      "examples_unreadable": []
+    },
+    "f17kc_train": {
+      "rows": 6119,
+      "missing": 0,
+      "unreadable": 0,
+      "ambiguous_names": 0,
+      "examples_missing": [],
+      "examples_unreadable": []
+    },
+    "f17kc_val": {
+      "rows": 885,
+      "missing": 0,
+      "unreadable": 0,
+      "ambiguous_names": 0,
+      "examples_missing": [],
+      "examples_unreadable": []
+    }
+  }
+}

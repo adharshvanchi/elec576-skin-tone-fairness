@@ -19,6 +19,7 @@ Full charter, decision log, data and paper links: `dev-plan.md`. Submitted propo
 - Ask the **drift check** at every checkpoint (`dev-plan.md` §0).
 - **Never assume a decision**: interview the user about any choice not already in the decision log, and record each decision with its date and reason.
 - **No automatic commits.** Commit only when the user says so.
+- **`adharsh-tasks.md`** (gitignored, local only) is the user's single list of things only they can do (downloads, forms, emails, decisions). Add to it whenever something needs the user; keep it current.
 - DDI images are under a no-redistribution agreement: they stay in `data/` (gitignored) and are never used for training, tuning or threshold selection.
 - `project-rubric.md` is kept **locally** in this clone for review and rubric checks, but is gitignored (it contains a course password). Never commit it or quote the password. It was committed by mistake; on Dec 1 it was purged from git history and the cleaned history was force-pushed (see `dev-plan.md` §8).
 - Rubric inconsistencies to confirm with course staff: Step 2 says presentations are Dec 11/12 while the rest says Dec 9; the poster due date is written as "2025".
@@ -27,7 +28,8 @@ Full charter, decision log, data and paper links: `dev-plan.md`. Submitted propo
 - B0 (charter) approved Nov 24.
 - B1 done Dec 1 (pending user checkpoint sign-off): env check passed on the RTX 4060; results in `results/env_check.json`, versions in `requirements-lock.txt`. All three backbone candidates fit at batch 32.
 - DDI access requested; not yet confirmed granted.
-- Open decisions: training label (B2 checkpoint), backbone (B3 checkpoint).
+- B2 closed Dec 2: splits in `splits/`, stats in `results/split_stats.md`, images extracted to `data/f17k/` (re-create with `scripts/prepare_images.py --zip data/archives/Fitzpatrick17k_CategorizedAbbrvs.zip`). Decided Dec 1: 3-way label scored by P(malignant); Atlas Dermatologico hold-out as interim external test; unknown-FST images dropped. Images come from the Zenodo 11101338 zip, downloaded by the user (Zenodo blocks this machine).
+- Open decision: backbone (B3 checkpoint).
 
 ## Next step
-1. The schedule has slipped about a week and the poster is due **Dec 8, 5 pm** (availability form **Dec 2**). Before planning B2, propose compressed bucket dates to the user and get approval. Cut order if behind: E5 → stretch goals → demo.
+1. Finish B2 per the compressed schedule in `dev-plan.md` §6 (approved Dec 1). Poster due **Dec 8, 5 pm**. Cut order if behind: E5 → stretch goals → demo.

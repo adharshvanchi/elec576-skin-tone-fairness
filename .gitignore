@@ -2,10 +2,10 @@
 project-rubric.md
 
 # Data: raw images and DDI (no-redistribution agreement)
-data/
+/data/
 
 # Training outputs
-runs/
+/runs/
 *.pt
 *.pth
 *.ckpt
@@ -25,3 +25,6 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Personal task list (local only)
+adharsh-tasks.md
