@@ -1,0 +1,6 @@
+# E4: DINOv2 ViT-S/14 + Group DRO over FST group x label (eta=0.01); otherwise identical to E1
+name: e4_gdro_vits14
+backbone: vit_small_patch14_dinov2.lvd142m
+lr_backbone: 2.0e-5
+lr_head: 1.0e-3
+mitigation: [gdro]

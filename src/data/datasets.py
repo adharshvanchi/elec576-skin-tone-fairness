@@ -10,12 +10,14 @@ from PIL import Image
 from torch.utils.data import Dataset
 from torchvision import transforms as T
 
+from src.data.skin_tone_aug import SkinToneShift
+
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
 
 
-def default_transforms(train: bool, size: int = 224) -> T.Compose:
-    """Baseline transforms. Mitigation-specific augmentation (e.g. skin-tone color aug) is added in B4."""
+def default_transforms(train: bool, size: int = 224, skin_tone_p: float = 0.0) -> T.Compose:
+    """Baseline transforms; skin_tone_p > 0 adds the E2 skin-tone shift (after cropping, so it runs on 224 px)."""
     if train:
         ops = [
             T.RandomResizedCrop(size, scale=(0.6, 1.0)),
@@ -23,6 +25,8 @@ def default_transforms(train: bool, size: int = 224) -> T.Compose:
             T.RandomVerticalFlip(),
             T.RandomRotation(20),
         ]
+        if skin_tone_p > 0:
+            ops.append(SkinToneShift(p=skin_tone_p))
     else:
         ops = [T.Resize(int(size * 256 / 224)), T.CenterCrop(size)]
     return T.Compose(ops + [T.ToTensor(), T.Normalize(IMAGENET_MEAN, IMAGENET_STD)])

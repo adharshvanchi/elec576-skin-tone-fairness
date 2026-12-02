@@ -31,6 +31,7 @@ Full charter, decision log, data and paper links: `dev-plan.md`. Submitted propo
 - DDI access requested; not yet confirmed granted.
 - B2 closed Dec 2: splits in `splits/`, stats in `results/split_stats.md`, images extracted to `data/f17k/` (re-create with `scripts/prepare_images.py --zip data/archives/Fitzpatrick17k_CategorizedAbbrvs.zip`). Decided Dec 1: 3-way label scored by P(malignant); Atlas Dermatologico hold-out as interim external test; unknown-FST images dropped. Images come from the Zenodo 11101338 zip, downloaded by the user (Zenodo blocks this machine).
 - B3 closed Dec 2: backbone DINOv2 ViT-S/14; baselines show no significant skin-tone gap, so B4 adds a case-mix analysis; winner = smallest absolute gap. Figure 1 at `results/figures/fig1_baseline_gap.png`.
+- B4 runs done Dec 2: no fix narrows the Atlas gap (all shift toward FST V–VI, none significant); all keep AUC within 0.5 pts. Results in `results/b4_winner_table*.md`, Figure 3 at `results/figures/fig3_gap_by_method.png`. Decided Dec 2: no winner (a winner must also beat the baseline's |gap|); E5 cut. B4 closed.
 - Training runs: `scripts/run_configs.sh "0 1 2" configs/<x>.yaml` (in background); evaluate with `python -m src.evaluate`. Ask the user not to game on the PC during runs (shares the GPU, ~3× slower).
 
 ## Next step

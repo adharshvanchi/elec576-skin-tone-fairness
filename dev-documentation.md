@@ -150,15 +150,67 @@ A positive gap means worse on darker skin. The full table is in `results/metrics
 
 ---
 
-## What comes next (B4, Dec 2–5)
+## B4: Mitigations and case-mix analysis (Dec 2)
 
-ViT-S/14 with three fixes (3 seeds each), plus a case-mix-adjusted gap:
-- **E2:** skin-tone color shift in CIELAB space, toward a random Individual Typology Angle, applied to 50% of training images
-- **E3:** balanced sampling over 9 groups (skin type × label)
-- **E4:** Group DRO over the same 9 groups
-- **E5:** best combination, only if time allows
+### What happened
+1. **Three fixes implemented** on DINOv2 ViT-S/14, everything else identical to the E1 baseline:
+   - **E2, skin-tone color shift** (`src/data/skin_tone_aug.py`): each training image is converted to CIELAB color space, its skin tone is measured as the Individual Typology Angle (ITA) from the median lightness and yellowness, and the whole image is shifted so its tone lands on a randomly drawn ITA between −50 (dark) and +60 (very light). Applied to half of the training images. A uniform shift keeps the lesion's contrast with the skin around it.
+   - **E3, balanced sampling:** each of 9 groups (3 skin-type groups × 3 labels) is drawn equally often. The 53 dark-skin malignant training images are therefore seen about 14 times per epoch instead of once.
+   - **E4, Group DRO** (Sagawa et al. 2020): the model keeps a weight for each of the same 9 groups and raises the weight of whichever group currently has the highest loss (step size 0.01).
+2. **Checks before training:**
+   - The color conversion round-trips exactly.
+   - **ITA measured on our photos tracks the Fitzpatrick labels**: median ITA 52 for FST 1, 30 for FST 2, 20, 10, −10, and −26 for FST 6. This validates using ITA to simulate skin types.
+   - In a toy test, Group DRO raised the weight of an artificially hard group from 0.11 to 0.69.
+   - The balanced sampler draws every cell 632–722 times per epoch.
+3. **Case-mix analysis** (`src/evaluate.py`, evaluation only): restrict to tumor diagnoses that appear in both FST I–II and V–VI (10 diagnoses on Atlas, covering 91% and 96% of each group's tumors), then reweight the light-skin images so their disease mix matches the dark-skin group's (direct standardization).
+4. **Training:** 9 runs (3 fixes × 3 seeds), about 8 minutes each, all finished without errors. Best checkpoints came from epochs 5–20 (validation AUC 0.853–0.908).
+5. **Report:** `scripts/b4_report.py` writes the winner tables (`results/b4_winner_table.md` for Atlas, `results/b4_winner_table_test_internal.md` for the internal test) and Figure 3 (`results/figures/fig3_gap_by_method.{png,pdf}`, plus an `_test_internal` version).
 
-Output: winner table, Figure 3 (gap by method), failed-run log.
+### Case-mix result on the baselines (Atlas external test)
+
+| Backbone | Raw gap | Case-mix-adjusted gap |
+|---|---|---|
+| ResNet-50 | −0.02 [−0.13, +0.11] | −0.14 [−0.30, +0.03] |
+| DINOv2 ViT-S/14 | −0.04 [−0.12, +0.06] | −0.14 [−0.31, +0.02] |
+| DINOv2 ViT-B/14 | −0.06 [−0.14, +0.02] | −0.18 [−0.37, −0.00] |
+
+**Reading:** equalizing the disease mix does *not* reveal a hidden disadvantage for dark skin; the point estimates move further in dark skin's favor. But the adjusted estimate is **fragile**: after reweighting, the 197 light-skin tumors carry the information of about 61 images, and three benign images (two prurigo nodularis, one naevus comedonicus) carry 17% of the weight. Treat it as "no evidence of a hidden gap", not as "the model is better on dark skin".
+
+### Results (malignant vs. benign ROC-AUC, mean of 3 seeds, 95% CI)
+
+**External test (Atlas)** — the test the winner rule uses:
+
+| Method | Overall AUC | Gap (I–II − V–VI) | Δ overall AUC vs. E1 | Δ \|gap\| vs. E1 |
+|---|---|---|---|---|
+| Baseline (E1) | 0.842 | −0.039 [−0.12, +0.06] | — | — |
+| Color shift (E2) | 0.839 | −0.083 [−0.17, +0.01] | −0.003 [−0.015, +0.010] | +0.044 [−0.033, +0.088] |
+| Balanced sampling (E3) | 0.848 | −0.074 [−0.16, +0.01] | +0.006 [−0.011, +0.024] | +0.035 [−0.040, +0.085] |
+| Group DRO (E4) | 0.839 | −0.087 [−0.18, +0.01] | −0.003 [−0.018, +0.013] | +0.048 [−0.035, +0.096] |
+
+**Internal test (DermaAmin):** gaps −0.025 (E1), −0.010 (E2), −0.021 (E3), −0.042 (E4); none significantly different from E1. Balanced sampling is the only fix that significantly improves overall AUC here (+0.015 [+0.001, +0.029]).
+
+### What the results mean
+1. **All three fixes are "free":** none lowers overall AUC by more than 0.5 points, so all pass the 2-point accuracy rule.
+2. **None narrowed the skin-tone gap on Atlas.** All three moved it the *same direction*: dark-skin (V–VI) AUC up by about +0.02 to +0.03, light-skin (I–II) AUC down by about −0.01 to −0.02. Because the baseline was already slightly better on dark skin, pushing further toward dark skin makes the absolute gap bigger. That's the fixes doing what they're designed to do (shift effort toward dark-skin images) in a setting where there was no dark-skin deficit to repair.
+3. **No change is statistically significant.** Every Δ |gap| confidence interval includes zero. With 79 dark-skin tumors in the Atlas test set, the study can detect a change of roughly ±0.08 AUC in the gap, not smaller.
+4. **No winner (decided Dec 2).** A fix only wins if it also beats the baseline's gap, and none did. Balanced sampling (E3) had the smallest gap among the fixes and the best overall AUC, so it's the safest choice, but it is not a winner. E5 (combining fixes) was cut for the same reason: there was no improvement to combine.
+5. **Case-mix-adjusted gaps** are similar for every method (−0.14 to −0.21, all CIs touching or crossing zero): no fix reveals or creates a hidden dark-skin deficit.
+
+### Why
+- **Same groups for E3 and E4** (skin type × label) so the two fixes differ only in *how* they up-weight rare groups (resampling images vs. reweighting the loss), not *which* groups.
+- **Direct standardization toward the dark-skin mix** because the dark-skin group is small; reweighting it would make the estimate even noisier.
+- **Paired comparisons:** every method is scored on the same 1,000 bootstrap resamples, so differences from the baseline cancel out the shared test-set noise. That's why the Δ columns have much narrower CIs than the raw gaps.
+
+### For the presentation
+- **Headline:** "In a setting with no measurable skin-tone gap, three standard fixes cost nothing in accuracy but don't make performance more equal; they all shift performance toward darker skin." That is an honest, specific result, and the rubric explicitly rewards reporting experiments that didn't work.
+- **Figure 3** is your main Results figure: gap on the left, overall accuracy on the right, baseline in grey.
+- The ITA-vs-Fitzpatrick check is a nice, simple validation to show: the color measure the augmentation uses really does track dermatologist skin-type labels.
+- **Practical takeaway for clinicians:** measure the gap on *your* data before applying a fix. Applied blindly, a fairness fix can overshoot.
+- **Likely questions:**
+  - *"So which method should I use?"* None of them changed the gap significantly. If you need one, balanced sampling: it never hurt and slightly improved overall accuracy (significantly on the internal test).
+  - *"Why didn't they work?"* There was no measurable dark-skin deficit to fix in this data with this backbone (see B3). The fixes still did shift performance toward dark skin, which is evidence they work as designed.
+  - *"Is the study big enough?"* It can rule out large changes (about ±0.08 in the gap) but not small ones; that's a limitation to state openly, and DDI would add data.
+  - *"Doesn't darkening a photo just look like bad lighting?"* Partly. A color shift can't change texture or how a lesion's appearance changes on darker skin; that limitation is why generative approaches (Ktena et al. 2024) exist, and they're the stretch goal.
 
 ---
 

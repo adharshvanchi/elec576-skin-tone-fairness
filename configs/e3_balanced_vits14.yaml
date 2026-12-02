@@ -1,0 +1,6 @@
+# E3: DINOv2 ViT-S/14 + balanced sampling over FST group x label; otherwise identical to E1
+name: e3_balanced_vits14
+backbone: vit_small_patch14_dinov2.lvd142m
+lr_backbone: 2.0e-5
+lr_head: 1.0e-3
+mitigation: [balanced]

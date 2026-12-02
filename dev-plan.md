@@ -108,6 +108,11 @@
 | Dec 2 | **Winner rule clarified: smallest absolute gap** \|AUC(I–II) − AUC(V–VI)\| (signed value reported alongside), overall AUC drop ≤ 2 points | User decision; rewards equal performance, not over-favoring either group |
 | Dec 2 | E2 color augmentation = **skin-tone shift in CIELAB**: shift L* and b* toward a randomly drawn Individual Typology Angle (ITA), applied to 50% of training images | User decision; targets skin tone specifically (cf. Kinyanjui et al. 2020) |
 | Dec 2 | E3 balanced sampling and E4 Group DRO use **9 groups = FST group × label** (Group DRO step size 0.01, not tuned) | User decision; protects rare cells such as dark-skin malignant (53 training images); report notes the class-rebalancing confound |
+| Dec 2 | Case-mix analysis method: **direct standardization**: restrict to tumor diagnoses present in both FST I–II and V–VI; weight FST I–II images so their diagnosis mix matches V–VI (V–VI unweighted); weighted ROC-AUC, same bootstrap | B4 build; reweighting the small V–VI group would be too noisy. Caveat: on Atlas the weighted I–II group's effective sample size is ~61 of 197 |
+| Dec 2 | B4 runs complete (E2–E4 × 3 seeds); on Atlas all three fixes keep overall AUC within 0.5 pts of E1 but none narrows \|gap\| (all shift performance toward FST V–VI; no Δ significant). Winner rule clarified below | B4 checkpoint |
+| Dec 2 | `b4_report.py` states the direction of the \|gap\| change explicitly and writes one winner table per test split, after the first draft called a widened gap a "reduction" and overwrote the Atlas table | Reporting bug found while reviewing B4 output |
+| Dec 2 | Winner rule: a fix wins only if it is eligible (AUC drop ≤ 2 pts) **and** its \|gap\| is smaller than the baseline's. On Atlas none qualifies → reported as **no winner** (negative result); balanced sampling noted as the safest choice (never hurt, improved overall AUC) | User decision at B4 checkpoint (option a) |
+| Dec 2 | E5 (combined fixes) cut: no single fix narrowed the gap, so a combination has nothing to build on; time goes to B5 | User decision at B4 checkpoint; cut order |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open
