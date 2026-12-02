@@ -113,6 +113,11 @@
 | Dec 2 | `b4_report.py` states the direction of the \|gap\| change explicitly and writes one winner table per test split, after the first draft called a widened gap a "reduction" and overwrote the Atlas table | Reporting bug found while reviewing B4 output |
 | Dec 2 | Winner rule: a fix wins only if it is eligible (AUC drop ≤ 2 pts) **and** its \|gap\| is smaller than the baseline's. On Atlas none qualifies → reported as **no winner** (negative result); balanced sampling noted as the safest choice (never hurt, improved overall AUC) | User decision at B4 checkpoint (option a) |
 | Dec 2 | E5 (combined fixes) cut: no single fix narrowed the gap, so a combination has nothing to build on; time goes to B5 | User decision at B4 checkpoint; cut order |
+| Dec 2 | B5 heatmaps: Grad-CAM (ref [12]) for the malignant logit on the last ViT block's 16×16 patch tokens, implemented with PyTorch hooks (no new dependency) | User decision at B5 planning |
+| Dec 2 | B5 explains the E1 baseline, seed 0 only | User decision; one model keeps the poster panel simple |
+| Dec 2 | B5 examples chosen by script: Atlas malignant tumors, FST I–II vs. V–VI × correct/incorrect, 2 each (8 images). Correct = argmax is malignant (no threshold tuning); most confident = highest P(malignant) if correct, lowest if incorrect | User decision (fixed rule, no cherry-picking); argmax matches the B3 balanced-accuracy convention |
+| Dec 2 | Figure 4 keeps the child-face image the selection rule picked (public atlas image, eyes masked); it illustrates likely label noise | User decision at B5 checkpoint (option a) |
+| Dec 2 | B5 adds a quantitative Grad-CAM check: share of heatmap mass in the central half-area square, all Atlas malignant tumors, FST I–II vs. V–VI, E1 seed 0. Result: correct calls more centered than misses; correct calls on dark skin less centered (+0.08 [+0.00, +0.17]), reported as a weak signal | User decision at B5 checkpoint |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open

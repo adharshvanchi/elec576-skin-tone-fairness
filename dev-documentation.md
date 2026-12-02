@@ -214,6 +214,47 @@ A positive gap means worse on darker skin. The full table is in `results/metrics
 
 ---
 
+## B5: Grad-CAM explanations (Dec 2)
+
+### What happened
+1. **Grad-CAM for the vision transformer** (`scripts/fig_gradcam.py`, no new dependency). For each image, it computes which 14×14-pixel patches pushed the model toward "malignant", using gradients of the malignant score.
+   - **First attempt gave blank maps.** DINOv2 classifies from a single summary token (CLS), so the last block's patch outputs never affect the prediction and get zero gradient. The standard fix for ViTs is to read the patches *entering* the last block's attention, which does feed the summary token. After that the maps worked.
+   - The recomputed P(malignant) matches the saved predictions exactly, so the figure shows the same model the results came from.
+2. **Figure 4** (`results/figures/fig4_gradcam.{png,pdf}`): baseline E1, seed 0, on Atlas malignant tumors. For light (FST I–II) and dark (FST V–VI) skin: the 2 most confident correct calls and the 2 most confident misses. Picked by script; the cases are listed in `results/fig4_gradcam_cases.csv`.
+
+3. **Quantitative check** (`scripts/gradcam_center.py`): for all 230 Atlas malignant tumors on light or dark skin, the share of each heatmap that falls in the central square covering half the image. A heatmap spread evenly scores 0.5. Atlas photos usually frame the lesion in the center, so a higher share roughly means "looking at the lesion". Results are in `results/gradcam_center_summary.md`:
+
+| Subset | FST I–II | FST V–VI | Difference |
+|---|---|---|---|
+| All malignant | 0.76 (n=174) | 0.71 (n=56) | +0.05 [−0.01, +0.10] |
+| Correct calls | 0.85 (n=83) | 0.77 (n=26) | +0.08 [+0.00, +0.17] |
+| Misses | 0.69 (n=91) | 0.67 (n=30) | +0.01 [−0.05, +0.08] |
+
+### What the figure shows
+- **Correct calls on light skin** focus on the lesion: the crusted center of each squamous cell carcinoma.
+- **Correct calls on dark skin** are mixed: the squamous cell carcinoma map sits on the lesion, but the melanoma map is spread across the surrounding skin and image edges. The model got it right, but not obviously for the right reason.
+- **Misses** have scattered maps with no clear focus, on both skin types. One light-skin "miss" is a child's face labeled squamous cell carcinoma (likely a rare genetic condition, or a label error); the model's evidence sits on the clothing at the bottom.
+- With 8 images the figure is **illustration**; the quantitative check adds two measured findings:
+  1. **Correct calls focus on the center much more than misses** (0.85 vs. 0.69 on light skin). When the model looks at the lesion, it tends to be right.
+  2. **On dark skin, even correct calls are less centered** (0.77 vs. 0.85). The difference only just clears zero, comes from one seed, and is one of three comparisons, so call it a *signal worth checking*, not a finding. It fits the melanoma example in the figure.
+- **Limits:** "center" stands in for "lesion" because there are no lesion outlines; if dark-skin photos frame lesions differently, that alone could explain the gap.
+
+### Why
+- **Grad-CAM** because it's class-specific (it answers "why malignant?"), it's the method cited in the plan, and it needs no extra library.
+- **Fixed selection rule** so nobody can say the examples were cherry-picked to tell a story.
+- **Most confident cases** because they show the model's clearest behavior; borderline cases tend to give noisy maps.
+
+### For the presentation
+- **Where it goes:** Figure 4 is the Discussion figure. Use it to show the model *can* focus on lesions, and that its failures, and some of its successes, rely on surrounding skin or background.
+- **Point at the melanoma example:** a correct answer for a doubtful reason is the kind of shortcut that can break on a new hospital's photos. That's why external testing matters.
+- **Likely questions:**
+  - *"Are these representative?"* No, and the caption says so: they are the most confident cases, picked by a fixed rule, and 8 images can't show a trend.
+  - *"Why is P(malignant) 1.00 or 0.00?"* The model is very confident on these extreme cases by design of the selection rule. Overall calibration wasn't tuned (no threshold tuning on test data).
+  - *"Is the child photo appropriate?"* It's a published atlas image with the eyes masked, part of the public dataset, and the fixed rule picked it. We kept it (decided Dec 2) because it shows a real issue: likely label noise in the data.
+  - *"Does the model look at different things on dark skin?"* Possibly: correct calls on dark skin put less of their evidence on the image center (0.77 vs. 0.85). It's a weak signal (one seed, a rough proxy for the lesion), and it doesn't show up as an accuracy gap.
+
+---
+
 ## Glossary (for non-specialist listeners)
 
 | Term | Plain meaning |
