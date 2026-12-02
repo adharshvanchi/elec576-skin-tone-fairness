@@ -14,7 +14,7 @@
 | Primary goal | **Maximize course grade**: optimize for the poster and report rubrics |
 | Core question the results answer | **Which low-cost mitigation should be used to shrink the skin-tone gap?** |
 | Audience for conclusions | Clinicians and health-equity researchers (plain-language framing) |
-| Winner metric | Smallest **FST I–II vs. V–VI ROC-AUC gap on DDI**, with overall ROC-AUC dropping ≤ 2 points vs. baseline |
+| Winner metric | Smallest **absolute FST I–II vs. V–VI ROC-AUC gap on DDI** (Atlas hold-out until DDI arrives), with overall ROC-AUC dropping ≤ 2 points vs. baseline |
 | Mitigations compared (all core) | Skin-tone color augmentation, balanced sampling, Group DRO |
 | Training data | **Fitzpatrick17k-C** (cleaned version) |
 | External test | DDI; until access arrives, a held-out F17k-C subset (swap in DDI when granted) |
@@ -98,12 +98,21 @@
 | Dec 1 | Drop the 296 F17k-C images with unknown FST | Fairness metrics and Group DRO need a skin type per image (2.6% of data) |
 | Dec 1 | Images from the F17k-C authors' renamed archive (Zenodo 11101338, `Fitzpatrick17k_CategorizedAbbrvs.zip`), downloaded by the user in a browser: sampled DermaAmin URLs (79% of images) all 404, and Zenodo blocks this machine with a 403 | B2 data check; user decision |
 | Dec 2 | Splits keep F17k-C's own train/val/test partition for DermaAmin images (its duplicate-aware split) → train 6,119 / val 885 / internal test 1,736; Atlas → external test 2,325. Also dropped 33 images with no source URL (site unknown) | B2 build; follows from the Dec 1 Atlas hold-out decision |
+| Dec 2 | B3/B4 training: **full fine-tune** (lower LR for backbone than head) | User decision; mitigations act on the whole model |
+| Dec 2 | **3 seeds** per configuration (baselines and mitigations); report mean ± spread plus bootstrap CIs | User decision; separates real gap changes from training noise |
+| Dec 2 | Backbones compared in B3: ResNet-50 (E0), DINOv2 ViT-S/14 (E1), **ViT-B/14 (E1b, added)** | User decision; ViT-B fits (4.4 GB) and adds a scale-vs-fairness point |
+| Dec 2 | Checkpoint selection: **overall val ROC-AUC, malignant vs. benign** (no per-group selection) | User decision; matches the DDI task; val has only 16 FST V–VI tumors |
+| Dec 2 | Baselines use plain cross-entropy (no class weights); rebalancing is left to B4 mitigations | B3 plan, approved with the plan |
+| Dec 2 | **B3 closed. Backbone for B4: DINOv2 ViT-S/14.** Baselines (3 seeds, malignant vs. benign AUC): ResNet-50 val 0.821 / Atlas 0.766; ViT-S val 0.876 / Atlas 0.842; ViT-B val 0.890 / Atlas 0.836 | User decision; ViT-S is within noise of ViT-B on val, best on Atlas, steadier across seeds and 2.6× faster (ViT-B overfits fast) |
+| Dec 2 | **Baselines show no significant skin-tone gap** (all gap CIs include 0; Atlas gap −0.02 to −0.06). Framing: run B4 as planned and **add an evaluation-only case-mix analysis** (equalize diagnosis mix across FST groups) to test whether the null holds | User decision; honest null result plus a novel, cheap analysis |
+| Dec 2 | **Winner rule clarified: smallest absolute gap** \|AUC(I–II) − AUC(V–VI)\| (signed value reported alongside), overall AUC drop ≤ 2 points | User decision; rewards equal performance, not over-favoring either group |
+| Dec 2 | E2 color augmentation = **skin-tone shift in CIELAB**: shift L* and b* toward a randomly drawn Individual Typology Angle (ITA), applied to 50% of training images | User decision; targets skin tone specifically (cf. Kinyanjui et al. 2020) |
+| Dec 2 | E3 balanced sampling and E4 Group DRO use **9 groups = FST group × label** (Group DRO step size 0.01, not tuned) | User decision; protects rare cells such as dark-skin malignant (53 training images); report notes the class-rebalancing confound |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open
 | Decision | Options | Decide at | Input needed |
 |---|---|---|---|
-| Backbone | ResNet-50, DINOv2 ViT-S/14, ViT-B/14 (fits at batch 32: 4.4 GB) | B3 checkpoint | Validation results + memory/speed on the 4060 |
 | Diffusion model (stretch) | e.g., Stable Diffusion 1.5 / SDXL-Turbo | Only if starting the stretch | Fits in 8 GB? |
 
 ### Status (Dec 1)
@@ -227,11 +236,12 @@ Detailed task lists for each bucket are written in that bucket's plan, not here.
 |---|---|---|---|
 | E0 | ResNet-50 | None | B3 |
 | E1 | DINOv2 ViT-S/14 | None | B3 |
-| E2 | Chosen in B3 | Color augmentation | B4 |
-| E3 | Chosen in B3 | Balanced sampling | B4 |
-| E4 | Chosen in B3 | Group DRO | B4 |
-| E5 | Chosen in B3 | Best combination of E2–E4 (if time) | B4 |
-| S1 | Chosen in B3 | + diffusion images | Stretch |
+| E1b | DINOv2 ViT-B/14 | None | B3 |
+| E2 | ViT-S/14 | Color augmentation | B4 |
+| E3 | ViT-S/14 | Balanced sampling | B4 |
+| E4 | ViT-S/14 | Group DRO | B4 |
+| E5 | ViT-S/14 | Best combination of E2–E4 (if time) | B4 |
+| S1 | ViT-S/14 | + diffusion images | Stretch |
 
 Each run reports overall balanced accuracy and ROC-AUC, per-FST-group ROC-AUC, the I–II vs. V–VI gap, and bootstrap 95% CIs, on the F17k-C test split and on DDI (or the interim external set).
 

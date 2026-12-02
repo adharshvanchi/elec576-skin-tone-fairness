@@ -1,0 +1,5 @@
+# E1: DINOv2 ViT-S/14, full fine-tune, no mitigation (lower backbone LR for ViT fine-tuning)
+name: e1_dinov2_vits14
+backbone: vit_small_patch14_dinov2.lvd142m
+lr_backbone: 2.0e-5
+lr_head: 1.0e-3

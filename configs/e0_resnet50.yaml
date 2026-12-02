@@ -1,0 +1,5 @@
+# E0: ResNet-50 (ImageNet), full fine-tune, no mitigation
+name: e0_resnet50
+backbone: resnet50.a1_in1k
+lr_backbone: 1.0e-4
+lr_head: 1.0e-3

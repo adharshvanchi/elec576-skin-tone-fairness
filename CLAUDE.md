@@ -19,6 +19,7 @@ Full charter, decision log, data and paper links: `dev-plan.md`. Submitted propo
 - Ask the **drift check** at every checkpoint (`dev-plan.md` §0).
 - **Never assume a decision**: interview the user about any choice not already in the decision log, and record each decision with its date and reason.
 - **No automatic commits.** Commit only when the user says so.
+- **`dev-documentation.md`** explains each bucket (what happened, why, what to say in the presentation, likely questions) plus a glossary. Add a section at every bucket checkpoint.
 - **`adharsh-tasks.md`** (gitignored, local only) is the user's single list of things only they can do (downloads, forms, emails, decisions). Add to it whenever something needs the user; keep it current.
 - DDI images are under a no-redistribution agreement: they stay in `data/` (gitignored) and are never used for training, tuning or threshold selection.
 - `project-rubric.md` is kept **locally** in this clone for review and rubric checks, but is gitignored (it contains a course password). Never commit it or quote the password. It was committed by mistake; on Dec 1 it was purged from git history and the cleaned history was force-pushed (see `dev-plan.md` §8).
@@ -29,7 +30,8 @@ Full charter, decision log, data and paper links: `dev-plan.md`. Submitted propo
 - B1 done Dec 1 (pending user checkpoint sign-off): env check passed on the RTX 4060; results in `results/env_check.json`, versions in `requirements-lock.txt`. All three backbone candidates fit at batch 32.
 - DDI access requested; not yet confirmed granted.
 - B2 closed Dec 2: splits in `splits/`, stats in `results/split_stats.md`, images extracted to `data/f17k/` (re-create with `scripts/prepare_images.py --zip data/archives/Fitzpatrick17k_CategorizedAbbrvs.zip`). Decided Dec 1: 3-way label scored by P(malignant); Atlas Dermatologico hold-out as interim external test; unknown-FST images dropped. Images come from the Zenodo 11101338 zip, downloaded by the user (Zenodo blocks this machine).
-- Open decision: backbone (B3 checkpoint).
+- B3 closed Dec 2: backbone DINOv2 ViT-S/14; baselines show no significant skin-tone gap, so B4 adds a case-mix analysis; winner = smallest absolute gap. Figure 1 at `results/figures/fig1_baseline_gap.png`.
+- Training runs: `scripts/run_configs.sh "0 1 2" configs/<x>.yaml` (in background); evaluate with `python -m src.evaluate`. Ask the user not to game on the PC during runs (shares the GPU, ~3× slower).
 
 ## Next step
-1. Finish B2 per the compressed schedule in `dev-plan.md` §6 (approved Dec 1). Poster due **Dec 8, 5 pm**. Cut order if behind: E5 → stretch goals → demo.
+1. B4 (Dec 4–5, can start Dec 2–3) per the compressed schedule in `dev-plan.md` §6 (approved Dec 1). Poster due **Dec 8, 5 pm**. Cut order if behind: E5 → stretch goals → demo.
