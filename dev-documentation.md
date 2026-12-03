@@ -255,7 +255,7 @@ A positive gap means worse on darker skin. The full table is in `results/metrics
 
 ---
 
-## B6: Poster (Dec 2– , in progress)
+## B6: Poster (Dec 2–3, closed)
 
 ### What happened (so far)
 1. **Figure 2, the pipeline diagram** (`scripts/fig_pipeline.py`): data → split by website → DINOv2 + one fix → per-skin-type evaluation. Counts are read from the split files, so the figure can't drift from the data.

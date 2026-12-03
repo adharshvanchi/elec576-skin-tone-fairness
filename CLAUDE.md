@@ -7,7 +7,7 @@ Context for Claude Code sessions on this project. Read this first, then `dev-pla
 - **Python env:** `.venv/` in the repo. ROS 2 Humble is sourced in `~/.bashrc` and sets `PYTHONPATH`; `.venv/bin/activate` unsets it. In non-interactive commands use `env -u PYTHONPATH .venv/bin/python ...`. Don't edit `~/.bashrc` (ROS is used for other work).
 - The user reaches this session from their Mac or phone via Remote Control.
 - A Mac copy exists as a **read-only backup**; never treat it as current.
-- Repo: private GitHub repo `elec576-skin-tone-fairness`, made public before Dec 15 (the final report needs the link).
+- Repo: private GitHub repo `elec576-skin-tone-fairness`. The final report needs a public link, but **never make the repo public (or change its visibility) until the user explicitly asks** (decided Dec 3).
 
 ## Project in one paragraph
 Solo ELEC 576 final project by Ramadharsh Vanchinathan (Rice University). Skin-lesion classifiers are less accurate on darker skin. **Core question:** which low-cost mitigation (skin-tone color augmentation, balanced sampling, Group DRO) most shrinks the gap? **Winner metric:** smallest FST I–II vs. V–VI ROC-AUC gap on DDI, with overall ROC-AUC dropping ≤ 2 points vs. baseline. Train on Fitzpatrick17k-C; DDI is external test only (held-out F17k-C subset until DDI access arrives). Primary goal is the course grade, so work should serve what the poster and report rubrics grade. Audience for conclusions: clinicians and health-equity researchers.
@@ -33,7 +33,7 @@ Full charter, decision log, data and paper links: `dev-plan.md`. Submitted propo
 - B3 closed Dec 2: backbone DINOv2 ViT-S/14; baselines show no significant skin-tone gap, so B4 adds a case-mix analysis; winner = smallest absolute gap. Figure 1 at `results/figures/fig1_baseline_gap.png`.
 - B4 runs done Dec 2: no fix narrows the Atlas gap (all shift toward FST V–VI, none significant); all keep AUC within 0.5 pts. Results in `results/b4_winner_table*.md`, Figure 3 at `results/figures/fig3_gap_by_method.png`. Decided Dec 2: no winner (a winner must also beat the baseline's |gap|); E5 cut. B4 closed.
 - B5 closed Dec 2: Grad-CAM on DINOv2 hooks `blocks[-1].norm1` (CLS-only head gives zero gradient on last-block outputs). Figure 4 at `results/figures/fig4_gradcam.png`; `python scripts/fig_gradcam.py`; center-share check `python scripts/gradcam_center.py`.
-- B6 draft committed Dec 3 (user will review in final review; poster-sized figures added Dec 3): Figure 2 (`scripts/fig_pipeline.py`), poster source `poster/poster.tex` (tikzposter 48×36 landscape), talk `poster/talk-script.md`. Build: `cd poster && ~/.local/bin/tectonic poster.tex`; it uses the `*_poster` figure versions (regenerate each figure script with `--poster`) (installed Dec 3 with user approval).
+- B6 closed Dec 3 (poster to be reviewed by the user in the final review; poster-sized figures added Dec 3): Figure 2 (`scripts/fig_pipeline.py`), poster source `poster/poster.tex` (tikzposter 48×36 landscape), talk `poster/talk-script.md`. Build: `cd poster && ~/.local/bin/tectonic poster.tex`; it uses the `*_poster` figure versions (regenerate each figure script with `--poster`) (installed Dec 3 with user approval).
 - Training runs: `scripts/run_configs.sh "0 1 2" configs/<x>.yaml` (in background); evaluate with `python -m src.evaluate`. Ask the user not to game on the PC during runs (shares the GPU, ~3× slower).
 
 ## Next step

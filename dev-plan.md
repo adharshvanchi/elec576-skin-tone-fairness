@@ -122,6 +122,8 @@
 | Dec 2 | Figure 2 (pipeline diagram) drawn in matplotlib in the same style as Figures 1, 3, 4 | User decision at B6 planning |
 | Dec 3 | Poster compiled with Tectonic 0.17 (single-binary LaTeX engine in `~/.local/bin`, no sudo); tikzposter's usable width recomputed after `\geometry` for 48×36 in | User approval; no TeX was installed |
 | Dec 3 | Poster uses poster-sized figure versions (`--poster` on each figure script → `*_poster.{png,pdf}`): larger text (about 14–22 pt in print, was 8–9), shorter labels, in-figure titles/footnotes moved into the LaTeX captions; report versions unchanged (byte-identical). References set in `\scriptsize` to fit | User approved the figure pass Dec 3 |
+| Dec 3 | Repo stays private until the user explicitly asks to make it public (overrides the Nov 18 "public before Dec 15" plan as a timing rule; the report still needs the link) | User instruction |
+| Dec 3 | B6 closed; poster content reviewed by the user during the final review before the Dec 8 submission | User decision |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open
@@ -229,7 +231,7 @@ Each bucket starts with a short plan for approval and ends at a checkpoint where
 | B3 | Training + evaluation harness + baselines | **Dec 2–3** | `train.py`, `evaluate.py` (per-FST ROC-AUC, gap, bootstrap CIs), ResNet-50 vs. DINOv2 ViT-S runs, **Figure: baseline gap** | **Backbone**; baseline gap is measurable |
 | B4 | Mitigations + ablation | **Dec 4–5** | Color aug, balanced sampling, Group DRO; ablation table; **Figure: gap by method**; failed-run log | **Winning fix** by the DDI gap metric |
 | B5 | Explanations (+ demo after poster, or cut) | **Dec 6** | Grad-CAM figure (light vs. dark skin); minimal Streamlit page only after the poster | Demo stays minimal |
-| B6 | Poster | **Dec 6–8** | Poster sections mapped to the rubric, 5-minute script | Rubric coverage |
+| B6 | Poster | **Dec 6–8** (closed Dec 3) | Poster sections mapped to the rubric, 5-minute script | Rubric coverage |
 | B7 | Final report | Dec 9–15 | IEEE report, 4–6 pages, ≥ 3 figures, code availability, member roles; swap in DDI if access arrives | Rubric coverage; repo made public |
 | — | Stretch (only if B1–B5 are done) | — | Diffusion-generated darker-skin images; ISIC pretraining; OOD warning | — |
 
