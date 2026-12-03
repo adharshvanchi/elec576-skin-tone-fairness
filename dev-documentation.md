@@ -275,6 +275,26 @@ A positive gap means worse on darker skin. The full table is in `results/metrics
 
 ---
 
+## B7: Final report (Dec 3– , draft)
+
+### What happened
+1. **Format:** IEEE conference format (IEEEtran LaTeX), built with Tectonic. Source in `report/report.tex` and `report/refs.bib`; build with `cd report && ~/.local/bin/tectonic report.tex`. The draft is 6 pages of body text plus references on page 7, which meets the 4–6 page rule (references excluded).
+2. **Structure, mapped to the rubric:**
+   - Abstract (5 pts): plain language, written for readers outside deep learning.
+   - I. Introduction and Background (20 pts): problem, Fitzpatrick scale, the gap metric, prior work and what it leaves open, the dataset, **Fig. 1**.
+   - II. Methods and Experiments (30 pts): pipeline (**Fig. 2**), data cleaning and splits (Table I), model and training settings, the three fixes, evaluation and the pre-registered decision rule, the disease-mix analysis, Grad-CAM, and a subsection on **every experiment including the unsuccessful ones** and the problems hit along the way.
+   - III. Results (20 pts): all runs (Table II), paired comparisons and adjusted gaps (Table III), **Fig. 3** (main result), **Fig. 4** (Grad-CAM) with the center-share check.
+   - IV. Discussion and Conclusion (10 pts): versus expectations, how the methods shaped the results, implications, limitations, future work.
+   - Code Availability (required for the 50 Experimentation + Results points), Group Member Roles (5 pts, solo author with the AI-assistance disclosure), References (18 entries).
+3. **Figures for a two-column page:** the tall poster layouts of Figs. 1 and 4 took most of a page each, so both scripts gained a `--report` option with short, wide layouts. Figs. 2 and 3 reuse the poster versions.
+4. **Depth beyond the poster** came from existing results only (no new training): hyperparameters, seed standard deviations, internal-test numbers, paired differences, adjusted gaps, the ITA check, the Group DRO unit test, the center-share numbers, and the bugs that were found and fixed.
+
+### What to know for the final review
+- **Code Availability needs the public link.** The report already contains `https://github.com/adharshvanchi/elec576-skin-tone-fairness`, but the repo stays private until you ask, and a private link earns no Experimentation or Results points.
+- **DDI** is described as requested but not granted. If access arrives before Dec 15, the evaluation can be rerun on DDI without retraining and the text updated.
+- **Poster feedback (Dec 9)** should be folded in before submission.
+- **AI disclosure:** check that the wording in Group Member Roles matches the course's AI policy.
+
 ## Glossary (for non-specialist listeners)
 
 | Term | Plain meaning |

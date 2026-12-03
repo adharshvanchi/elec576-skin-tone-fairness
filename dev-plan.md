@@ -124,6 +124,11 @@
 | Dec 3 | Poster uses poster-sized figure versions (`--poster` on each figure script → `*_poster.{png,pdf}`): larger text (about 14–22 pt in print, was 8–9), shorter labels, in-figure titles/footnotes moved into the LaTeX captions; report versions unchanged (byte-identical). References set in `\scriptsize` to fit | User approved the figure pass Dec 3 |
 | Dec 3 | Repo stays private until the user explicitly asks to make it public (overrides the Nov 18 "public before Dec 15" plan as a timing rule; the report still needs the link) | User instruction |
 | Dec 3 | B6 closed; poster content reviewed by the user during the final review before the Dec 8 submission | User decision |
+| Dec 3 | B7 report in LaTeX IEEEtran (conference), built with Tectonic; source in `report/` | User decision at B7 planning |
+| Dec 3 | Group Member Roles: solo author; disclose Claude Code as a coding/writing assistant under the author's direction (user to check the course AI policy) | User decision at B7 planning |
+| Dec 3 | Report depth from existing results only (no new training): hyperparameters, per-seed and internal-test tables, case-mix-adjusted gaps, center-share table, ITA check, bugs found and fixed | User decision at B7 planning |
+| Dec 3 | Draft the full report now; revise after the Dec 9 poster feedback (and DDI if access arrives) | User decision at B7 planning |
+| Dec 3 | Report figures: Figs. 1 and 4 get short, wide `--report` layouts (`*_report.{png,pdf}`) so the report fits 6 pages; Figs. 2 and 3 reuse the poster versions. Default and poster versions unchanged | Page limit (first draft ran to 7 pages of body) |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open

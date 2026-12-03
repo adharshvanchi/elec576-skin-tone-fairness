@@ -7,6 +7,7 @@ Usage:
     python scripts/fig_baseline_gap.py
     python scripts/fig_baseline_gap.py --exps e1_dinov2_vits14   # only the chosen backbone
     python scripts/fig_baseline_gap.py --poster   # also fig1_baseline_gap_poster.{png,pdf}: larger text, panels stacked
+    python scripts/fig_baseline_gap.py --report   # also fig1_baseline_gap_report.{png,pdf}: short and wide, for the IEEE report
 """
 
 from __future__ import annotations
@@ -54,6 +55,7 @@ def main() -> None:
     ap.add_argument("--splits", nargs="+", default=["test_external", "test_internal"])
     ap.add_argument("--example-seeds", type=int, nargs=3, default=[2, 2, 3])
     ap.add_argument("--poster", action="store_true", help="also write a poster version with larger text")
+    ap.add_argument("--report", action="store_true", help="also write a short, wide version for the two-column report")
     args = ap.parse_args()
 
     summ = pd.read_csv(REPO_ROOT / "results" / "metrics_summary.csv")
@@ -113,27 +115,42 @@ def main() -> None:
     print(f"Wrote {out}/fig1_baseline_gap.{{png,pdf}}")
     plt.close(fig)
     if args.poster:
-        poster_figure(summ, exps, args, out)
+        poster_figure(summ, exps, args, out, "poster")
+    if args.report:
+        poster_figure(summ, exps, args, out, "report")
 
 
 def um(t: str) -> str:
     return t.replace("-", "\u2212")
 
 
-def poster_figure(summ: pd.DataFrame, exps: list[str], args, out: Path) -> None:
-    """Poster version: same data, panels stacked full width, larger text, no in-figure title or footnote
-    (the poster caption carries them)."""
+def poster_figure(summ: pd.DataFrame, exps: list[str], args, out: Path, layout: str = "poster") -> None:
+    """Same data as the default figure, larger text, no in-figure title or footnote (the caption carries them).
+    layout="poster": example photos on top, test-set panels stacked full width (tall).
+    layout="report": photos stacked in a narrow left column, panels side by side (short and wide)."""
     plt.rcParams.update({"font.size": 11.5})
-    fig = plt.figure(figsize=(7.4, 7.6))
-    gs = fig.add_gridspec(3, 3, height_ratios=[0.78, 1.15, 1.15], hspace=0.32, wspace=0.12)
+    wide = layout == "report"
+    if wide:
+        fig = plt.figure(figsize=(12.5, 3.9))
+        gs = fig.add_gridspec(3, 3, width_ratios=[0.62, 2, 2], hspace=0.12, wspace=0.2)
+    else:
+        fig = plt.figure(figsize=(7.4, 7.6))
+        gs = fig.add_gridspec(3, 3, height_ratios=[0.78, 1.15, 1.15], hspace=0.32, wspace=0.12)
     for g, path in enumerate(pick_examples(tuple(args.example_seeds))):
-        ax = fig.add_subplot(gs[0, g])
+        ax = fig.add_subplot(gs[g, 0] if wide else gs[0, g])
         ax.imshow(square(Image.open(path).convert("RGB")))
-        ax.set_axis_off()
-        ax.set_title(f"FST {FST_GROUPS[g].replace('-', '–')}", fontsize=12.5, color=TEXT)
+        label = f"FST {FST_GROUPS[g].replace('-', '–')}"
+        if wide:
+            ax.set_xticks([]), ax.set_yticks([])
+            for sp in ax.spines.values():
+                sp.set_visible(False)
+            ax.set_ylabel(label, fontsize=12, color=TEXT)
+        else:
+            ax.set_axis_off()
+            ax.set_title(label, fontsize=12.5, color=TEXT)
     width = 0.8 / max(1, len(exps))
     for j, split in enumerate(args.splits):
-        ax = fig.add_subplot(gs[1 + j, :])
+        ax = fig.add_subplot(gs[:, 1 + j] if wide else gs[1 + j, :])
         for i, exp in enumerate(exps):
             s = summ[(summ["exp"] == exp) & (summ["split"] == split)].set_index("metric")
             vals = [s.at[f"auc_mvb_g{g}", "mean"] for g in range(3)]
@@ -143,24 +160,26 @@ def poster_figure(summ: pd.DataFrame, exps: list[str], args, out: Path) -> None:
             ax.bar(x, vals, width * 0.88, color=SERIES[i], label=POSTER_NAMES.get(exp, exp), zorder=2)
             ax.errorbar(x, vals, yerr=[np.subtract(vals, lo), np.subtract(hi, vals)], fmt="none", ecolor=TEXT, elinewidth=1.2, capsize=3, zorder=3)
             for xi, v, h in zip(x, vals, hi):
-                ax.text(xi, h + 0.015, f"{v:.2f}", ha="center", va="bottom", fontsize=10, color=TEXT)
+                ax.text(xi, h + 0.015, f"{v:.2f}", ha="center", va="bottom", fontsize=9 if wide else 10, color=TEXT)
             gap, glo, ghi = (s.at["gap_mvb", c] for c in ("mean", "ci_lo", "ci_hi"))
-            ax.text(0.01, 0.99 - 0.11 * i, f"{POSTER_NAMES.get(exp, exp)}: gap " + um(f"{gap:+.2f} [{glo:+.2f}, {ghi:+.2f}]"),
+            ax.text(0.01, 0.99 - (0.075 if wide else 0.11) * i, f"{POSTER_NAMES.get(exp, exp)}: gap " + um(f"{gap:+.2f} [{glo:+.2f}, {ghi:+.2f}]"),
                     transform=ax.transAxes, fontsize=10.5, color=TEXT, va="top")
         ax.set_xticks(range(3), [f"FST {g.replace('-', '–')}" for g in FST_GROUPS])
-        ax.set_ylim(0.4, 1.42)
+        ax.set_ylim(0.4, 1.28 if wide else 1.42)
         ax.set_yticks(np.arange(0.4, 1.01, 0.2))
         ax.axhline(0.5, color=TEXT2, lw=0.8, ls="--", zorder=1)
         ax.grid(axis="y", color=GRID, lw=0.8, zorder=0)
         ax.spines[["top", "right"]].set_visible(False)
         ax.set_title(POSTER_SPLIT_TITLES.get(split, split), fontsize=12.5, loc="left", weight="bold")
-        ax.set_ylabel("ROC-AUC")
+        if j == 0 or not wide:
+            ax.set_ylabel("ROC-AUC")
     handles, labels = ax.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=len(exps), frameon=False, bbox_to_anchor=(0.5, 0.02), fontsize=11.5)
+    fig.legend(handles, labels, loc="lower center", ncol=len(exps), frameon=False,
+               bbox_to_anchor=(0.58, -0.1) if wide else (0.5, 0.02), fontsize=11.5)
     for ext in ("png", "pdf"):
-        fig.savefig(out / f"fig1_baseline_gap_poster.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
+        fig.savefig(out / f"fig1_baseline_gap_{layout}.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"Wrote {out}/fig1_baseline_gap_poster.{{png,pdf}}")
+    print(f"Wrote {out}/fig1_baseline_gap_{layout}.{{png,pdf}}")
 
 
 if __name__ == "__main__":

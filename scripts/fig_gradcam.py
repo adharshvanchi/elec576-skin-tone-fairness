@@ -15,8 +15,11 @@ Writes results/figures/fig4_gradcam.{png,pdf} and results/fig4_gradcam_cases.csv
 With --poster, also writes fig4_gradcam_poster.{png,pdf}: same images and maps,
 larger text, abbreviated diagnoses, no in-figure title or footnote.
 
+With --report, also writes fig4_gradcam_report.{png,pdf}: one row per skin group,
+each photo beside its map (short and wide, for the two-column report).
+
 Usage:
-    python scripts/fig_gradcam.py [--poster]
+    python scripts/fig_gradcam.py [--poster] [--report]
 """
 
 from __future__ import annotations
@@ -129,12 +132,64 @@ def plot(cases: pd.DataFrame, maps: list, shown: list, n: int, poster: bool) -> 
     print(f"Wrote {figdir}/fig4_gradcam{'_poster' if P else ''}.{{png,pdf}}")
 
 
+def plot_wide(cases: pd.DataFrame, maps: list, shown: list, n: int) -> None:
+    """Report layout: one row per skin group; each case is a (photo, Grad-CAM) pair; 2n pairs per row."""
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "text.color": TEXT})
+    n_pair = 2 * n
+    # columns: photo, map, spacer, photo, map, ... (spacer between pairs; wider spacer between correct/missed)
+    ratios = []
+    for k in range(n_pair):
+        ratios += [1, 1]
+        if k < n_pair - 1:
+            ratios.append(0.35 if k == n - 1 else 0.08)
+    fig, axes = plt.subplots(2, len(ratios), figsize=(13.5, 4.6), gridspec_kw={"width_ratios": ratios, "wspace": 0.03, "hspace": 0.5})
+    col_of = []
+    c = 0
+    for k in range(n_pair):
+        col_of.append(c)
+        c += 3 if k < n_pair - 1 else 2
+    for a in axes.flat:
+        a.set_xticks([]), a.set_yticks([])
+        for sp in a.spines.values():
+            sp.set_visible(False)
+    for c in range(len(ratios)):
+        if c not in col_of and c - 1 not in col_of:
+            for r in range(2):
+                axes[r, c].set_visible(False)
+    for k, (r, m, im) in enumerate(zip(cases.itertuples(), maps, shown)):
+        row, pair = (0 if r.fst_group == 0 else 1), k % n_pair
+        a_img, a_cam = axes[row, col_of[pair]], axes[row, col_of[pair] + 1]
+        a_img.imshow(im)
+        a_cam.imshow(im)
+        a_cam.imshow(m, cmap="inferno", alpha=0.5, vmin=0, vmax=1)
+        dx = r.diagnosis.replace("-", " ")
+        x0, x1 = a_img.get_position().x0, a_cam.get_position().x1
+        y1 = a_img.get_position().y1
+        fig.text((x0 + x1) / 2, y1 + 0.012, f"{ABBREV.get(dx, dx)} · FST {r.fst}\nP(malignant) {r.p_malignant:.2f}",
+                 ha="center", va="bottom", fontsize=12.5, color=TEXT, linespacing=1.15)
+    for row, name in ((0, "FST I–II"), (1, "FST V–VI")):
+        axes[row, 0].set_ylabel(name, fontsize=14, color=TEXT)
+    for k0, label in ((0, "Correct (most confident)"), (n, "Missed (least confident)")):
+        x0, x1 = axes[0, col_of[k0]].get_position().x0, axes[0, col_of[k0 + n - 1] + 1].get_position().x1
+        fig.text((x0 + x1) / 2, axes[0, 0].get_position().y1 + 0.13, label, ha="center", fontsize=14, weight="bold", color=TEXT)
+    for pair in range(n_pair):
+        for j, t in enumerate(("photo", "Grad-CAM")):
+            a = axes[1, col_of[pair] + j]
+            a.set_xlabel(t, fontsize=12, color=TEXT2)
+    figdir = REPO_ROOT / "results" / "figures"
+    for ext in ("png", "pdf"):
+        fig.savefig(figdir / f"fig4_gradcam_report.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Wrote {figdir}/fig4_gradcam_report.{{png,pdf}}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp", default="e1_dinov2_vits14")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n", type=int, default=2, help="images per (skin group x outcome) cell")
     ap.add_argument("--poster", action="store_true", help="also write the poster version")
+    ap.add_argument("--report", action="store_true", help="also write the wide report version")
     args = ap.parse_args()
 
     run_dir = REPO_ROOT / "runs" / args.exp / f"seed{args.seed}"
@@ -167,6 +222,8 @@ def main() -> None:
 
     for poster in ([False, True] if args.poster else [False]):
         plot(cases, maps, shown, args.n, poster)
+    if args.report:
+        plot_wide(cases, maps, shown, args.n)
     print(cases[["fst_group", "correct", "diagnosis", "fst", "p_malignant"]].to_string(index=False))
 
 
