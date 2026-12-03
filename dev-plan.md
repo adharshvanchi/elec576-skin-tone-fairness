@@ -118,6 +118,9 @@
 | Dec 2 | B5 examples chosen by script: Atlas malignant tumors, FST I–II vs. V–VI × correct/incorrect, 2 each (8 images). Correct = argmax is malignant (no threshold tuning); most confident = highest P(malignant) if correct, lowest if incorrect | User decision (fixed rule, no cherry-picking); argmax matches the B3 balanced-accuracy convention |
 | Dec 2 | Figure 4 keeps the child-face image the selection rule picked (public atlas image, eyes masked); it illustrates likely label noise | User decision at B5 checkpoint (option a) |
 | Dec 2 | B5 adds a quantitative Grad-CAM check: share of heatmap mass in the central half-area square, all Atlas malignant tumors, FST I–II vs. V–VI, E1 seed 0. Result: correct calls more centered than misses; correct calls on dark skin less centered (+0.08 [+0.00, +0.17]), reported as a weak signal | User decision at B5 checkpoint |
+| Dec 2 | Poster: LaTeX (tikzposter), landscape 48×36 in, plain clean design (white, figure blue accent, no logos) | User decision at B6 planning |
+| Dec 2 | Figure 2 (pipeline diagram) drawn in matplotlib in the same style as Figures 1, 3, 4 | User decision at B6 planning |
+| Dec 3 | Poster compiled with Tectonic 0.17 (single-binary LaTeX engine in `~/.local/bin`, no sudo); tikzposter's usable width recomputed after `\geometry` for 48×36 in | User approval; no TeX was installed |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open

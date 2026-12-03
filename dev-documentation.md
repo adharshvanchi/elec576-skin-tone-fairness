@@ -255,6 +255,25 @@ A positive gap means worse on darker skin. The full table is in `results/metrics
 
 ---
 
+## B6: Poster (Dec 2– , in progress)
+
+### What happened (so far)
+1. **Figure 2, the pipeline diagram** (`scripts/fig_pipeline.py`): data → split by website → DINOv2 + one fix → per-skin-type evaluation. Counts are read from the split files, so the figure can't drift from the data.
+2. **Poster source** (`poster/poster.tex`, tikzposter, landscape 48×36 in): three columns.
+   - Left: Abstract, Background & motivation, Figure 1.
+   - Middle: Experimentation & model, Figure 2, a table of *all* experiments including the cut and unsuccessful ones.
+   - Right: Results (Figures 3 and 4), Conclusion, References.
+   - References are numbered in order of appearance, 10 in total.
+3. **Talk script** (`poster/talk-script.md`): about 600 words, timed sections that each point to a part of the poster, and short answers to likely questions.
+4. **PDF built** (`poster/poster.pdf`, preview `poster/poster-preview.png`) with Tectonic, a single-file LaTeX engine installed without sudo. Two layout fixes were needed: tikzposter kept its A0 page width internally (columns filled only 65% of the page), and the right column overflowed, so Conclusion and References moved to the middle column.
+
+### Why
+- **Layout follows the rubric's point weights:** Background and Experimentation (30 points each) get the most space, and every graded section has a figure.
+- **The experiments table lists failures openly** because the rubric explicitly asks for unsuccessful experiments.
+- **The abstract avoids jargon** because it's graded on whether someone outside deep learning could follow it.
+
+---
+
 ## Glossary (for non-specialist listeners)
 
 | Term | Plain meaning |

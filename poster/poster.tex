@@ -1,0 +1,188 @@
+% ELEC 576 final project poster -- landscape 48 x 36 in, tikzposter.
+% Build:  cd poster && tectonic poster.tex     (or: latexmk -pdf poster.tex)
+% Figures come from ../results/figures (regenerate with the scripts/ fig_*.py files).
+\documentclass[25pt, margin=0mm, innermargin=18mm, blockverticalspace=14mm, colspace=16mm, subcolspace=0mm]{tikzposter}
+\geometry{paperwidth=48in, paperheight=36in}
+% tikzposter computes its usable width at class load (A0 portrait); recompute it for 48 x 36 in.
+\makeatletter
+\setlength{\TP@visibletextwidth}{\textwidth-2\TP@innermargin}
+\setlength{\TP@visibletextheight}{\textheight-2\TP@innermargin}
+\makeatother
+\tikzposterlatexaffectionproofoff
+
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\graphicspath{{../results/figures/}}
+\setlist{leftmargin=1.1em, itemsep=0.25em, topsep=0.3em}
+
+% Plain clean style: white background, one accent blue (same as the figures), dark text.
+\definecolor{accent}{HTML}{257DE0}
+\definecolor{ink}{HTML}{191919}
+\definecolor{ink2}{HTML}{666666}
+\definecolor{tint}{HTML}{EAF2FC}
+\definecolorstyle{Clean}{
+  \definecolor{colorOne}{HTML}{257DE0}
+  \definecolor{colorTwo}{HTML}{FFFFFF}
+  \definecolor{colorThree}{HTML}{191919}
+}{
+  \colorlet{backgroundcolor}{white}
+  \colorlet{framecolor}{white}
+  \colorlet{titlefgcolor}{colorThree}
+  \colorlet{titlebgcolor}{white}
+  \colorlet{blocktitlebgcolor}{white}
+  \colorlet{blocktitlefgcolor}{colorOne}
+  \colorlet{blockbodybgcolor}{white}
+  \colorlet{blockbodyfgcolor}{colorThree}
+  \colorlet{innerblocktitlebgcolor}{tint}
+  \colorlet{innerblocktitlefgcolor}{colorThree}
+  \colorlet{innerblockbodybgcolor}{tint}
+  \colorlet{innerblockbodyfgcolor}{colorThree}
+  \colorlet{notefgcolor}{colorThree}
+  \colorlet{notebgcolor}{tint}
+  \colorlet{notefrcolor}{tint}
+}
+\usecolorstyle{Clean}
+\usebackgroundstyle{Default}
+\usetitlestyle{Empty}
+\useblockstyle{Minimal}
+\useinnerblockstyle{Default}
+\usenotestyle{Default}
+
+\renewcommand{\cite}[1]{\textcolor{ink2}{[#1]}}
+
+\title{\parbox{0.9\linewidth}{\centering Do Low-Cost Fairness Fixes Close the Skin-Tone Gap in Skin-Lesion Classification?}}
+\author{Ramadharsh Vanchinathan}
+\institute{ELEC 576: Introduction to Deep Learning \quad$\cdot$\quad Rice University \quad$\cdot$\quad Fall 2026}
+
+
+\begin{document}
+\maketitle[width=0.95\linewidth, titletotopverticalspace=15mm, titletoblockverticalspace=12mm]
+
+\begin{columns}
+
+%======================================================================
+\column{0.31}
+%======================================================================
+\block{Abstract}{
+AI that flags skin cancer from photos has been reported to work worse on darker skin, partly because darker skin is rare in training data.
+We tested three cheap, popular fixes: recoloring training photos to simulate other skin tones, showing rare skin-tone groups more often, and training to protect the worst-off group.
+We trained a modern image model on 11{,}065 cleaned dermatology photos and tested it on photos from a different website, measuring how well it separates malignant from benign tumors on light versus dark skin.
+In this setting the model showed \textbf{no measurable disadvantage for dark skin}, and none of the fixes made performance more equal: all three cost nothing in accuracy but shifted performance further toward dark skin.
+}
+
+\block{Background \& motivation}{
+\textbf{The problem.} Deep networks can match dermatologists at classifying skin lesions \cite{1}, but dermatology image collections are dominated by light skin \cite{2}.
+Models trained on them have been reported to perform worse on darker skin types \cite{3, 4}. A gap like this means later diagnoses for some patients.
+
+\vspace{0.4em}
+\textbf{Skin type.} Dermatologists grade skin on the Fitzpatrick scale (FST), from I (very light) to VI (very dark). We compare FST I--II with V--VI.
+
+\vspace{0.4em}
+\textbf{The gap in prior work.} Many fixes have been proposed \cite{5, 6}, but they are rarely compared head-to-head, on \emph{cleaned} data \cite{7}, with a modern backbone, and on a test set from a \emph{different source} than training.
+
+\vspace{0.4em}
+\textbf{Our question.} Which low-cost fix most shrinks the light-vs.-dark gap, without losing more than 2 points of overall accuracy?
+
+\vspace{0.4em}
+\textbf{Data.} Fitzpatrick17k-C \cite{7}: clinical photos with skin-type labels, with duplicates and label errors removed. Only \textbf{8.5\%} of training images show FST V--VI.
+
+\vspace{0.6em}
+\centering\includegraphics[width=\linewidth]{fig1_baseline_gap.pdf}\\[0.2em]
+{\small\color{ink2}\textbf{Fig.~1.} Baseline accuracy (ROC-AUC, malignant vs.\ benign) per skin-type group, with 95\% CIs. Top: example basal cell carcinomas.\par}
+}
+
+%======================================================================
+\column{0.345}
+%======================================================================
+\block{Experimentation \& model}{
+\centering\includegraphics[width=\linewidth]{fig2_pipeline.pdf}\\[0.2em]
+{\small\color{ink2}\textbf{Fig.~2.} Pipeline. Train on one atlas website, test on another, as if deploying at a new clinic.\par}
+
+\raggedright
+\vspace{0.6em}
+\textbf{Data modifications.} Removed images without a skin-type label; split by website so no photo or near-duplicate crosses train/test; standard crops, flips and rotations.
+
+\vspace{0.4em}
+\textbf{The three fixes} (each added to the same baseline):
+\begin{itemize}
+\item \textbf{E2 Skin-tone color shift.} Convert to CIELAB color space, measure skin tone as the Individual Typology Angle (ITA), and shift it to a random tone \cite{8}. Check: ITA on our photos tracks dermatologist labels (median $+52^\circ$ for FST 1 down to $-26^\circ$ for FST 6).
+\item \textbf{E3 Balanced sampling.} Draw each skin-type $\times$ label group equally often.
+\item \textbf{E4 Group DRO} \cite{6}. Up-weight whichever group currently has the highest loss.
+\end{itemize}
+
+\vspace{0.4em}
+\textbf{All experiments} (3 seeds each, $\sim$8 min per run on one RTX 4060):
+
+\vspace{0.3em}
+{\small
+\begin{tabular}{@{}l l p{0.47\linewidth}@{}}
+\toprule
+ & Experiment & Outcome \\
+\midrule
+E0 & ResNet-50 baseline & AUC 0.77; replaced by DINOv2 \\
+E1 & \textbf{DINOv2 ViT-S/14} \cite{9} & AUC 0.84; \textbf{chosen backbone} \\
+E1b & DINOv2 ViT-B/14 & AUC 0.84; no better, 2.6$\times$ slower \\
+E2 & + color shift & gap \emph{wider} (n.s.) \\
+E3 & + balanced sampling & gap \emph{wider} (n.s.); best AUC \\
+E4 & + Group DRO & gap \emph{wider} (n.s.) \\
+E5 & combined fixes & \textbf{cut}: no single fix helped \\
+\bottomrule
+\end{tabular}
+}
+
+\vspace{0.6em}
+\textbf{Evaluation.} Gap $=$ AUC(FST I--II) $-$ AUC(FST V--VI), malignant vs.\ benign tumors. 95\% bootstrap CIs, scored on the same resamples for every method so differences are paired. A second analysis reweights light-skin cases to match the dark-skin \emph{disease mix}.
+}
+
+\block{Conclusion}{
+\begin{itemize}
+\item On cleaned data with a strong pretrained backbone, the skin-tone gap reported in earlier work \textbf{did not reproduce}, so the fixes had nothing to repair and pushed performance past equal.
+\item \textbf{Takeaway:} measure the gap on your own data before applying a fix.
+\item \textbf{By the report:} evaluate on the biopsy-confirmed DDI set \cite{4} if access arrives; deeper analysis of failure cases.
+\end{itemize}
+}
+
+\block{References}{
+\footnotesize
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2.2em, itemsep=0.05em]
+\item Esteva et al., ``Dermatologist-level classification of skin cancer with deep neural networks,'' \emph{Nature}, 2017.
+\item Adamson \& Smith, ``Machine learning and health care disparities in dermatology,'' \emph{JAMA Dermatol.}, 2018.
+\item Groh et al., ``Evaluating deep neural networks trained on clinical images in dermatology with the Fitzpatrick 17k dataset,'' CVPRW, 2021.
+\item Daneshjou et al., ``Disparities in dermatology AI performance on a diverse, curated clinical image set,'' \emph{Sci.\ Adv.}, 2022.
+\item Ktena et al., ``Generative models improve fairness of medical classifiers under distribution shifts,'' \emph{Nat.\ Med.}, 2024.
+\item Sagawa et al., ``Distributionally robust neural networks for group shifts,'' ICLR, 2020.
+\item Abhishek, Jain \& Hamarneh, ``Investigating the quality of DermaMNIST and Fitzpatrick17k dermatological image datasets,'' 2024.
+\item Kinyanjui et al., ``Fairness of classifiers across skin tones in dermatology,'' MICCAI, 2020.
+\item Oquab et al., ``DINOv2: Learning robust visual features without supervision,'' TMLR, 2024.
+\item Selvaraju et al., ``Grad-CAM: Visual explanations from deep networks via gradient-based localization,'' ICCV, 2017.
+\end{enumerate}
+}
+
+%======================================================================
+\column{0.345}
+%======================================================================
+\block{Results}{
+\centering\includegraphics[width=\linewidth]{fig3_gap_by_method.pdf}\\[0.2em]
+{\small\color{ink2}\textbf{Fig.~3.} Gap (left; 0 = equal) and overall AUC (right) on the external test. Gray = baseline.\par}
+
+\raggedright
+\vspace{0.5em}
+\begin{itemize}
+\item \textbf{No baseline gap.} With cleaned data and DINOv2, no backbone is significantly worse on dark skin (E1 gap $-0.04$ [$-0.12$, $+0.06$]); disease-mix adjustment doesn't reveal a hidden one.
+\item \textbf{Fixes are free.} All three stay within 0.5 points of baseline accuracy.
+\item \textbf{Fixes overshoot.} All three raise dark-skin AUC ($+0.02$ to $+0.03$) and lower light-skin AUC, widening the absolute gap. \textbf{No winner}; no change is significant.
+\end{itemize}
+
+\vspace{0.4em}
+\centering\includegraphics[width=0.78\linewidth]{fig4_gradcam.pdf}\\[0.2em]
+{\small\color{ink2}\textbf{Fig.~4.} Grad-CAM \cite{10}: where the baseline finds evidence for ``malignant''. Correct calls focus on the lesion more than misses (share of evidence in the image center 0.85 vs.\ 0.69, light skin); on dark skin even correct calls are less centered (0.77), a weak signal.\par}
+}
+
+\end{columns}
+\end{document}
