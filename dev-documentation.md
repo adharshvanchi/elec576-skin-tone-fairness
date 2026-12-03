@@ -266,6 +266,7 @@ A positive gap means worse on darker skin. The full table is in `results/metrics
    - References are numbered in order of appearance, 10 in total.
 3. **Talk script** (`poster/talk-script.md`): about 600 words, timed sections that each point to a part of the poster, and short answers to likely questions.
 4. **PDF built** (`poster/poster.pdf`, preview `poster/poster-preview.png`) with Tectonic, a single-file LaTeX engine installed without sudo. Two layout fixes were needed: tikzposter kept its A0 page width internally (columns filled only 65% of the page), and the right column overflowed, so Conclusion and References moved to the middle column.
+5. **Poster-sized figures (Dec 3).** At 48 in, text inside the figures printed at only 8–9 pt against 25 pt body text. Each figure script now takes `--poster` and writes a `*_poster` version with larger type, shorter labels and no in-figure title or footnote (that information moved into the captions). The poster uses these; the report versions are unchanged. In-figure text now prints at roughly 14–22 pt (smallest in Figures 2 and 4). Regenerate with `python scripts/fig_baseline_gap.py --poster`, `scripts/fig_pipeline.py --poster`, `scripts/b4_report.py --poster`, `scripts/fig_gradcam.py --poster`.
 
 ### Why
 - **Layout follows the rubric's point weights:** Background and Experimentation (30 points each) get the most space, and every graded section has a figure.

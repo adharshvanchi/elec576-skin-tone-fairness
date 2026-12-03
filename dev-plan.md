@@ -121,6 +121,7 @@
 | Dec 2 | Poster: LaTeX (tikzposter), landscape 48×36 in, plain clean design (white, figure blue accent, no logos) | User decision at B6 planning |
 | Dec 2 | Figure 2 (pipeline diagram) drawn in matplotlib in the same style as Figures 1, 3, 4 | User decision at B6 planning |
 | Dec 3 | Poster compiled with Tectonic 0.17 (single-binary LaTeX engine in `~/.local/bin`, no sudo); tikzposter's usable width recomputed after `\geometry` for 48×36 in | User approval; no TeX was installed |
+| Dec 3 | Poster uses poster-sized figure versions (`--poster` on each figure script → `*_poster.{png,pdf}`): larger text (about 14–22 pt in print, was 8–9), shorter labels, in-figure titles/footnotes moved into the LaTeX captions; report versions unchanged (byte-identical). References set in `\scriptsize` to fit | User approved the figure pass Dec 3 |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open

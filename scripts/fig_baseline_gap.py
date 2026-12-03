@@ -6,6 +6,7 @@ results/figures/fig1_baseline_gap.{png,pdf}.
 Usage:
     python scripts/fig_baseline_gap.py
     python scripts/fig_baseline_gap.py --exps e1_dinov2_vits14   # only the chosen backbone
+    python scripts/fig_baseline_gap.py --poster   # also fig1_baseline_gap_poster.{png,pdf}: larger text, panels stacked
 """
 
 from __future__ import annotations
@@ -27,6 +28,8 @@ from src.data.f17k import FST_GROUPS  # noqa: E402
 SERIES = ["#257de0", "#f47230", "#00b894"]
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 NAMES = {"e0_resnet50": "ResNet-50", "e1_dinov2_vits14": "DINOv2 ViT-S/14", "e1b_dinov2_vitb14": "DINOv2 ViT-B/14"}
+POSTER_NAMES = {"e0_resnet50": "ResNet-50", "e1_dinov2_vits14": "DINOv2 ViT-S", "e1b_dinov2_vitb14": "DINOv2 ViT-B"}
+POSTER_SPLIT_TITLES = {"test_external": "External test (Atlas website)", "test_internal": "Internal test (DermaAmin website)"}
 SPLIT_TITLES = {"test_external": "External test (Atlas Dermatologico)", "test_internal": "Internal test (DermaAmin)"}
 # One malignant (basal cell carcinoma) training image per group, picked for clarity.
 EXAMPLE_DIAGNOSIS = "basal cell carcinoma"
@@ -50,6 +53,7 @@ def main() -> None:
     ap.add_argument("--exps", nargs="+", default=list(NAMES))
     ap.add_argument("--splits", nargs="+", default=["test_external", "test_internal"])
     ap.add_argument("--example-seeds", type=int, nargs=3, default=[2, 2, 3])
+    ap.add_argument("--poster", action="store_true", help="also write a poster version with larger text")
     args = ap.parse_args()
 
     summ = pd.read_csv(REPO_ROOT / "results" / "metrics_summary.csv")
@@ -107,6 +111,56 @@ def main() -> None:
     for ext in ("png", "pdf"):
         fig.savefig(out / f"fig1_baseline_gap.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
     print(f"Wrote {out}/fig1_baseline_gap.{{png,pdf}}")
+    plt.close(fig)
+    if args.poster:
+        poster_figure(summ, exps, args, out)
+
+
+def um(t: str) -> str:
+    return t.replace("-", "\u2212")
+
+
+def poster_figure(summ: pd.DataFrame, exps: list[str], args, out: Path) -> None:
+    """Poster version: same data, panels stacked full width, larger text, no in-figure title or footnote
+    (the poster caption carries them)."""
+    plt.rcParams.update({"font.size": 11.5})
+    fig = plt.figure(figsize=(7.4, 7.6))
+    gs = fig.add_gridspec(3, 3, height_ratios=[0.78, 1.15, 1.15], hspace=0.32, wspace=0.12)
+    for g, path in enumerate(pick_examples(tuple(args.example_seeds))):
+        ax = fig.add_subplot(gs[0, g])
+        ax.imshow(square(Image.open(path).convert("RGB")))
+        ax.set_axis_off()
+        ax.set_title(f"FST {FST_GROUPS[g].replace('-', '–')}", fontsize=12.5, color=TEXT)
+    width = 0.8 / max(1, len(exps))
+    for j, split in enumerate(args.splits):
+        ax = fig.add_subplot(gs[1 + j, :])
+        for i, exp in enumerate(exps):
+            s = summ[(summ["exp"] == exp) & (summ["split"] == split)].set_index("metric")
+            vals = [s.at[f"auc_mvb_g{g}", "mean"] for g in range(3)]
+            lo = [s.at[f"auc_mvb_g{g}", "ci_lo"] for g in range(3)]
+            hi = [s.at[f"auc_mvb_g{g}", "ci_hi"] for g in range(3)]
+            x = np.arange(3) + (i - (len(exps) - 1) / 2) * width
+            ax.bar(x, vals, width * 0.88, color=SERIES[i], label=POSTER_NAMES.get(exp, exp), zorder=2)
+            ax.errorbar(x, vals, yerr=[np.subtract(vals, lo), np.subtract(hi, vals)], fmt="none", ecolor=TEXT, elinewidth=1.2, capsize=3, zorder=3)
+            for xi, v, h in zip(x, vals, hi):
+                ax.text(xi, h + 0.015, f"{v:.2f}", ha="center", va="bottom", fontsize=10, color=TEXT)
+            gap, glo, ghi = (s.at["gap_mvb", c] for c in ("mean", "ci_lo", "ci_hi"))
+            ax.text(0.01, 0.99 - 0.11 * i, f"{POSTER_NAMES.get(exp, exp)}: gap " + um(f"{gap:+.2f} [{glo:+.2f}, {ghi:+.2f}]"),
+                    transform=ax.transAxes, fontsize=10.5, color=TEXT, va="top")
+        ax.set_xticks(range(3), [f"FST {g.replace('-', '–')}" for g in FST_GROUPS])
+        ax.set_ylim(0.4, 1.42)
+        ax.set_yticks(np.arange(0.4, 1.01, 0.2))
+        ax.axhline(0.5, color=TEXT2, lw=0.8, ls="--", zorder=1)
+        ax.grid(axis="y", color=GRID, lw=0.8, zorder=0)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.set_title(POSTER_SPLIT_TITLES.get(split, split), fontsize=12.5, loc="left", weight="bold")
+        ax.set_ylabel("ROC-AUC")
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=len(exps), frameon=False, bbox_to_anchor=(0.5, 0.02), fontsize=11.5)
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"fig1_baseline_gap_poster.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Wrote {out}/fig1_baseline_gap_poster.{{png,pdf}}")
 
 
 if __name__ == "__main__":

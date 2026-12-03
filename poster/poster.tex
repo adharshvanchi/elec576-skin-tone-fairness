@@ -1,6 +1,8 @@
 % ELEC 576 final project poster -- landscape 48 x 36 in, tikzposter.
 % Build:  cd poster && tectonic poster.tex     (or: latexmk -pdf poster.tex)
-% Figures come from ../results/figures (regenerate with the scripts/ fig_*.py files).
+% Figures come from ../results/figures: the *_poster versions (larger text), made with --poster:
+%   python scripts/fig_baseline_gap.py --poster; python scripts/fig_pipeline.py --poster
+%   python scripts/b4_report.py --poster;       python scripts/fig_gradcam.py --poster
 \documentclass[25pt, margin=0mm, innermargin=18mm, blockverticalspace=14mm, colspace=16mm, subcolspace=0mm]{tikzposter}
 \geometry{paperwidth=48in, paperheight=36in}
 % tikzposter computes its usable width at class load (A0 portrait); recompute it for 48 x 36 in.
@@ -80,28 +82,24 @@ In this setting the model showed \textbf{no measurable disadvantage for dark ski
 \textbf{The problem.} Deep networks can match dermatologists at classifying skin lesions \cite{1}, but dermatology image collections are dominated by light skin \cite{2}.
 Models trained on them have been reported to perform worse on darker skin types \cite{3, 4}. A gap like this means later diagnoses for some patients.
 
-\vspace{0.4em}
 \textbf{Skin type.} Dermatologists grade skin on the Fitzpatrick scale (FST), from I (very light) to VI (very dark). We compare FST I--II with V--VI.
 
-\vspace{0.4em}
 \textbf{The gap in prior work.} Many fixes have been proposed \cite{5, 6}, but they are rarely compared head-to-head, on \emph{cleaned} data \cite{7}, with a modern backbone, and on a test set from a \emph{different source} than training.
 
-\vspace{0.4em}
 \textbf{Our question.} Which low-cost fix most shrinks the light-vs.-dark gap, without losing more than 2 points of overall accuracy?
 
-\vspace{0.4em}
 \textbf{Data.} Fitzpatrick17k-C \cite{7}: clinical photos with skin-type labels, with duplicates and label errors removed. Only \textbf{8.5\%} of training images show FST V--VI.
 
-\vspace{0.6em}
-\centering\includegraphics[width=\linewidth]{fig1_baseline_gap.pdf}\\[0.2em]
-{\small\color{ink2}\textbf{Fig.~1.} Baseline accuracy (ROC-AUC, malignant vs.\ benign) per skin-type group, with 95\% CIs. Top: example basal cell carcinomas.\par}
+\vspace{0.3em}
+\centering\includegraphics[width=\linewidth]{fig1_baseline_gap_poster.pdf}\\[0.2em]
+{\small\color{ink2}\textbf{Fig.~1.} Top: basal cell carcinoma on three skin types (Fitzpatrick17k, CC BY-NC-SA 3.0). Bottom: baseline ROC-AUC (malignant vs.\ benign) per group; mean of 3 seeds, 95\% bootstrap CIs, dashed = chance. Gap $>0$: worse on dark skin.\par}
 }
 
 %======================================================================
 \column{0.345}
 %======================================================================
 \block{Experimentation \& model}{
-\centering\includegraphics[width=\linewidth]{fig2_pipeline.pdf}\\[0.2em]
+\centering\includegraphics[width=\linewidth]{fig2_pipeline_poster.pdf}\\[0.2em]
 {\small\color{ink2}\textbf{Fig.~2.} Pipeline. Train on one atlas website, test on another, as if deploying at a new clinic.\par}
 
 \raggedright
@@ -149,7 +147,7 @@ E5 & combined fixes & \textbf{cut}: no single fix helped \\
 }
 
 \block{References}{
-\footnotesize
+\scriptsize
 \begin{enumerate}[label={[\arabic*]}, leftmargin=2.2em, itemsep=0.05em]
 \item Esteva et al., ``Dermatologist-level classification of skin cancer with deep neural networks,'' \emph{Nature}, 2017.
 \item Adamson \& Smith, ``Machine learning and health care disparities in dermatology,'' \emph{JAMA Dermatol.}, 2018.
@@ -168,8 +166,8 @@ E5 & combined fixes & \textbf{cut}: no single fix helped \\
 \column{0.345}
 %======================================================================
 \block{Results}{
-\centering\includegraphics[width=\linewidth]{fig3_gap_by_method.pdf}\\[0.2em]
-{\small\color{ink2}\textbf{Fig.~3.} Gap (left; 0 = equal) and overall AUC (right) on the external test. Gray = baseline.\par}
+\centering\includegraphics[width=\linewidth]{fig3_gap_by_method_poster.pdf}\\[0.2em]
+{\small\color{ink2}\textbf{Fig.~3.} Each fix on DINOv2 ViT-S/14, external (Atlas) test. Left: skin-tone gap (0 = equal); right: overall AUC, with fixes losing more than 2 points shaded out. Dots: mean of 3 seeds; lines: 95\% bootstrap CIs; gray = baseline.\par}
 
 \raggedright
 \vspace{0.5em}
@@ -180,8 +178,8 @@ E5 & combined fixes & \textbf{cut}: no single fix helped \\
 \end{itemize}
 
 \vspace{0.4em}
-\centering\includegraphics[width=0.78\linewidth]{fig4_gradcam.pdf}\\[0.2em]
-{\small\color{ink2}\textbf{Fig.~4.} Grad-CAM \cite{10}: where the baseline finds evidence for ``malignant''. Correct calls focus on the lesion more than misses (share of evidence in the image center 0.85 vs.\ 0.69, light skin); on dark skin even correct calls are less centered (0.77), a weak signal.\par}
+\centering\includegraphics[width=0.8\linewidth]{fig4_gradcam_poster.pdf}\\[0.2em]
+{\small\color{ink2}\textbf{Fig.~4.} Grad-CAM \cite{10}: where the baseline (E1, seed 0) finds evidence for ``malignant'' (brighter = more) on Atlas malignant tumors. Chosen by a fixed rule, not by hand: per skin group, the 2 most confident correct calls and the 2 least confident misses. SCC/BCC: squamous/basal cell carcinoma. Correct calls focus on the lesion more than misses (share of evidence in the image center 0.85 vs.\ 0.69, light skin); on dark skin even correct calls are less centered (0.77), a weak signal.\par}
 }
 
 \end{columns}

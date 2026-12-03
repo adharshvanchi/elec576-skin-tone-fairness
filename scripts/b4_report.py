@@ -4,6 +4,7 @@ Reads results/metrics_summary.csv and results/metrics_vs_ref.csv (from
 `python -m src.evaluate`) and writes:
     results/b4_winner_table[_<split>].md
     results/figures/fig3_gap_by_method.{png,pdf}
+    results/figures/fig3_gap_by_method_poster.{png,pdf}   (with --poster: larger text for the 48 in poster)
 
 Winner rule (dev-plan.md §0, clarified Dec 2): among the mitigations, the
 smallest absolute gap |AUC(I-II) - AUC(V-VI)| (malignant vs. benign) on the
@@ -13,6 +14,7 @@ the baseline; otherwise there is no winner.
 
 Usage:
     python scripts/b4_report.py
+    python scripts/b4_report.py --poster
 """
 
 from __future__ import annotations
@@ -33,6 +35,8 @@ METHODS = {  # experiment -> display name, in plot order
     "e4_gdro_vits14": "Group DRO (E4)",
     "e5_combo_vits14": "Best combination (E5)",
 }
+POSTER_METHODS = {"e1_dinov2_vits14": "Baseline (E1)", "e2_color_vits14": "Color shift (E2)",
+                  "e3_balanced_vits14": "Balanced (E3)", "e4_gdro_vits14": "Group DRO (E4)", "e5_combo_vits14": "Combined (E5)"}
 MAX_DROP = 0.02
 SERIES, BASE = "#257de0", "#666666"  # palette slot 1; baseline in secondary text grey
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -43,9 +47,56 @@ def fmt(v, lo, hi, signed=True):
     return f"{f.format(v)} [{f.format(lo)}, {f.format(hi)}]"
 
 
+def fig3(S, exps, winner, split, suffix, figdir, poster):
+    """Figure 3: two panels sharing the method axis. poster=True: shorter labels and larger text, no in-figure title/footnote."""
+    P = poster
+    fs, fs_val, fs_title = (11.5, 10, 12) if P else (10, 8.5, 11)
+    names = POSTER_METHODS if P else METHODS
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": fs, "text.color": TEXT, "axes.labelcolor": TEXT,
+                         "xtick.color": TEXT2, "ytick.color": TEXT, "axes.edgecolor": GRID})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 0.66 * len(exps) + 1.45) if P else (11, 0.75 * len(exps) + 1.8), sharey=True, gridspec_kw={"wspace": 0.08})
+    y = np.arange(len(exps))[::-1]
+    for yi, e in zip(y, exps):
+        c = BASE if e == REF else SERIES
+        for ax, k in ((a1, "gap_mvb"), (a2, "auc_mvb")):
+            m, lo, hi = S[e].at[k, "mean"], S[e].at[k, "ci_lo"], S[e].at[k, "ci_hi"]
+            ax.plot([lo, hi], [yi, yi], color=c, lw=2, solid_capstyle="round", zorder=2)
+            ax.scatter([m], [yi], s=70, color=c, edgecolor="white", linewidth=2, zorder=3)
+            ax.annotate(f"{m:+.3f}".replace("-", "\u2212") if k == "gap_mvb" else f"{m:.3f}", (m, yi), xytext=(0, 9), textcoords="offset points",
+                        ha="center", fontsize=fs_val, color=TEXT)
+        if e == winner:
+            a1.annotate("winner" if split == "test_external" else "smallest |gap|", (S[e].at["gap_mvb", "mean"], yi),
+                        xytext=(0, -17), textcoords="offset points", ha="center", va="top", fontsize=fs_val, color=TEXT, weight="bold")
+    a1.axvline(0, color=TEXT2, lw=1, ls="--", zorder=1)
+    a1.set_xlabel("AUC(I–II) − AUC(V–VI)\n← better on dark skin · worse →" if P else "Gap = AUC(FST I–II) − AUC(FST V–VI)\n← better on darker skin · worse on darker skin →")
+    a1.set_title("Skin-tone gap (0 = equal)" if P else "Skin-tone gap (closer to 0 = fairer)", fontsize=fs_title)
+    base = S[REF].at["auc_mvb", "mean"]
+    a2.axvline(base, color=TEXT2, lw=1, ls="--", zorder=1)
+    lo_x = min(S[e].at["auc_mvb", "ci_lo"] for e in exps) - 0.02
+    a2.axvspan(lo_x, base - MAX_DROP, color="#f2f2f2", zorder=0)
+    a2.text(base - MAX_DROP - 0.002, y.min() - 0.55, "drop > 2 pts:\nnot eligible", ha="right", va="bottom", fontsize=fs_val if P else 8, color=TEXT2)
+    a2.set_xlim(lo_x, max(S[e].at["auc_mvb", "ci_hi"] for e in exps) + 0.01)
+    a2.set_xlabel("Overall ROC-AUC" if P else "Overall ROC-AUC, malignant vs. benign")
+    a2.set_title("Overall AUC (dashed = baseline)" if P else "Overall accuracy (dashed = baseline)", fontsize=fs_title)
+    a1.set_yticks(y, [names[e] for e in exps])
+    a1.set_ylim(y.min() - 0.7, y.max() + 0.6)
+    for ax in (a1, a2):
+        ax.grid(axis="x", color=GRID, lw=0.8, zorder=0)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+    name = {"test_external": "external test (Atlas Dermatologico)", "test_internal": "internal test (DermaAmin)"}.get(split, split)
+    if not P:
+        fig.suptitle(f"Mitigations on DINOv2 ViT-S/14, {name}", fontsize=12, weight="bold", y=1.02)
+        fig.text(0.5, -0.06 if len(exps) > 3 else -0.1, "Dots: mean of 3 seeds; lines: 95% bootstrap CI.", ha="center", fontsize=8, color=TEXT2)
+    for ext in ("png", "pdf"):
+        fig.savefig(figdir / f"fig3_gap_by_method{suffix}{'_poster' if P else ''}.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="test_external")
+    ap.add_argument("--poster", action="store_true", help="also write a poster version with larger text (*_poster)")
     args = ap.parse_args()
 
     summ = pd.read_csv(REPO_ROOT / "results" / "metrics_summary.csv")
@@ -108,46 +159,10 @@ def main() -> None:
     out.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
-    # Figure 3: two panels sharing the method axis
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": TEXT, "axes.labelcolor": TEXT,
-                         "xtick.color": TEXT2, "ytick.color": TEXT, "axes.edgecolor": GRID})
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 0.75 * len(exps) + 1.8), sharey=True, gridspec_kw={"wspace": 0.08})
-    y = np.arange(len(exps))[::-1]
-    for yi, e in zip(y, exps):
-        c = BASE if e == REF else SERIES
-        for ax, k in ((a1, "gap_mvb"), (a2, "auc_mvb")):
-            m, lo, hi = S[e].at[k, "mean"], S[e].at[k, "ci_lo"], S[e].at[k, "ci_hi"]
-            ax.plot([lo, hi], [yi, yi], color=c, lw=2, solid_capstyle="round", zorder=2)
-            ax.scatter([m], [yi], s=70, color=c, edgecolor="white", linewidth=2, zorder=3)
-            ax.annotate(f"{m:+.3f}".replace("-", "\u2212") if k == "gap_mvb" else f"{m:.3f}", (m, yi), xytext=(0, 9), textcoords="offset points",
-                        ha="center", fontsize=8.5, color=TEXT)
-        if e == winner:
-            a1.annotate("winner" if args.split == "test_external" else "smallest |gap|", (S[e].at["gap_mvb", "mean"], yi),
-                        xytext=(0, -17), textcoords="offset points", ha="center", va="top", fontsize=8.5, color=TEXT, weight="bold")
-    a1.axvline(0, color=TEXT2, lw=1, ls="--", zorder=1)
-    a1.set_xlabel("Gap = AUC(FST I–II) − AUC(FST V–VI)\n← better on darker skin · worse on darker skin →")
-    a1.set_title("Skin-tone gap (closer to 0 = fairer)", fontsize=11)
-    base = S[REF].at["auc_mvb", "mean"]
-    a2.axvline(base, color=TEXT2, lw=1, ls="--", zorder=1)
-    lo_x = min(S[e].at["auc_mvb", "ci_lo"] for e in exps) - 0.02
-    a2.axvspan(lo_x, base - MAX_DROP, color="#f2f2f2", zorder=0)
-    a2.text(base - MAX_DROP - 0.002, y.min() - 0.55, "drop > 2 pts:\nnot eligible", ha="right", va="bottom", fontsize=8, color=TEXT2)
-    a2.set_xlim(lo_x, max(S[e].at["auc_mvb", "ci_hi"] for e in exps) + 0.01)
-    a2.set_xlabel("Overall ROC-AUC, malignant vs. benign")
-    a2.set_title("Overall accuracy (dashed = baseline)", fontsize=11)
-    a1.set_yticks(y, [METHODS[e] for e in exps])
-    a1.set_ylim(y.min() - 0.7, y.max() + 0.6)
-    for ax in (a1, a2):
-        ax.grid(axis="x", color=GRID, lw=0.8, zorder=0)
-        ax.spines[["top", "right", "left"]].set_visible(False)
-        ax.tick_params(axis="y", length=0)
-    name = {"test_external": "external test (Atlas Dermatologico)", "test_internal": "internal test (DermaAmin)"}.get(args.split, args.split)
-    fig.suptitle(f"Mitigations on DINOv2 ViT-S/14, {name}", fontsize=12, weight="bold", y=1.02)
-    fig.text(0.5, -0.06 if len(exps) > 3 else -0.1, "Dots: mean of 3 seeds; lines: 95% bootstrap CI.", ha="center", fontsize=8, color=TEXT2)
     figdir = REPO_ROOT / "results" / "figures"
     figdir.mkdir(parents=True, exist_ok=True)
-    for ext in ("png", "pdf"):
-        fig.savefig(figdir / f"fig3_gap_by_method{suffix}.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
+    for poster in ([False, True] if args.poster else [False]):
+        fig3(S, exps, winner, args.split, suffix, figdir, poster)
     print(f"Wrote {out} and {figdir}/fig3_gap_by_method{suffix}.{{png,pdf}}")
 
 

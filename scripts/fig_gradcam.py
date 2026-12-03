@@ -12,9 +12,11 @@ weights are the mean gradient over patches, and the map is ReLU(sum of
 weighted channels), upsampled to the 224 px input.
 
 Writes results/figures/fig4_gradcam.{png,pdf} and results/fig4_gradcam_cases.csv.
+With --poster, also writes fig4_gradcam_poster.{png,pdf}: same images and maps,
+larger text, abbreviated diagnoses, no in-figure title or footnote.
 
 Usage:
-    python scripts/fig_gradcam.py
+    python scripts/fig_gradcam.py [--poster]
 """
 
 from __future__ import annotations
@@ -40,6 +42,8 @@ from src.train import build_model  # noqa: E402
 
 PROB_COLS = ["p_non_neoplastic", "p_benign", "p_malignant"]
 TEXT, TEXT2 = "#191919", "#666666"
+# Poster abbreviations (explained in the poster caption).
+ABBREV = {"squamous cell carcinoma": "SCC", "basal cell carcinoma": "BCC", "kaposi sarcoma": "Kaposi sarcoma"}
 
 
 class GradCAM:
@@ -83,11 +87,54 @@ def pick_cases(preds: pd.DataFrame, splits: pd.DataFrame, n: int) -> pd.DataFram
     return out.merge(splits[["image_id", "relpath", "diagnosis", "fst"]], on="image_id", how="left")
 
 
+def plot(cases: pd.DataFrame, maps: list, shown: list, n: int, poster: bool) -> None:
+    """2 skin groups x (2 correct + 2 missed); each photo above its Grad-CAM overlay."""
+    P = poster
+    fs_cell, fs_row, fs_grp = (11, 12, 12.5) if P else (8, 9.5, 10)
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": fs_cell, "text.color": TEXT})
+    n_col = 2 * n
+    fig, axes = plt.subplots(5, n_col, figsize=(2.15 * n_col + 1.0, 10.9) if P else (2.15 * n_col + 0.9, 10.6), gridspec_kw={"hspace": 0.06, "wspace": 0.05, "height_ratios": [1, 1, 0.38 if P else 0.3, 1, 1]})
+    for k, (r, m, im) in enumerate(zip(cases.itertuples(), maps, shown)):
+        row, col = (0 if r.fst_group == 0 else 3), k % n_col
+        a_img, a_cam = axes[row, col], axes[row + 1, col]
+        a_img.imshow(im)
+        a_cam.imshow(im)
+        a_cam.imshow(m, cmap="inferno", alpha=0.5, vmin=0, vmax=1)
+        dx = r.diagnosis.replace("-", " ")
+        if P:
+            a_img.set_title(f"{ABBREV.get(dx, dx)} · FST {r.fst}\nP(malignant) {r.p_malignant:.2f}", fontsize=fs_cell, color=TEXT)
+        else:
+            a_img.set_title(f"{dx[:24]}\nFST {r.fst} · P(malig.) {r.p_malignant:.2f}", fontsize=8, color=TEXT)
+    for a in axes.flat:
+        a.set_xticks([]), a.set_yticks([])
+        for sp in a.spines.values():
+            sp.set_visible(False)
+    for row, name in ((0, "FST I–II\n(light)"), (3, "FST V–VI\n(dark)")):
+        axes[row, 0].set_ylabel(f"{name}\nphoto", fontsize=fs_row, color=TEXT)
+        axes[row + 1, 0].set_ylabel("Grad-CAM", fontsize=fs_row, color=TEXT)
+    groups = (("Correct (most confident)", "Missed (least confident)") if P else
+              ("Correct: predicted malignant (most confident)", "Incorrect: missed malignant (least confident)"))
+    for col0, label in zip((0, n), groups):
+        x0, x1 = axes[0, col0].get_position().x0, axes[0, col0 + n - 1].get_position().x1
+        fig.text((x0 + x1) / 2, 0.94 if P else 0.955, label, ha="center", fontsize=fs_grp, weight="bold", color=TEXT)
+    if not P:
+        fig.suptitle("Where the baseline looks when it calls a lesion malignant (Atlas external test)", fontsize=12, weight="bold", y=0.995)
+        fig.text(0.5, 0.085, "DINOv2 ViT-S/14 baseline (E1, seed 0). Examples chosen by a fixed rule, not by hand: for each skin group, the 2 malignant\n"
+                 "tumors with the highest P(malignant) among correct predictions and the 2 with the lowest among misses. Brighter = more evidence for 'malignant'.",
+                 ha="center", va="top", fontsize=8, color=TEXT2)
+    figdir = REPO_ROOT / "results" / "figures"
+    for ext in ("png", "pdf"):
+        fig.savefig(figdir / f"fig4_gradcam{'_poster' if P else ''}.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Wrote {figdir}/fig4_gradcam{'_poster' if P else ''}.{{png,pdf}}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp", default="e1_dinov2_vits14")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n", type=int, default=2, help="images per (skin group x outcome) cell")
+    ap.add_argument("--poster", action="store_true", help="also write the poster version")
     args = ap.parse_args()
 
     run_dir = REPO_ROOT / "runs" / args.exp / f"seed{args.seed}"
@@ -118,37 +165,9 @@ def main() -> None:
     print(f"max |P(malignant) recomputed - saved| = {drift:.4f}")  # fp32 here vs. fp16 at prediction time
     cases.drop(columns=["relpath"]).to_csv(REPO_ROOT / "results" / "fig4_gradcam_cases.csv", index=False, float_format="%.4f")
 
-    # Layout: 2 rows (skin group) x 4 columns (2 correct, 2 incorrect); each image above its heatmap overlay.
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": TEXT})
-    n_col = 2 * args.n
-    fig, axes = plt.subplots(5, n_col, figsize=(2.15 * n_col + 0.9, 10.6), gridspec_kw={"hspace": 0.06, "wspace": 0.05, "height_ratios": [1, 1, 0.3, 1, 1]})
-    for k, (r, m, im) in enumerate(zip(cases.itertuples(), maps, shown)):
-        row, col = (0 if r.fst_group == 0 else 3), k % n_col
-        a_img, a_cam = axes[row, col], axes[row + 1, col]
-        a_img.imshow(im)
-        a_cam.imshow(im)
-        a_cam.imshow(m, cmap="inferno", alpha=0.5, vmin=0, vmax=1)
-        dx = r.diagnosis.replace("-", " ")
-        a_img.set_title(f"{dx[:24]}\nFST {r.fst} · P(malig.) {r.p_malignant:.2f}", fontsize=8, color=TEXT)
-    for a in axes.flat:
-        a.set_xticks([]), a.set_yticks([])
-        for sp in a.spines.values():
-            sp.set_visible(False)
-    for row, name in ((0, "FST I–II\n(light)"), (3, "FST V–VI\n(dark)")):
-        axes[row, 0].set_ylabel(f"{name}\nphoto", fontsize=9.5, color=TEXT)
-        axes[row + 1, 0].set_ylabel("Grad-CAM", fontsize=9.5, color=TEXT)
-    for col0, label in ((0, "Correct: predicted malignant (most confident)"), (args.n, "Incorrect: missed malignant (least confident)")):
-        x0, x1 = axes[0, col0].get_position().x0, axes[0, col0 + args.n - 1].get_position().x1
-        fig.text((x0 + x1) / 2, 0.955, label, ha="center", fontsize=10, weight="bold", color=TEXT)
-    fig.suptitle("Where the baseline looks when it calls a lesion malignant (Atlas external test)", fontsize=12, weight="bold", y=0.995)
-    fig.text(0.5, 0.085, "DINOv2 ViT-S/14 baseline (E1, seed 0). Examples chosen by a fixed rule, not by hand: for each skin group, the 2 malignant\n"
-             "tumors with the highest P(malignant) among correct predictions and the 2 with the lowest among misses. Brighter = more evidence for 'malignant'.",
-             ha="center", va="top", fontsize=8, color=TEXT2)
-    figdir = REPO_ROOT / "results" / "figures"
-    for ext in ("png", "pdf"):
-        fig.savefig(figdir / f"fig4_gradcam.{ext}", dpi=200, bbox_inches="tight", facecolor="white")
+    for poster in ([False, True] if args.poster else [False]):
+        plot(cases, maps, shown, args.n, poster)
     print(cases[["fst_group", "correct", "diagnosis", "fst", "p_malignant"]].to_string(index=False))
-    print(f"Wrote {figdir}/fig4_gradcam.{{png,pdf}}")
 
 
 if __name__ == "__main__":
