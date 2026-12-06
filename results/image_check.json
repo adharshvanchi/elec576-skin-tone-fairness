@@ -1,14 +1,6 @@
 {
   "images_found": 16577,
   "splits": {
-    "f17kc_test_external": {
-      "rows": 2325,
-      "missing": 0,
-      "unreadable": 0,
-      "ambiguous_names": 0,
-      "examples_missing": [],
-      "examples_unreadable": []
-    },
     "f17kc_test_internal": {
       "rows": 1736,
       "missing": 0,
@@ -32,6 +24,12 @@
       "ambiguous_names": 0,
       "examples_missing": [],
       "examples_unreadable": []
+    },
+    "ddi": {
+      "rows": 656,
+      "missing": 0,
+      "unreadable": 0,
+      "note": "checked Dec 6: all 656 DDI images open; metadata matches the paper (208/241/207 per FST group, 171 malignant)"
     }
   }
 }

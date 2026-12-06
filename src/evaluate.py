@@ -117,16 +117,25 @@ def bootstrap_indices(label: np.ndarray, group: np.ndarray, n_boot: int, seed: i
 
 def load_diagnoses() -> pd.Series:
     splits = pd.concat(pd.read_csv(f) for f in sorted((REPO_ROOT / "splits").glob("f17kc_*.csv")))
-    return splits.set_index("image_id")["diagnosis"]
+    diag = splits.set_index("image_id")["diagnosis"]
+    ddi_meta = REPO_ROOT / "data" / "ddi" / "ddi_metadata.csv"
+    if ddi_meta.exists():  # DDI image ids (e.g. 000314.png) never collide with F17k-C ids
+        m = pd.read_csv(ddi_meta)
+        diag = pd.concat([diag, m.set_index("DDI_file")["disease"]])
+    return diag
 
 
 def load_preds(exp_filter: str | None) -> dict[str, dict[int, pd.DataFrame]]:
     runs: dict[str, dict[int, pd.DataFrame]] = {}
-    for f in sorted((REPO_ROOT / "results" / "preds").glob("*_seed*.csv")):
-        exp, seed = re.fullmatch(r"(.+)_seed(\d+)", f.stem).groups()
-        if exp_filter and exp != exp_filter:
-            continue
-        runs.setdefault(exp, {})[int(seed)] = pd.read_csv(f)
+    # results/preds: F17k-C splits (committed). results/preds_ddi: DDI (gitignored, if present).
+    for folder in ["preds", "preds_ddi"]:
+        for f in sorted((REPO_ROOT / "results" / folder).glob("*_seed*.csv")):
+            exp, seed = re.fullmatch(r"(.+)_seed(\d+)", f.stem).groups()
+            if exp_filter and exp != exp_filter:
+                continue
+            prev = runs.setdefault(exp, {}).get(int(seed))
+            df = pd.read_csv(f)
+            runs[exp][int(seed)] = df if prev is None else pd.concat([prev, df], ignore_index=True)
     return runs
 
 

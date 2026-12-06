@@ -8,13 +8,13 @@ Reads results/metrics_summary.csv and results/metrics_vs_ref.csv (from
 
 Winner rule (dev-plan.md §0, clarified Dec 2): among the mitigations, the
 smallest absolute gap |AUC(I-II) - AUC(V-VI)| (malignant vs. benign) on the
-external test, provided overall AUC drops by no more than 2 points vs. the
+external test (DDI), provided overall AUC drops by no more than 2 points vs. the
 E1 baseline. Decided Dec 2: the winner must also have a smaller |gap| than
 the baseline; otherwise there is no winner.
 
 Usage:
-    python scripts/b4_report.py
-    python scripts/b4_report.py --poster
+    python scripts/b4_report.py --poster                       # DDI (primary)
+    python scripts/b4_report.py --split test_internal --poster # internal F17k-C test
 """
 
 from __future__ import annotations
@@ -47,6 +47,11 @@ def fmt(v, lo, hi, signed=True):
     return f"{f.format(v)} [{f.format(lo)}, {f.format(hi)}]"
 
 
+# The winner rule applies to the external test (DDI) only.
+RULE_SPLITS = {"ddi"}
+TIE_TOL = 0.001  # |gap| changes smaller than this count as ties (Dec 6)
+
+
 def fig3(S, exps, winner, split, suffix, figdir, poster):
     """Figure 3: two panels sharing the method axis. poster=True: shorter labels and larger text, no in-figure title/footnote."""
     P = poster
@@ -65,7 +70,7 @@ def fig3(S, exps, winner, split, suffix, figdir, poster):
             ax.annotate(f"{m:+.3f}".replace("-", "\u2212") if k == "gap_mvb" else f"{m:.3f}", (m, yi), xytext=(0, 9), textcoords="offset points",
                         ha="center", fontsize=fs_val, color=TEXT)
         if e == winner:
-            a1.annotate("winner" if split == "test_external" else "smallest |gap|", (S[e].at["gap_mvb", "mean"], yi),
+            a1.annotate("winner" if split in RULE_SPLITS else "smallest |gap|", (S[e].at["gap_mvb", "mean"], yi),
                         xytext=(0, -17), textcoords="offset points", ha="center", va="top", fontsize=fs_val, color=TEXT, weight="bold")
     a1.axvline(0, color=TEXT2, lw=1, ls="--", zorder=1)
     a1.set_xlabel("AUC(I–II) − AUC(V–VI)\n← better on dark skin · worse →" if P else "Gap = AUC(FST I–II) − AUC(FST V–VI)\n← better on darker skin · worse on darker skin →")
@@ -84,7 +89,7 @@ def fig3(S, exps, winner, split, suffix, figdir, poster):
         ax.grid(axis="x", color=GRID, lw=0.8, zorder=0)
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.tick_params(axis="y", length=0)
-    name = {"test_external": "external test (Atlas Dermatologico)", "test_internal": "internal test (DermaAmin)"}.get(split, split)
+    name = {"test_internal": "internal F17k-C test", "ddi": "DDI (biopsy-confirmed external test)"}.get(split, split)
     if not P:
         fig.suptitle(f"Mitigations on DINOv2 ViT-S/14, {name}", fontsize=12, weight="bold", y=1.02)
         fig.text(0.5, -0.06 if len(exps) > 3 else -0.1, "Dots: mean of 3 seeds; lines: 95% bootstrap CI.", ha="center", fontsize=8, color=TEXT2)
@@ -95,7 +100,7 @@ def fig3(S, exps, winner, split, suffix, figdir, poster):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="test_external")
+    ap.add_argument("--split", default="ddi")
     ap.add_argument("--poster", action="store_true", help="also write a poster version with larger text (*_poster)")
     args = ap.parse_args()
 
@@ -132,7 +137,8 @@ def main() -> None:
     table = pd.DataFrame(rows)
     cands = [e for e, ok in eligible.items() if ok]
     # Decided Dec 2 (option a): a winner must also have a smaller |gap| than the baseline.
-    narrowed = [e for e in cands if D[e].at["abs_gap_mvb", "diff"] < 0]
+    # Decided Dec 6: a |gap| difference smaller than the reported precision (0.001) is a tie, not a narrowing.
+    narrowed = [e for e in cands if D[e].at["abs_gap_mvb", "diff"] <= -TIE_TOL]
     best = min(cands, key=lambda e: abs(S[e].at["gap_mvb", "mean"])) if cands else None
     winner = min(narrowed, key=lambda e: abs(S[e].at["gap_mvb", "mean"])) if narrowed else None
 
@@ -147,14 +153,14 @@ def main() -> None:
         w = D[best]
         dgap, lo, hi = w.at["abs_gap_mvb", "diff"], w.at["abs_gap_mvb", "ci_lo"], w.at["abs_gap_mvb", "ci_hi"]
         sig = hi < 0 or lo > 0
-        head = ("**Smallest |gap| among the fixes (the winner rule applies to the external test only)**" if args.split != "test_external"
+        head = ("**Smallest |gap| among the fixes (the winner rule applies to DDI only)**" if args.split not in RULE_SPLITS
                 else f"**Winner: {METHODS[best]}**") if best == winner else "**No winner: no eligible mitigation narrowed the gap relative to the baseline.** Smallest |gap| among the fixes"
         lines.append(f"{head} ({METHODS[best]}: |gap| {abs(S[best].at['gap_mvb', 'mean']):.3f} vs. baseline {abs(S[REF].at['gap_mvb', 'mean']):.3f}; "
                      f"{'smaller' if dgap < 0 else 'larger'} by {abs(dgap):.3f}, "
                      f"{'statistically significant' if sig else 'not statistically significant'}, Δ |gap| CI {lo:+.3f} to {hi:+.3f}).")
     else:
         lines.append("**No winner:** no mitigation kept overall AUC within 2 points of the baseline.")
-    suffix = "" if args.split == "test_external" else f"_{args.split}"
+    suffix = "" if args.split == "ddi" else f"_{args.split}"
     out = REPO_ROOT / "results" / f"b4_winner_table{suffix}.md"
     out.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

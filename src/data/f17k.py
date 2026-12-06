@@ -4,9 +4,10 @@ Decisions (dev-plan.md §2, Dec 1):
 - Training label is 3-way (non-neoplastic / benign / malignant); the model's
   score is P(malignant).
 - Images with unknown Fitzpatrick skin type (fst == 0) are dropped.
-- Interim external test = all Atlas Dermatologico images. Train / val /
-  internal test = DermaAmin images, keeping F17k-C's own partition column
-  (its duplicate-aware split) for train, val and test.
+- Only images from one of F17k-C's two source websites (DermaAmin) are used;
+  the other site's images are not used. Train / val / test keep F17k-C's own
+  partition column (its duplicate-aware split).
+- External test = DDI (src/data/ddi.py).
 """
 
 from __future__ import annotations
@@ -34,8 +35,8 @@ BENIGN = LABELS.index("benign")
 FST_GROUPS = ["I-II", "III-IV", "V-VI"]  # index = group id (matches DDI's 12 / 34 / 56)
 _FST_TO_GROUP = {1: 0, 2: 0, 3: 1, 4: 1, 5: 2, 6: 2}
 
-SOURCES = {"www.dermaamin.com": "dermaamin", "atlasdermatologico.com.br": "atlas"}
-SPLITS = ["train", "val", "test_internal", "test_external"]
+USED_SITE = "www.dermaamin.com"  # the one F17k-C source website used (Dec 6)
+SPLITS = ["train", "val", "test_internal"]
 
 
 def md5(path: Path) -> str:
@@ -72,7 +73,7 @@ def load_f17kc(csv_path: Path) -> pd.DataFrame:
             "diagnosis": raw["label"],
             "label_name": raw["three_partition_label"],
             "fst": raw["fst"].astype(int),
-            "source": raw["url"].str.extract(r"https?://([^/]+)/")[0].map(SOURCES),
+            "site": raw["url"].str.extract(r"https?://([^/]+)/")[0],
             "f17kc_partition": raw["partition"],
         }
     )
@@ -80,18 +81,20 @@ def load_f17kc(csv_path: Path) -> pd.DataFrame:
     if unknown:
         raise ValueError(f"unexpected three_partition_label values: {unknown}")
 
-    # Drop rows we cannot use: unknown skin type, or no source URL (can't assign a site).
+    # Drop rows we cannot use: unknown skin type, no source URL (can't assign a site),
+    # or images from F17k-C's other source website (not used in this project).
     df["drop_reason"] = None
-    df.loc[df["source"].isna(), "drop_reason"] = "no source url"
+    df.loc[df["site"].notna() & (df["site"] != USED_SITE), "drop_reason"] = "other source website (not used)"
+    df.loc[df["site"].isna(), "drop_reason"] = "no source url"
     df.loc[df["fst"] == 0, "drop_reason"] = "unknown fst"
     dropped = df[df["drop_reason"].notna()]
-    df = df[df["drop_reason"].isna()].drop(columns="drop_reason").copy()
+    df = df[df["drop_reason"].isna()].drop(columns=["drop_reason", "site"]).copy()
+    df["source"] = "dermaamin"
 
     df["label"] = df["label_name"].map(LABELS.index)
     df["fst_group"] = df["fst"].map(_FST_TO_GROUP)
     df["fst_group_name"] = df["fst_group"].map(FST_GROUPS.__getitem__)
     df["split"] = df["f17kc_partition"].map({"train": "train", "val": "val", "test": "test_internal"})
-    df.loc[df["source"] == "atlas", "split"] = "test_external"
     df.attrs["dropped"] = dropped["drop_reason"].value_counts().to_dict()
     return df.reset_index(drop=True)
 

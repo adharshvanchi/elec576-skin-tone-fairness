@@ -28,3 +28,6 @@ Thumbs.db
 
 # Personal task list (local only)
 adharsh-tasks.md
+
+# DDI per-image predictions hold DDI labels (no-redistribution agreement)
+results/preds_ddi/

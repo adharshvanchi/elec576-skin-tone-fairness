@@ -1,8 +1,8 @@
 """B5 / Figure 4: Grad-CAM heatmaps on light vs. dark skin, correct and incorrect.
 
-Model: E1 baseline (DINOv2 ViT-S/14), seed 0. Images: Atlas Dermatologico
-(external test) malignant tumors, FST I-II vs. V-VI. Chosen by rule, not by
-hand (decided Dec 2):
+Model: E1 baseline (DINOv2 ViT-S/14), seed 0. Images: internal F17k-C test
+malignant tumors, FST I-II vs. V-VI (Dec 6: F17k images are CC BY-NC-SA; DDI
+images cannot be redistributed). Chosen by rule, not by hand (decided Dec 2):
     correct   = argmax prediction is "malignant"; the 2 with the highest P(malignant)
     incorrect = argmax prediction is not "malignant"; the 2 with the lowest P(malignant)
 
@@ -46,7 +46,8 @@ from src.train import build_model  # noqa: E402
 PROB_COLS = ["p_non_neoplastic", "p_benign", "p_malignant"]
 TEXT, TEXT2 = "#191919", "#666666"
 # Poster abbreviations (explained in the poster caption).
-ABBREV = {"squamous cell carcinoma": "SCC", "basal cell carcinoma": "BCC", "kaposi sarcoma": "Kaposi sarcoma"}
+ABBREV = {"squamous cell carcinoma": "SCC", "basal cell carcinoma": "BCC", "kaposi sarcoma": "Kaposi sarcoma",
+          "malignant melanoma": "melanoma", "superficial spreading melanoma ssm": "melanoma (SSM)", "actinic keratosis": "AK", "mycosis fungoides": "MF"}
 
 
 class GradCAM:
@@ -79,7 +80,7 @@ class GradCAM:
 
 
 def pick_cases(preds: pd.DataFrame, splits: pd.DataFrame, n: int) -> pd.DataFrame:
-    d = preds[(preds["split"] == "test_external") & (preds["label"] == MALIGNANT) & preds["fst_group"].isin([0, 2])].copy()
+    d = preds[(preds["split"] == "test_internal") & (preds["label"] == MALIGNANT) & preds["fst_group"].isin([0, 2])].copy()
     d["correct"] = d[PROB_COLS].to_numpy().argmax(1) == MALIGNANT
     rows = []
     for g in (0, 2):
@@ -121,7 +122,7 @@ def plot(cases: pd.DataFrame, maps: list, shown: list, n: int, poster: bool) -> 
         x0, x1 = axes[0, col0].get_position().x0, axes[0, col0 + n - 1].get_position().x1
         fig.text((x0 + x1) / 2, 0.94 if P else 0.955, label, ha="center", fontsize=fs_grp, weight="bold", color=TEXT)
     if not P:
-        fig.suptitle("Where the baseline looks when it calls a lesion malignant (Atlas external test)", fontsize=12, weight="bold", y=0.995)
+        fig.suptitle("Where the baseline looks when it calls a lesion malignant (internal test)", fontsize=12, weight="bold", y=0.995)
         fig.text(0.5, 0.085, "DINOv2 ViT-S/14 baseline (E1, seed 0). Examples chosen by a fixed rule, not by hand: for each skin group, the 2 malignant\n"
                  "tumors with the highest P(malignant) among correct predictions and the 2 with the lowest among misses. Brighter = more evidence for 'malignant'.",
                  ha="center", va="top", fontsize=8, color=TEXT2)
@@ -195,7 +196,7 @@ def main() -> None:
     run_dir = REPO_ROOT / "runs" / args.exp / f"seed{args.seed}"
     cfg = json.loads((run_dir / "config.json").read_text())
     preds = pd.read_csv(REPO_ROOT / "results" / "preds" / f"{args.exp}_seed{args.seed}.csv")
-    splits = pd.read_csv(REPO_ROOT / "splits" / "f17kc_test_external.csv")
+    splits = pd.read_csv(REPO_ROOT / "splits" / "f17kc_test_internal.csv")
     cases = pick_cases(preds, splits, args.n)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

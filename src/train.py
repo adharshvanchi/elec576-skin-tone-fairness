@@ -6,7 +6,7 @@ Usage:
 
 Outputs (runs/ is gitignored, results/ is committed):
     runs/<name>/seed<k>/           TensorBoard events, metrics.csv, best.pt, config.json
-    results/preds/<name>_seed<k>.csv   per-image P(class) for val / test_internal / test_external
+    results/preds/<name>_seed<k>.csv   per-image P(class) for val / test_internal
 
 Decisions (dev-plan.md §2): 3-way label scored by P(malignant); full fine-tune with
 a lower backbone LR; checkpoint kept by overall val ROC-AUC, malignant vs. benign.
@@ -37,7 +37,7 @@ from src.data.datasets import SkinImageDataset, default_transforms
 from src.data.f17k import BENIGN, LABELS, MALIGNANT
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-EVAL_SPLITS = ["val", "test_internal", "test_external"]
+EVAL_SPLITS = ["val", "test_internal"]
 
 DEFAULTS = {
     "epochs": 20,

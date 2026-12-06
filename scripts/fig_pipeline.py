@@ -1,6 +1,7 @@
-"""Figure 2: pipeline diagram (data -> split by website -> model + fix -> fairness evaluation).
+"""Figure 2: pipeline diagram (data -> splits + external test -> model + fix -> fairness evaluation).
 
-Writes results/figures/fig2_pipeline.{png,pdf}. Counts are read from the split CSVs.
+Writes results/figures/fig2_pipeline.{png,pdf}. F17k-C counts are read from the split CSVs;
+DDI counts are the published ones (Daneshjou et al. 2022), so the script runs without DDI on disk.
 With --poster, also writes fig2_pipeline_poster.{png,pdf}: same layout, shorter text,
 larger type for the 48 in poster.
 
@@ -20,6 +21,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ACCENT, ACCENT_BG = "#257de0", "#eaf2fc"
 TEXT, TEXT2, LINE, PANEL = "#191919", "#666666", "#c9c9c9", "#f6f6f6"
+DDI_N, DDI_DARK = 656, 207  # published DDI counts (Daneshjou et al. 2022)
 
 
 # Font sizes and title->body offset (data units) for the report and poster versions.
@@ -41,27 +43,25 @@ def arrow(ax, x0, y0, x1, y1):
 def texts(sp: dict, poster: bool) -> dict:
     n_all = sum(len(d) for d in sp.values())
     n_dx = pd.concat(sp.values())["diagnosis"].nunique()
-    ext = sp["test_external"]
-    dark_tumors = int(((ext["fst_group"] == 2) & ext["label"].isin([1, 2])).sum())
     tr, va, ti = (f"{len(sp[k]):,}" for k in ("train", "val", "test_internal"))
     if poster:
         return dict(
-            heads=("1  Data", "2  Split by site", "3  Model + fix", "4  Evaluation"),
-            data=("Fitzpatrick17k-C", f"{n_all:,} photos\n{n_dx} conditions\n\n3 labels:\nnon-neoplastic,\nbenign, malignant\n\n"
+            heads=("1  Data", "2  Splits", "3  Model + fix", "4  Evaluation"),
+            data=("Fitzpatrick17k-C", f"{n_all:,} photos\n{n_dx} conditions\n(one source site)\n\n3 labels:\nnon-neoplastic,\nbenign, malignant\n\n"
                   "Skin type I–VI, as\nI–II / III–IV / V–VI"),
-            derm=("DermaAmin site", f"train {tr} · val {va}\ninternal test {ti}"),
-            atlas=("Atlas site", f"external test {len(ext):,}\n{dark_tumors} FST V–VI tumors\n(≈ a new clinic)"),
+            derm=("F17k-C splits", f"train {tr} · val {va}\ninternal test {ti}"),
+            ddi=("DDI: external test", f"{DDI_N} biopsied photos\n{DDI_DARK} on FST V–VI\nscored only"),
             model=("DINOv2 ViT-S/14", "fine-tuned, 3 seeds\nscore = P(malignant)"),
             fixes=("One fix per run", "E2  color shift\nE3  balanced sampling\nE4  Group DRO"),
             evals=("AUC per skin type", "malignant vs. benign\n\nGap = AUC(I–II)\n         − AUC(V–VI)\n\n"
                    "Win: |gap| shrinks and\nAUC drops ≤ 2 pts\n\n95% bootstrap CIs"),
             route="test images: scored only, never used for training or tuning")
     return dict(
-        heads=("1  Data", "2  Split by website", "3  Model + one fix", "4  Fairness evaluation"),
-        data=("Fitzpatrick17k-C", f"Cleaned clinical photos\n{n_all:,} images, {n_dx} conditions\n\nLabel: non-neoplastic /\nbenign / malignant\n\n"
+        heads=("1  Data", "2  Splits and test sets", "3  Model + one fix", "4  Fairness evaluation"),
+        data=("Fitzpatrick17k-C", f"Cleaned clinical photos from\none of its two source websites\n{n_all:,} images, {n_dx} conditions\n\nLabel: non-neoplastic /\nbenign / malignant\n\n"
               "Skin type: Fitzpatrick I–VI,\ngrouped I–II, III–IV, V–VI"),
-        derm=("DermaAmin website", f"→ train / tune\ntrain {tr} · val {va}\ninternal test {ti}"),
-        atlas=("Atlas Dermatologico", f"website → external test,\n{len(ext):,} images (≈ a new clinic)\n{dark_tumors} tumors on FST V–VI"),
+        derm=("F17k-C splits", f"→ train / tune\ntrain {tr} · val {va}\ninternal test {ti}"),
+        ddi=("DDI (Stanford)", f"External test: {DDI_N} biopsy-\nconfirmed photos, balanced by\nskin type ({DDI_DARK} FST V–VI)"),
         model=("DINOv2 ViT-S/14", "Pretrained vision transformer,\nfully fine-tuned, 3 seeds\nScore = P(malignant)"),
         fixes=("Fixes (one per run)", "E2  skin-tone color shift\nE3  balanced sampling\nE4  Group DRO"),
         evals=("Per skin-type ROC-AUC", "Malignant vs. benign tumors,\nper group I–II / III–IV / V–VI\n\nGap = AUC(I–II) − AUC(V–VI)\n\n"
@@ -79,13 +79,12 @@ def draw(sp: dict, poster: bool) -> None:
         ax.text(x, 5.05, h, fontsize=st["head"], weight="bold", color=ACCENT, va="top")
     box(ax, 0.2, 0.55, 3.1, 4.0, *t["data"], st)
     box(ax, 3.75, 2.75, 3.35, 1.8, *t["derm"], st)
-    box(ax, 3.75, 0.55, 3.35, 1.85, *t["atlas"], st, accent=True)
+    box(ax, 3.75, 0.55, 3.35, 1.85, *t["ddi"], st, accent=True)
     box(ax, 7.55, 2.75, 3.35, 1.8, *t["model"], st)
     box(ax, 7.55, 0.55, 3.35, 1.85, *t["fixes"], st, accent=True)
     box(ax, 11.35, 0.55, 3.45, 4.0, *t["evals"], st)
 
     arrow(ax, 3.3, 3.65, 3.75, 3.65)
-    arrow(ax, 3.3, 1.45, 3.75, 1.45)
     arrow(ax, 7.1, 3.65, 7.55, 3.65)
     if not poster:  # no room between the boxes at poster type size
         ax.text(7.33, 3.85, "fit", ha="center", fontsize=st["small"], color=TEXT2)
@@ -110,7 +109,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--poster", action="store_true", help="also write the poster version")
     args = ap.parse_args()
-    sp = {s: pd.read_csv(REPO_ROOT / "splits" / f"f17kc_{s}.csv") for s in ["train", "val", "test_internal", "test_external"]}
+    sp = {s: pd.read_csv(REPO_ROOT / "splits" / f"f17kc_{s}.csv") for s in ["train", "val", "test_internal"]}
     for poster in ([False, True] if args.poster else [False]):
         draw(sp, poster)
 

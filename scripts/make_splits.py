@@ -2,7 +2,7 @@
 
 Downloads the pinned F17k-C metadata CSV into data/meta/ (if missing), checks
 its md5, applies the Dec 1 decisions (see src/data/f17k.py) and writes:
-    splits/f17kc_{train,val,test_internal,test_external}.csv
+    splits/f17kc_{train,val,test_internal}.csv
     results/split_stats.csv  and  results/split_stats.md
 
 Usage:

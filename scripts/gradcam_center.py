@@ -1,15 +1,16 @@
 """B5 quantitative check: how much Grad-CAM evidence falls in the image center, by skin type.
 
-For every malignant tumor in the Atlas external test with FST I-II or V-VI,
+For every malignant tumor in DDI (the external test) with FST I-II or V-VI,
 computes the Grad-CAM map for P(malignant) (same model and method as Figure 4)
 and the share of the map's total mass inside the central square covering half
 the image area (side 224/sqrt(2) ~ 158 px). A map spread evenly over the image
-scores 0.5; higher = more focused on the center, where atlas photos usually
+scores 0.5; higher = more focused on the center, where clinical photos usually
 frame the lesion. There are no lesion masks, so this is a proxy for "looks at
 the lesion", not a measurement of it.
 
-Writes results/gradcam_center_mass.csv (one row per image) and
-results/gradcam_center_summary.md (group means, 95% bootstrap CIs, difference).
+Writes results/preds_ddi/gradcam_center_mass.csv (one row per image; gitignored,
+since it holds DDI labels) and results/gradcam_center_summary.md (group means,
+95% bootstrap CIs, difference).
 
 Usage:
     python scripts/gradcam_center.py
@@ -32,6 +33,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from fig_gradcam import PROB_COLS, GradCAM  # noqa: E402
 from src.data.datasets import default_transforms  # noqa: E402
+from src.data.ddi import load_ddi  # noqa: E402
 from src.data.f17k import MALIGNANT  # noqa: E402
 from src.train import build_model  # noqa: E402
 
@@ -54,11 +56,12 @@ def boot_ci(x: np.ndarray, rng) -> tuple[float, float]:
 def main() -> None:
     run_dir = REPO_ROOT / "runs" / EXP / f"seed{SEED}"
     cfg = json.loads((run_dir / "config.json").read_text())
-    preds = pd.read_csv(REPO_ROOT / "results" / "preds" / f"{EXP}_seed{SEED}.csv")
-    splits = pd.read_csv(REPO_ROOT / "splits" / "f17kc_test_external.csv")
-    d = preds[(preds["split"] == "test_external") & (preds["label"] == MALIGNANT) & preds["fst_group"].isin([0, 2])].copy()
+    ddi_root = REPO_ROOT / "data" / "ddi"
+    preds = pd.read_csv(REPO_ROOT / "results" / "preds_ddi" / f"{EXP}_seed{SEED}.csv")
+    meta = load_ddi(ddi_root)
+    d = preds[(preds["label"] == MALIGNANT) & preds["fst_group"].isin([0, 2])].copy()
     d["correct"] = d[PROB_COLS].to_numpy().argmax(1) == MALIGNANT
-    d = d.merge(splits[["image_id", "relpath", "diagnosis", "fst"]], on="image_id", how="left")
+    d = d.merge(meta[["image_id", "relpath", "diagnosis"]], on="image_id", how="left")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = build_model(cfg)
@@ -69,14 +72,14 @@ def main() -> None:
 
     shares = []
     for r in d.itertuples():
-        m, _ = cam(tf(Image.open(REPO_ROOT / "data" / "f17k" / r.relpath).convert("RGB")).unsqueeze(0).to(device), MALIGNANT)
+        m, _ = cam(tf(Image.open(ddi_root / r.relpath).convert("RGB")).unsqueeze(0).to(device), MALIGNANT)
         shares.append(center_share(m))
     d["center_share"] = shares
-    d.drop(columns=["relpath"]).to_csv(REPO_ROOT / "results" / "gradcam_center_mass.csv", index=False, float_format="%.4f")
+    d.drop(columns=["relpath"]).to_csv(REPO_ROOT / "results" / "preds_ddi" / "gradcam_center_mass.csv", index=False, float_format="%.4f")
 
     rng = np.random.default_rng(0)
     name = {0: "FST I–II", 2: "FST V–VI"}
-    lines = ["# Grad-CAM center share by skin type (Atlas malignant tumors, E1 seed 0)", "",
+    lines = ["# Grad-CAM center share by skin type (DDI malignant tumors, E1 seed 0)", "",
              "Share of Grad-CAM mass in the central square covering half the image (0.5 = spread evenly). "
              "Mean with 95% bootstrap CI.", "",
              "| Subset | FST I–II | FST V–VI | Difference (I–II − V–VI) |", "|---|---|---|---|"]

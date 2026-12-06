@@ -74,8 +74,8 @@
 \block{Abstract}{
 AI that flags skin cancer from photos has been reported to work worse on darker skin, partly because darker skin is rare in training data.
 We tested three cheap, popular fixes: recoloring training photos to simulate other skin tones, showing rare skin-tone groups more often, and training to protect the worst-off group.
-We trained a modern image model on 11{,}065 cleaned dermatology photos and tested it on photos from a different website, measuring how well it separates malignant from benign tumors on light versus dark skin.
-In this setting the model showed \textbf{no measurable disadvantage for dark skin}, and none of the fixes made performance more equal: all three cost nothing in accuracy but shifted performance further toward dark skin.
+We trained a modern image model on 8{,}740 cleaned dermatology photos and tested it on 656 biopsy-confirmed photos from a hospital, measuring how well it separates malignant from benign tumors on light versus dark skin.
+On the hospital photos the model was \textbf{worse on dark skin}, though not by a statistically certain margin, and \textbf{none of the fixes closed the gap}: recoloring photos made dark-skin performance significantly worse. Much of the gap comes from different diseases in each group.
 }
 
 \block{Background \& motivation}{
@@ -88,11 +88,11 @@ Models trained on them have been reported to perform worse on darker skin types 
 
 \textbf{Our question.} Which low-cost fix most shrinks the light-vs.-dark gap, without losing more than 2 points of overall accuracy?
 
-\textbf{Data.} Fitzpatrick17k-C \cite{7}: clinical photos with skin-type labels, with duplicates and label errors removed. Only \textbf{8.5\%} of training images show FST V--VI.
+\textbf{Data.} Training: Fitzpatrick17k-C \cite{7}, clinical photos with skin-type labels, duplicates and label errors removed; only \textbf{8.5\%} of training images show FST V--VI. Testing: DDI \cite{4}, 656 biopsy-confirmed photos balanced across skin types.
 
 \vspace{0.3em}
-\centering\includegraphics[width=\linewidth]{fig1_baseline_gap_poster.pdf}\\[0.2em]
-{\small\color{ink2}\textbf{Fig.~1.} Top: basal cell carcinoma on three skin types (Fitzpatrick17k, CC BY-NC-SA 3.0). Bottom: baseline ROC-AUC (malignant vs.\ benign) per group; mean of 3 seeds, 95\% bootstrap CIs, dashed = chance. Gap $>0$: worse on dark skin.\par}
+\centering\includegraphics[width=0.84\linewidth]{fig1_baseline_gap_poster.pdf}\\[0.2em]
+{\small\color{ink2}\textbf{Fig.~1.} Top: basal cell carcinoma on three skin types (Fitzpatrick17k, CC BY-NC-SA 3.0). Bottom: baseline ROC-AUC (malignant vs.\ benign) per group on DDI and the internal test; mean of 3 seeds, 95\% bootstrap CIs, dashed = chance. Gap $>0$: worse on dark skin.\par}
 }
 
 %======================================================================
@@ -100,22 +100,22 @@ Models trained on them have been reported to perform worse on darker skin types 
 %======================================================================
 \block{Experimentation \& model}{
 \centering\includegraphics[width=\linewidth]{fig2_pipeline_poster.pdf}\\[0.2em]
-{\small\color{ink2}\textbf{Fig.~2.} Pipeline. Train on one atlas website, test on another, as if deploying at a new clinic.\par}
+{\small\color{ink2}\textbf{Fig.~2.} Pipeline. Train and tune on Fitzpatrick17k-C; test on DDI, which is never used for training or tuning.\par}
 
 \raggedright
 \vspace{0.6em}
-\textbf{Data modifications.} Removed images without a skin-type label; split by website so no photo or near-duplicate crosses train/test; standard crops, flips and rotations.
+\textbf{Data modifications.} Used Fitzpatrick17k-C images from one of its two source websites; removed images without a skin-type label; kept its duplicate-aware train/test split; standard crops, flips and rotations.
 
 \vspace{0.4em}
 \textbf{The three fixes} (each added to the same baseline):
 \begin{itemize}
-\item \textbf{E2 Skin-tone color shift.} Convert to CIELAB color space, measure skin tone as the Individual Typology Angle (ITA), and shift it to a random tone \cite{8}. Check: ITA on our photos tracks dermatologist labels (median $+52^\circ$ for FST 1 down to $-26^\circ$ for FST 6).
+\item \textbf{E2 Skin-tone color shift.} Convert to CIELAB color space, measure skin tone as the Individual Typology Angle (ITA), and shift it to a random tone \cite{8}. ITA tracks dermatologist labels on our photos (median $+52^\circ$ for FST 1 to $-26^\circ$ for FST 6).
 \item \textbf{E3 Balanced sampling.} Draw each skin-type $\times$ label group equally often.
 \item \textbf{E4 Group DRO} \cite{6}. Up-weight whichever group currently has the highest loss.
 \end{itemize}
 
 \vspace{0.4em}
-\textbf{All experiments} (3 seeds each, $\sim$8 min per run on one RTX 4060):
+\textbf{All experiments} (3 seeds each, $\sim$8 min per run on one RTX 4060; AUC on DDI):
 
 \vspace{0.3em}
 {\small
@@ -123,26 +123,26 @@ Models trained on them have been reported to perform worse on darker skin types 
 \toprule
  & Experiment & Outcome \\
 \midrule
-E0 & ResNet-50 baseline & AUC 0.77; replaced by DINOv2 \\
-E1 & \textbf{DINOv2 ViT-S/14} \cite{9} & AUC 0.84; \textbf{chosen backbone} \\
-E1b & DINOv2 ViT-B/14 & AUC 0.84; no better, 2.6$\times$ slower \\
-E2 & + color shift & gap \emph{wider} (n.s.) \\
-E3 & + balanced sampling & gap \emph{wider} (n.s.); best AUC \\
-E4 & + Group DRO & gap \emph{wider} (n.s.) \\
+E0 & ResNet-50 baseline & AUC 0.64; weaker on validation \\
+E1 & \textbf{DINOv2 ViT-S/14} \cite{9} & AUC 0.64; \textbf{chosen backbone} \\
+E1b & DINOv2 ViT-B/14 & AUC 0.61; chance on dark skin \\
+E2 & + color shift & dark skin \emph{worse}; not eligible \\
+E3 & + balanced sampling & ties baseline gap; best AUC \\
+E4 & + Group DRO & AUC $-3$ pts; not eligible \\
 E5 & combined fixes & \textbf{cut}: no single fix helped \\
 \bottomrule
 \end{tabular}
 }
 
 \vspace{0.6em}
-\textbf{Evaluation.} Gap $=$ AUC(FST I--II) $-$ AUC(FST V--VI), malignant vs.\ benign tumors. 95\% bootstrap CIs, scored on the same resamples for every method so differences are paired. A second analysis reweights light-skin cases to match the dark-skin \emph{disease mix}.
+\textbf{Evaluation.} Gap $=$ AUC(FST I--II) $-$ AUC(FST V--VI), malignant vs.\ benign tumors; 95\% bootstrap CIs, paired across methods. A second analysis reweights light-skin cases to match the dark-skin \emph{disease mix}.
 }
 
 \block{Conclusion}{
 \begin{itemize}
-\item On cleaned data with a strong pretrained backbone, the skin-tone gap reported in earlier work \textbf{did not reproduce}, so the fixes had nothing to repair and pushed performance past equal.
-\item \textbf{Takeaway:} measure the gap on your own data before applying a fix.
-\item \textbf{By the report:} evaluate on the biopsy-confirmed DDI set \cite{4} if access arrives; deeper analysis of failure cases.
+\item No gap on photos like the training data; on biopsy-confirmed hospital photos every model is worse on dark skin, and \textbf{no cheap fix closed the gap}. Recoloring made dark skin significantly worse.
+\item \textbf{Takeaway:} test fairness fixes on biopsy-confirmed data from your own setting.
+\item \textbf{By the report:} per-diagnosis breakdown of the DDI gap.
 \end{itemize}
 }
 
@@ -167,19 +167,19 @@ E5 & combined fixes & \textbf{cut}: no single fix helped \\
 %======================================================================
 \block{Results}{
 \centering\includegraphics[width=\linewidth]{fig3_gap_by_method_poster.pdf}\\[0.2em]
-{\small\color{ink2}\textbf{Fig.~3.} Each fix on DINOv2 ViT-S/14, external (Atlas) test. Left: skin-tone gap (0 = equal); right: overall AUC, with fixes losing more than 2 points shaded out. Dots: mean of 3 seeds; lines: 95\% bootstrap CIs; gray = baseline.\par}
+{\small\color{ink2}\textbf{Fig.~3.} Each fix on DINOv2 ViT-S/14, DDI (external test). Left: skin-tone gap (0 = equal); right: overall AUC, with fixes losing more than 2 points shaded out. Dots: mean of 3 seeds; lines: 95\% bootstrap CIs; gray = baseline.\par}
 
 \raggedright
 \vspace{0.5em}
 \begin{itemize}
-\item \textbf{No baseline gap.} With cleaned data and DINOv2, no backbone is significantly worse on dark skin (E1 gap $-0.04$ [$-0.12$, $+0.06$]); disease-mix adjustment doesn't reveal a hidden one.
-\item \textbf{Fixes are free.} All three stay within 0.5 points of baseline accuracy.
-\item \textbf{Fixes overshoot.} All three raise dark-skin AUC ($+0.02$ to $+0.03$) and lower light-skin AUC, widening the absolute gap. \textbf{No winner}; no change is significant.
+\item \textbf{The gap depends on the test set.} Internal test: no gap (E1 $-0.02$). DDI: worse on dark skin (E1 $+0.05$ [$-0.06$, $+0.17$]); dark-skin AUC 0.57, barely above chance.
+\item \textbf{Disease mix explains much of it.} 26 of DDI's 48 dark-skin cancers are mycosis fungoides, a rash-like lymphoma. Adjusted for disease mix, the gap is $-0.05$ [$-0.21$, $+0.13$].
+\item \textbf{No fix closes it.} Color shift lowers dark-skin AUC by 0.07 (significant); it and Group DRO lose $>$2 points overall. Balanced sampling ties the baseline gap (0.054) and keeps accuracy.
 \end{itemize}
 
 \vspace{0.4em}
-\centering\includegraphics[width=0.8\linewidth]{fig4_gradcam_poster.pdf}\\[0.2em]
-{\small\color{ink2}\textbf{Fig.~4.} Grad-CAM \cite{10}: where the baseline (E1, seed 0) finds evidence for ``malignant'' (brighter = more) on Atlas malignant tumors. Chosen by a fixed rule, not by hand: per skin group, the 2 most confident correct calls and the 2 least confident misses. SCC/BCC: squamous/basal cell carcinoma. Correct calls focus on the lesion more than misses (share of evidence in the image center 0.85 vs.\ 0.69, light skin); on dark skin even correct calls are less centered (0.77), a weak signal.\par}
+\centering\includegraphics[width=0.64\linewidth]{fig4_gradcam_poster.pdf}\\[0.2em]
+{\small\color{ink2}\textbf{Fig.~4.} Grad-CAM \cite{10}: where the baseline (E1, seed 0) finds evidence for ``malignant'' on internal-test malignant tumors; per skin group, the 2 most confident correct calls and 2 least confident misses (fixed rule). SSM: superficial spreading melanoma; BCC: basal cell carcinoma; AK: actinic keratosis; MF: mycosis fungoides. On DDI, correct calls are more lesion-centered than misses (0.82--0.87 vs.\ 0.63--0.66), equally on both skin types.\par}
 }
 
 \end{columns}

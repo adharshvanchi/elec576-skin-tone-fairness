@@ -30,8 +30,8 @@ SERIES = ["#257de0", "#f47230", "#00b894"]
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 NAMES = {"e0_resnet50": "ResNet-50", "e1_dinov2_vits14": "DINOv2 ViT-S/14", "e1b_dinov2_vitb14": "DINOv2 ViT-B/14"}
 POSTER_NAMES = {"e0_resnet50": "ResNet-50", "e1_dinov2_vits14": "DINOv2 ViT-S", "e1b_dinov2_vitb14": "DINOv2 ViT-B"}
-POSTER_SPLIT_TITLES = {"test_external": "External test (Atlas website)", "test_internal": "Internal test (DermaAmin website)"}
-SPLIT_TITLES = {"test_external": "External test (Atlas Dermatologico)", "test_internal": "Internal test (DermaAmin)"}
+POSTER_SPLIT_TITLES = {"ddi": "External test: DDI (biopsy-confirmed)", "test_internal": "Internal test (Fitzpatrick17k-C)"}
+SPLIT_TITLES = {"ddi": "External test: DDI (biopsy-confirmed)", "test_internal": "Internal test (Fitzpatrick17k-C)"}
 # One malignant (basal cell carcinoma) training image per group, picked for clarity.
 EXAMPLE_DIAGNOSIS = "basal cell carcinoma"
 
@@ -52,7 +52,7 @@ def square(img: Image.Image) -> Image.Image:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--exps", nargs="+", default=list(NAMES))
-    ap.add_argument("--splits", nargs="+", default=["test_external", "test_internal"])
+    ap.add_argument("--splits", nargs="+", default=["ddi", "test_internal"])
     ap.add_argument("--example-seeds", type=int, nargs=3, default=[2, 2, 3])
     ap.add_argument("--poster", action="store_true", help="also write a poster version with larger text")
     ap.add_argument("--report", action="store_true", help="also write a short, wide version for the two-column report")
@@ -106,7 +106,7 @@ def main() -> None:
     handles, labels = ax.get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=len(exps), frameon=False, bbox_to_anchor=(0.5, -0.005))
     fig.text(0.5, -0.04, "Bars: mean of 3 seeds; whiskers: 95% bootstrap CI. Dashed line: chance (0.5). "
-             "Images: Fitzpatrick17k (DermaAmin), CC BY-NC-SA 3.0.", ha="center", fontsize=8, color=TEXT2)
+             "Images: Fitzpatrick17k training set, CC BY-NC-SA 3.0.", ha="center", fontsize=8, color=TEXT2)
 
     out = REPO_ROOT / "results" / "figures"
     out.mkdir(parents=True, exist_ok=True)

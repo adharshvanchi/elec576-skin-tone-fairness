@@ -25,17 +25,19 @@ Full charter, decision log, data and paper links: `dev-plan.md`. Submitted propo
 - `project-rubric.md` is kept **locally** in this clone for review and rubric checks, but is gitignored (it contains a course password). Never commit it or quote the password. It was committed by mistake; on Dec 1 it was purged from git history and the cleaned history was force-pushed (see `dev-plan.md` §8).
 - Rubric inconsistencies to confirm with course staff: Step 2 says presentations are Dec 11/12 while the rest says Dec 9; the poster due date is written as "2025".
 
-## Status (Dec 1)
+## Status (Dec 6)
 - B0 (charter) approved Nov 24.
 - B1 done Dec 1 (pending user checkpoint sign-off): env check passed on the RTX 4060; results in `results/env_check.json`, versions in `requirements-lock.txt`. All three backbone candidates fit at batch 32.
-- DDI access requested; not yet confirmed granted.
-- B2 closed Dec 2: splits in `splits/`, stats in `results/split_stats.md`, images extracted to `data/f17k/` (re-create with `scripts/prepare_images.py --zip data/archives/Fitzpatrick17k_CategorizedAbbrvs.zip`). Decided Dec 1: 3-way label scored by P(malignant); Atlas Dermatologico hold-out as interim external test; unknown-FST images dropped. Images come from the Zenodo 11101338 zip, downloaded by the user (Zenodo blocks this machine).
+- **Project data = F17k-C and DDI only** (Dec 6). Only F17k-C images from one of its two source websites (DermaAmin) are used; the other site's images are not used anywhere. DDI (`data/ddi/`, gitignored) is the only external test; per-image DDI outputs go in gitignored `results/preds_ddi/`. Never add other datasets or mention them in project files (pretraining-weight names and cited paper titles excepted).
+- B2 closed Dec 2: splits in `splits/`, stats in `results/split_stats.md`, images extracted to `data/f17k/` (re-create with `scripts/prepare_images.py --zip data/archives/Fitzpatrick17k_CategorizedAbbrvs.zip`). Decided Dec 1: 3-way label scored by P(malignant); unknown-FST images dropped. Images come from the Zenodo 11101338 zip, downloaded by the user (Zenodo blocks this machine).
 - B3 closed Dec 2: backbone DINOv2 ViT-S/14; baselines show no significant skin-tone gap, so B4 adds a case-mix analysis; winner = smallest absolute gap. Figure 1 at `results/figures/fig1_baseline_gap.png`.
-- B4 runs done Dec 2: no fix narrows the Atlas gap (all shift toward FST V–VI, none significant); all keep AUC within 0.5 pts. Results in `results/b4_winner_table*.md`, Figure 3 at `results/figures/fig3_gap_by_method.png`. Decided Dec 2: no winner (a winner must also beat the baseline's |gap|); E5 cut. B4 closed.
-- B5 closed Dec 2: Grad-CAM on DINOv2 hooks `blocks[-1].norm1` (CLS-only head gives zero gradient on last-block outputs). Figure 4 at `results/figures/fig4_gradcam.png`; `python scripts/fig_gradcam.py`; center-share check `python scripts/gradcam_center.py`.
+- B4 closed Dec 2: winner rule = eligible (AUC drop ≤ 2 pts) and |gap| smaller than the baseline's; E5 cut. Judged on DDI since Dec 6: `python scripts/predict_ddi.py`, `python -m src.evaluate`, `python scripts/b4_report.py --poster` → `results/b4_winner_table.md`, Figure 3 `results/figures/fig3_gap_by_method.png` (internal test: `--split test_internal`).
+- B5 closed Dec 2: Grad-CAM on DINOv2 hooks `blocks[-1].norm1` (CLS-only head gives zero gradient on last-block outputs). Figure 4 at `results/figures/fig4_gradcam.png`; `python scripts/fig_gradcam.py`; center-share check on DDI `python scripts/gradcam_center.py`. Figure 4 examples come from the internal F17k-C test (DDI images can't be redistributed).
 - B6 closed Dec 3 (poster to be reviewed by the user in the final review; poster-sized figures added Dec 3): Figure 2 (`scripts/fig_pipeline.py`), poster source `poster/poster.tex` (tikzposter 48×36 landscape), talk `poster/talk-script.md`. Build: `cd poster && ~/.local/bin/tectonic poster.tex`; it uses the `*_poster` figure versions (regenerate each figure script with `--poster`) (installed Dec 3 with user approval).
 - B7 draft Dec 3: `report/report.tex` (IEEEtran, 6 pages + refs). Build: `cd report && ~/.local/bin/tectonic report.tex`. Figs. 1 and 4 use `*_report` versions (`--report`), Figs. 2 and 3 the `*_poster` versions. Revise after Dec 9 feedback; repo link needs the user's go-ahead to make public.
 - Training runs: `scripts/run_configs.sh "0 1 2" configs/<x>.yaml` (in background); evaluate with `python -m src.evaluate`. Ask the user not to game on the PC during runs (shares the GPU, ~3× slower).
 
 ## Next step
-1. B4 (Dec 4–5, can start Dec 2–3) per the compressed schedule in `dev-plan.md` §6 (approved Dec 1). Poster due **Dec 8, 5 pm**. Cut order if behind: E5 → stretch goals → demo.
+1. Bucket re-check in progress (Dec 6): B2 done (data now F17k-C + DDI only; poster, report and docs rewritten for DDI). Next: B3 re-check, then B4–B7.
+2. Decided Dec 6: E3's 0.0004 |gap| difference on DDI is a tie → no winner (`TIE_TOL` in `scripts/b4_report.py`).
+3. Poster due **Dec 8, 5 pm**; presentation Dec 9; report Dec 15.

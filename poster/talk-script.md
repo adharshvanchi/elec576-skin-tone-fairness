@@ -8,12 +8,12 @@ AI can now spot skin cancer in photos about as well as dermatologists [1]. But t
 Dermatologists grade skin on the Fitzpatrick scale, from type I, very light, to VI, very dark. Our measure is simple: how well the model separates malignant from benign tumors on types I–II, minus how well it does on V–VI. That difference is the **gap**.
 
 ## 0:45 – Question
-Lots of fixes have been proposed, but they're rarely compared head-to-head on cleaned data with a test set from somewhere else. So our question was: **which cheap fix shrinks the gap the most, without losing more than 2 points of accuracy?** We fixed that rule before running anything.
+Lots of fixes have been proposed, but they're rarely compared head-to-head on cleaned data and a biopsy-confirmed test set. So our question was: **which cheap fix shrinks the gap the most, without losing more than 2 points of accuracy?** We fixed that rule before running anything.
 
 ## 1:15 – Setup (Experimentation, middle column, Fig. 2)
-**Fig. 2.** We used Fitzpatrick17k-C, a cleaned version of a public dataset with duplicates and label errors removed: about eleven thousand photos of 114 conditions. We trained on photos from one atlas website and tested on a second website, like deploying at a new clinic.
+**Fig. 2.** We trained on Fitzpatrick17k-C, a cleaned version of a public dataset with duplicates and label errors removed: about 8,700 photos of 114 conditions. We tested on DDI, 656 photos from Stanford where every diagnosis was confirmed by biopsy, with about equal numbers of each skin-type group. DDI was never used for training or tuning.
 
-The model is DINOv2, a modern pretrained vision transformer. It beat a ResNet-50 by about 8 points, and the bigger version wasn't any better, so we used the small one.
+The model is DINOv2, a modern pretrained vision transformer. We chose it on validation data over a ResNet-50 and a bigger DINOv2.
 
 Then we added one fix at a time, **three seeds each**:
 - **Color shift**: recolor training photos to simulate other skin tones. We checked that our skin-tone measure tracks dermatologists' labels on these photos.
@@ -21,26 +21,32 @@ Then we added one fix at a time, **three seeds each**:
 - **Group DRO**: during training, give extra weight to whichever group is doing worst.
 
 ## 2:30 – First result (Fig. 1)
-**Fig. 1.** The first surprise: the baseline showed **no measurable gap**. If anything it did slightly better on dark skin, but the confidence intervals all include zero. Adjusting for the different mix of diseases in each group didn't uncover a hidden gap either.
+**Fig. 1.** Two test sets tell different stories. On held-out photos like the training data, there's no gap. On the biopsy-confirmed DDI set, every model is worse on dark skin, and much worse overall. For our model, dark-skin performance is barely above chance, though with 48 dark-skin cancers the gap isn't statistically certain.
+
+Part of the reason is which diseases each group has: more than half of DDI's dark-skin cancers are mycosis fungoides, a lymphoma that looks like a rash. When we adjust for the disease mix, the gap shrinks to about zero.
 
 ## 3:00 – Main result (Results, right column, Fig. 3)
-**Fig. 3.** On the left, the gap for each method; zero means equal. On the right, overall accuracy. Two things:
-1. The fixes are **free**: all three stay within half a point of baseline accuracy.
-2. But they all **overshoot**. Each one raised dark-skin performance and slightly lowered light-skin performance, so the gap moved *past* zero. None of the changes is statistically significant, and **by our rule there is no winner**.
+**Fig. 3.** On the left, the gap for each method; zero means equal. On the right, overall accuracy. Three things:
+1. **Color shift backfired**: it made dark-skin performance significantly worse, and the gap wider.
+2. **Group DRO** cost more than 2 points of accuracy, so it's out by our rule.
+3. **Balanced sampling** did no harm and slightly improved accuracy, but it left the gap exactly where it was.
+
+So **no fix closed the gap.**
 
 ## 3:45 – Where the model looks (Fig. 4)
-**Fig. 4.** Grad-CAM shows where the model finds evidence for "malignant". When it's right on light skin it looks at the lesion; when it's wrong, the evidence is scattered. On dark skin, even correct calls put less of their evidence on the lesion area, like this melanoma, where it's looking at surrounding skin. That's a weak signal, but worth watching: a right answer for the wrong reason can break at a new clinic.
+**Fig. 4.** Grad-CAM shows where the model finds evidence for "malignant". When it's right, it looks at the lesion; when it's wrong, the evidence is scattered. The dark-skin misses here are exactly the rash-like cancers, mycosis fungoides and Kaposi sarcoma. On DDI, correct calls are more focused on the lesion than misses, equally on both skin types.
 
 ## 4:20 – Conclusion
-With cleaned data and a strong pretrained model, the gap from earlier work didn't reproduce, so the fixes had nothing to repair. **The takeaway: measure the gap on your own data before applying a fix**; applied blindly, a fairness fix can overshoot. For the final report, we plan to test on the DDI set, which is biopsy-confirmed and balanced across skin tones, if access comes through.
+On photos like the training data there's no gap; on biopsy-confirmed hospital photos the model is worse on dark skin, and none of three cheap fixes closed it. The most popular one, recoloring photos, made things worse. **The takeaway: test a fairness fix on biopsy-confirmed data from your own setting before trusting it.** For the final report, we'll break the DDI gap down by diagnosis.
 
 Thank you. Happy to take questions.
 
 ---
 
 ## Likely questions (short answers)
-- **"So which fix should I use?"** None changed the gap significantly here. If you need one, balanced sampling: it never hurt and slightly improved overall accuracy.
-- **"Why did earlier work find a gap?"** Possible reasons: uncleaned data with duplicates and label errors, weaker backbones, different test sets. We can't separate these with one dataset.
-- **"Is the test set big enough?"** It has 79 dark-skin tumors. It rules out large changes in the gap (about ±0.08) but not small ones.
-- **"Isn't recoloring just bad lighting?"** Partly. A color shift can't reproduce how a lesion's look changes on darker skin; generative methods try to [5].
+- **"So which fix should I use?"** None closed the gap. Balanced sampling is the only one that did no harm and slightly improved overall accuracy.
+- **"Why is DDI so much harder?"** Every DDI lesion was biopsied because it looked suspicious, so benign and malignant look alike; the training photos are textbook examples from dermatology websites.
+- **"Is the test set big enough?"** DDI has 48 dark-skin cancers. It rules out large changes in the gap but not small ones.
+- **"Why did recoloring hurt?"** A color shift can't reproduce how a lesion's look changes on darker skin, so the model may learn color cues that don't hold on real photos; generative methods try to address this [5].
 - **"Why ROC-AUC?"** It measures how well the model ranks malignant above benign without choosing a cutoff, so we never tuned anything on test data.
+- **"Why only part of Fitzpatrick17k-C?"** We used the images from one of its two source websites; the other site's images aren't used in this project.

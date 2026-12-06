@@ -1,9 +1,9 @@
 split,image_id,label,fst_group,source,p_non_neoplastic,p_benign,p_malignant,correct,diagnosis,fst,p_malignant_recomputed
-test_external,d11416a368eb814bae7eeb54d357f46b,2,0,atlas,0.0000,0.0000,1.0000,True,squamous cell carcinoma,2,1.0000
-test_external,6fb6afb84ad3fadb641d9d5673156e93,2,0,atlas,0.0000,0.0000,1.0000,True,squamous cell carcinoma,1,1.0000
-test_external,730e946083fd36c5e8722f88c178a1a6,2,0,atlas,0.9315,0.0685,0.0000,False,squamous cell carcinoma,1,0.0000
-test_external,17beac6823fd7ec2303d5b030a536fca,2,0,atlas,0.9998,0.0002,0.0000,False,kaposi sarcoma,2,0.0000
-test_external,06aa37c1fb2ae9dadf126143b98a1640,2,2,atlas,0.0001,0.0001,0.9998,True,melanoma,5,0.9998
-test_external,257b98dac6241fa7fc474d3ccd0cc23e,2,2,atlas,0.0001,0.0001,0.9998,True,squamous cell carcinoma,5,0.9998
-test_external,9163c0dc32069e063ef96a82941cccb3,2,2,atlas,0.9990,0.0010,0.0000,False,mycosis fungoides,5,0.0000
-test_external,94646305d86635230c4eb1763bb043bc,2,2,atlas,1.0000,0.0000,0.0000,False,basal cell carcinoma,5,0.0000
+test_internal,088f75621475639f8316e4a34b170ac6,2,0,dermaamin,0.0000,0.0000,1.0000,True,malignant melanoma,1,1.0000
+test_internal,92d9830f22b0eaa4ced0575d60f5662b,2,0,dermaamin,0.0000,0.0000,1.0000,True,malignant melanoma,1,1.0000
+test_internal,fdd6daf1e78c769e6e7ae47246c0aef7,2,0,dermaamin,1.0000,0.0000,0.0000,False,actinic keratosis,1,0.0000
+test_internal,10cacf2e0873ae8f01f0f13202545ff7,2,0,dermaamin,0.9998,0.0002,0.0000,False,actinic keratosis,1,0.0000
+test_internal,d13e9416a0204d2e004f93eb5f853448,2,2,dermaamin,0.0000,0.0001,0.9999,True,superficial spreading melanoma ssm,5,0.9999
+test_internal,2cc47698a46f2371a31a5a5a547de03a,2,2,dermaamin,0.0102,0.0001,0.9897,True,basal cell carcinoma,6,0.9897
+test_internal,5c403fe1da054bdd574a35472928b3bb,2,2,dermaamin,0.9743,0.0251,0.0006,False,mycosis fungoides,5,0.0006
+test_internal,1a0045ce41534142bd6aa55b22bc4a91,2,2,dermaamin,0.9946,0.0043,0.0011,False,kaposi sarcoma,5,0.0012
