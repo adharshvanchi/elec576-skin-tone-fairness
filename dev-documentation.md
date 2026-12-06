@@ -305,6 +305,19 @@ Case-mix-adjusted gaps on DDI: E1 −0.045 [−0.21, +0.13], E2 +0.013, E3 +0.05
 - **Poster feedback (Dec 9)** should be folded in before submission.
 - **AI disclosure:** check that the wording in Group Member Roles matches the course's AI policy.
 
+### Re-check and per-diagnosis breakdown (Dec 6)
+- **Rubric check:** IEEE format (Times-style font), 4 figures (Background, Experimentation and Results each have one), every citation resolves and every reference is cited, Discussion covers all four rubric points, roles section present.
+- **Page rule (user decision):** 6 pages of non-reference content; references may run onto page 7. To fit the new material, Figure 3 is at 64% and Figure 4 at 86% of the page width, Figure 4 is defined earlier in the source (so it lands on page 6), and a few repeated Discussion sentences were cut.
+- **Novelty sentence:** Results now opens by stating what is new, mirroring the poster.
+- **Per-diagnosis breakdown** (`python scripts/ddi_by_diagnosis.py` → `results/ddi_by_diagnosis.md`, Table IV in the report). A DDI diagnosis is all malignant or all benign, so each cancer family is scored against all benign tumors of the same skin group:
+  - **Mycosis fungoides on dark skin: AUC 0.44 [0.35, 0.53]**, below chance (26 cases; only 3 on light skin, too few to score).
+  - **Squamous cell carcinoma: 0.76 on both skin types**: same cancer, same performance.
+  - **Without mycosis fungoides the baseline gap reverses**: −0.084 [−0.226, +0.053]; dark-skin AUC rises from 0.57 to 0.72. Same for every fix.
+  - **Color shift:** gap without mycosis fungoides is −0.052, so most of its harm on dark skin fell on this one cancer.
+- **What to say:** "The model isn't bad at dark skin in general; it misses one rash-like cancer that is common on dark skin in DDI and almost absent from what it learned from."
+- **Likely question:** *"Isn't that just a different disease, not a skin-tone problem?"* Partly, and that's the point: who gets which disease differs by skin type, so a training set that lacks those diseases produces a gap on darker skin even if the model handles skin color fine.
+
+
 ## Glossary (for non-specialist listeners)
 
 | Term | Plain meaning |

@@ -144,6 +144,8 @@ Several problems arose along the way. A late check found that 2 internal-test im
 \section{Results}
 \label{sec:results}
 
+What is new here is a head-to-head test of three low-cost fixes on biopsy-confirmed data: the skin-tone gap is invisible on photos like the training data, the most popular fix makes dark-skin performance worse, and a per-diagnosis breakdown traces much of the gap to a single rash-like cancer.
+
 \begin{table*}[t]
 \centering
 \caption{ROC-AUC, malignant vs.\ benign, for every trained configuration. Overall: mean $\pm$ SD across 3 seeds. Group AUCs: seed means. Gap: AUC(I--II) $-$ AUC(V--VI) with 95\% bootstrap CI; positive means worse on dark skin.}
@@ -182,7 +184,7 @@ On the internal test, DINOv2 outperformed the ImageNet ResNet-50 by 6--7 AUC poi
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.72\textwidth]{fig3_gap_by_method_poster.pdf}
+\includegraphics[width=0.64\textwidth]{fig3_gap_by_method_poster.pdf}
 \caption{Mitigations on DINOv2 ViT-S/14, DDI (external test). Left: skin-tone gap (0 = equal; positive = worse on dark skin). Right: overall AUC; the shaded region marks a drop of more than 2 points (not eligible). Dots: mean of 3 seeds; lines: 95\% bootstrap CIs; gray: baseline. No fix brings the gap closer to zero; the color shift widens it.}
 \label{fig:methods}
 \end{figure*}
@@ -211,31 +213,56 @@ E4 & $-$0.005 [$-$0.020, $+$0.009] & $+$0.018 [$-$0.081, $+$0.073] & \\
 \end{tabular}}
 \end{table}
 
-\subsection{Disease mix}
-Equalizing the diagnosis mix removes most of the raw DDI gap (\tabref{tab:paired}, last column): the baseline's adjusted gap is $-0.045$ [$-0.207$, $+0.129$], and every method's adjusted gap is within $\pm0.06$ of zero with CIs crossing it. Much of the dark-skin deficit therefore reflects \emph{which} cancers dark-skin patients in DDI have, above all rash-like mycosis fungoides, rather than skin tone as such. The adjustment is fragile, however: after reweighting, the 189 light-skin tumors carry the information of only about 62 equally weighted images, so we read it as ``consistent with a disease-mix explanation,'' not as proof.
-
-\subsection{Where the model looks}
-\figref{fig:gradcam} shows Grad-CAM maps for the baseline on internal-test malignancies. On both skin types, correct calls (melanomas and a basal cell carcinoma) concentrate on the lesion, while misses are scattered. The dark-skin misses are mycosis fungoides and Kaposi sarcoma, flat, rash- or bruise-like cancers of the kind that dominate DDI's dark-skin malignancies. On all 97 light- and dark-skin malignancies in DDI, correct calls put more of their evidence in the image center than misses (0.82 and 0.87 vs.\ 0.63 and 0.66 for FST I--II and V--VI), with no difference between skin types ($-0.050$ [$-0.137$, $+0.041$] over all malignancies). When the model looks at the lesion it tends to be right, on either skin type.
-
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig4_gradcam_report.pdf}
+\includegraphics[width=0.86\textwidth]{fig4_gradcam_report.pdf}
 \caption{Grad-CAM for the malignant class, baseline E1 (seed 0), on malignant tumors from the internal Fitzpatrick17k-C test. Per skin group: the two correct predictions with the highest P(malignant) and the two misses with the lowest, selected by rule; each photo is shown beside its map. Brighter = more evidence for ``malignant.'' SSM: superficial spreading melanoma; BCC: basal cell carcinoma; AK: actinic keratosis (labeled malignant in Fitzpatrick17k-C); MF: mycosis fungoides.}
 \label{fig:gradcam}
 \end{figure*}
 
+\subsection{Disease mix}
+Equalizing the diagnosis mix removes most of the raw DDI gap (\tabref{tab:paired}, last column): the baseline's adjusted gap is $-0.045$ [$-0.207$, $+0.129$], and every method's adjusted gap is within $\pm0.06$ of zero with CIs crossing it. Much of the dark-skin deficit therefore reflects \emph{which} cancers dark-skin patients in DDI have, above all rash-like mycosis fungoides, rather than skin tone as such. The adjustment is fragile, however: after reweighting, the 189 light-skin tumors carry the information of only about 62 equally weighted images, so we read it as ``consistent with a disease-mix explanation,'' not as proof.
+
+\subsection{Per-diagnosis breakdown}
+Because each DDI diagnosis is either all malignant or all benign, we scored each family of cancers against all benign tumors of the same skin group (\tabref{tab:dx}). Mycosis fungoides on dark skin scores 0.44, \emph{below} chance: the model ranks these 26 cancers beneath benign lesions. Where the same cancer type appears on both skin types in enough numbers, performance is equal (squamous cell carcinoma: 0.76 on both). Removing mycosis fungoides reverses the baseline gap to $-0.084$ [$-0.226$, $+0.053$] and raises dark-skin AUC from 0.57 to 0.72. The same holds for every fix; for the color shift, the gap without mycosis fungoides is $-0.052$, so most of the harm it did on dark skin fell on this one cancer.
+
+\begin{table}[t]
+\centering
+\caption{DDI, baseline E1: each cancer family vs.\ all benign tumors of the same skin group (159 per group). ROC-AUC, mean of 3 seeds, 95\% bootstrap CI; families with fewer than 5 cases are not scored.}
+\label{tab:dx}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cancer family & $n$ (I--II / V--VI) & AUC I--II & AUC V--VI \\
+\midrule
+Mycosis fungoides & 3 / 26 & --- & 0.44 [0.35, 0.53] \\
+Squamous cell carcinoma & 21 / 9 & 0.76 [0.66, 0.84] & 0.76 [0.54, 0.93] \\
+Melanoma & 7 / 7 & 0.57 [0.38, 0.74] & 0.70 [0.51, 0.86] \\
+Basal cell carcinoma & 14 / 0 & 0.57 [0.44, 0.69] & --- \\
+Other & 4 / 6 & --- & 0.68 [0.42, 0.92] \\
+\midrule
+All except mycosis fungoides & 46 / 22 & 0.64 & 0.72 [0.60, 0.83] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Where the model looks}
+\figref{fig:gradcam} shows Grad-CAM maps for the baseline on internal-test malignancies. On both skin types, correct calls (melanomas and a basal cell carcinoma) concentrate on the lesion, while misses are scattered. The dark-skin misses are mycosis fungoides and Kaposi sarcoma, flat, rash- or bruise-like cancers of the kind that dominate DDI's dark-skin malignancies. On all 97 light- and dark-skin malignancies in DDI, correct calls put more of their evidence in the image center than misses (0.82 and 0.87 vs.\ 0.63 and 0.66 for FST I--II and V--VI), with no difference between skin types ($-0.050$ [$-0.137$, $+0.041$] over all malignancies).
+
+
 %======================================================================
 \section{Discussion and Conclusion}
 
-\textbf{Results versus expectations.} We expected a baseline gap against dark skin and a fix that narrowed it. The gap appeared only on the biopsy-confirmed external test, not on held-out photos like the training data, and no fix narrowed it. The most popular low-cost fix, recoloring photos, made dark-skin performance significantly worse. The negative result is informative: low-cost fairness fixes are not automatically beneficial, and whether a gap is visible at all depends on the test set.
+\textbf{Results versus expectations.} We expected a baseline gap against dark skin and a fix that narrowed it. The gap appeared only on the biopsy-confirmed external test, not on held-out photos like the training data, and no fix narrowed it. The most popular low-cost fix, recoloring photos, made dark-skin performance significantly worse. Low-cost fairness fixes are not automatically beneficial, and whether a gap is visible at all depends on the test set.
 
-\textbf{How the methodology shaped the results.} Testing on DDI was decisive: its lesions were all suspicious enough to be biopsied, so benign and malignant cases look alike, whereas the training photos are textbook examples, and every model lost 17--27 AUC points. AUC also hides how rarely the model commits to a cancer diagnosis: taking its top-scoring label, the baseline (seed 0) calls only 41 of DDI's 171 malignancies malignant, and 70 of them not a tumor at all. The disease-mix analysis was equally important: DDI's dark-skin malignancies are dominated by mycosis fungoides, and adjusting for diagnosis removes most of the gap, which points to training data that under-represents rash-like cancers on dark skin rather than to skin tone alone. A global color shift cannot add such cases, which may explain why recoloring did not help. Finally, selecting checkpoints on overall rather than per-group validation AUC avoided tuning the fairness comparison on 16 validation images.
+\textbf{How the methodology shaped the results.} Testing on DDI was decisive: its lesions were all suspicious enough to be biopsied, so benign and malignant cases look alike, whereas the training photos are textbook examples, and every model lost 17--27 AUC points. AUC also hides how rarely the model commits to a cancer diagnosis: taking its top-scoring label, the baseline (seed 0) calls only 41 of DDI's 171 malignancies malignant, and 70 of them not a tumor at all. The disease-mix and per-diagnosis analyses were equally important: without mycosis fungoides the gap reverses, pointing to training data that under-represents rash-like cancers on dark skin rather than to skin tone alone. A global color shift cannot add such cases, which may explain why recoloring did not help. Selecting checkpoints on overall validation AUC avoided tuning on 16 dark-skin validation images.
 
 \textbf{Implications.} For practitioners, the main lesson is to test a fairness fix on biopsy-confirmed data from the setting where it will be used; on photos like the training data, neither the gap nor the harm from recoloring was visible. If a fix must be applied, balanced sampling was the safest: it never hurt and slightly improved overall accuracy.
 
 \textbf{Limitations.} With 48 dark-skin malignancies in DDI, the study can only detect large gaps and gap changes. Fitzpatrick17k-C skin types are annotations from photographs, and its internal test contains a few residual near-duplicates of training images (none on dark skin). The color-shift augmentation cannot simulate how lesions themselves look on darker skin. The Grad-CAM analysis uses one seed and a center-share proxy instead of lesion masks.
 
-\textbf{Future directions.} The most important next step is a per-diagnosis breakdown of the DDI gap, in particular for mycosis fungoides. Further steps include more seeds to tighten intervals, lesion segmentation masks to test where predictions come from, and generative augmentation that alters the lesion as well as the skin~\cite{ktena2024}.
+\textbf{Future directions.} The most important next step is training data that includes rash-like cancers such as mycosis fungoides on dark skin, and testing whether that closes the gap. Further steps include more seeds to tighten intervals, lesion segmentation masks to test where predictions come from, and generative augmentation that alters the lesion as well as the skin~\cite{ktena2024}.
 
 %======================================================================
 \section*{Code Availability}
