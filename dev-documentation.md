@@ -166,12 +166,19 @@ A positive gap means worse on darker skin. The full table is in `results/metrics
    - **E4, Group DRO** (Sagawa et al. 2020): the model keeps a weight for each of the same 9 groups and raises the weight of whichever group currently has the highest loss (step size 0.01).
 2. **Checks before training:**
    - The color conversion round-trips exactly.
-   - **ITA measured on our photos tracks the Fitzpatrick labels**: median ITA 52 for FST 1, 30 for FST 2, 20, 10, −10, and −26 for FST 6. This validates using ITA to simulate skin types.
+   - **ITA measured on our photos tracks the Fitzpatrick labels**: median ITA 50 for FST 1, 33 for FST 2, 19, 7, −8, and −30 for FST 6 (150 training images per type; re-measured Dec 6 on training images only). This validates using ITA to simulate skin types.
    - In a toy test, Group DRO raised the weight of an artificially hard group from 0.11 to 0.69.
    - The balanced sampler draws every cell 632–722 times per epoch.
 3. **Case-mix analysis** (`src/evaluate.py`, evaluation only): restrict to tumor diagnoses that appear in both FST I–II and V–VI, then reweight the light-skin images so their disease mix matches the dark-skin group's (direct standardization). On DDI this keeps 28 diagnoses, covering 189 of 208 light-skin and 170 of 207 dark-skin tumors.
 4. **Training:** 9 runs (3 fixes × 3 seeds), about 8 minutes each, all finished without errors. Best checkpoints came from epochs 5–20 (validation AUC 0.853–0.908).
 5. **Report:** `scripts/b4_report.py` writes the winner tables (`results/b4_winner_table.md` for DDI, `results/b4_winner_table_test_internal.md` for the internal test) and Figure 3 (`results/figures/fig3_gap_by_method.{png,pdf}`, plus an `_test_internal` version).
+
+### Re-check (Dec 6)
+- **Configs and run records:** each fix config differs from E1 only by its `mitigation` entry; all 9 runs used the stated settings (color-shift probability 0.5, Group DRO step 0.01).
+- **Code reviewed:** Group DRO follows Sagawa et al.'s online algorithm (weights rise for high-loss groups, then renormalize); final weights favor dark-skin benign tumors (~0.21), as expected. Balanced sampling draws each of the 9 groups equally often with the epoch length unchanged.
+- **Numbers verified independently:** every paired difference (overall AUC, dark-skin AUC, |gap|) on DDI and the internal test was recomputed with scikit-learn and matches the evaluation script to within 0.0001.
+- **ITA check re-measured on training images only** (it had included the other source site's images): medians 50, 33, 19, 7, −8, −30 for FST 1–6, still monotonic. Poster, report and this file updated.
+- **Borderline call to know about:** color shift's overall AUC drop is 2.06 points, just over the 2-point limit. Its eligibility doesn't change the outcome: its gap widened, so it couldn't win either way.
 
 ### Results on DDI, the test the winner rule uses (malignant vs. benign ROC-AUC, mean of 3 seeds, 95% CI)
 

@@ -109,7 +109,7 @@ Models trained on them have been reported to perform worse on darker skin types 
 \vspace{0.4em}
 \textbf{The three fixes} (each added to the same baseline):
 \begin{itemize}
-\item \textbf{E2 Skin-tone color shift.} Convert to CIELAB color space, measure skin tone as the Individual Typology Angle (ITA), and shift it to a random tone \cite{8}. ITA tracks dermatologist labels on our photos (median $+52^\circ$ for FST 1 to $-26^\circ$ for FST 6).
+\item \textbf{E2 Skin-tone color shift.} Convert to CIELAB color space, measure skin tone as the Individual Typology Angle (ITA), and shift it to a random tone \cite{8}. ITA tracks dermatologist labels on our photos (median $+50^\circ$ for FST 1 to $-30^\circ$ for FST 6).
 \item \textbf{E3 Balanced sampling.} Draw each skin-type $\times$ label group equally often.
 \item \textbf{E4 Group DRO} \cite{6}. Up-weight whichever group currently has the highest loss.
 \end{itemize}
