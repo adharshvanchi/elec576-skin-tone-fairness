@@ -13,7 +13,7 @@ Lots of fixes have been proposed, but they're rarely compared head-to-head on cl
 ## 1:15 – Setup (Experimentation, middle column, Fig. 2)
 **Fig. 2.** We trained on Fitzpatrick17k-C, a cleaned version of a public dataset with duplicates and label errors removed: about 8,700 photos of 114 conditions. We tested on DDI, 656 photos from Stanford where every diagnosis was confirmed by biopsy, with about equal numbers of each skin-type group. DDI was never used for training or tuning.
 
-The model is DINOv2, a modern pretrained vision transformer. We chose it on validation data over a ResNet-50 and a bigger DINOv2.
+The model is DINOv2, a modern pretrained vision transformer. On validation data it beat a ResNet-50; a bigger DINOv2 was no better within noise and 2.6 times slower, so we used the small one.
 
 Then we added one fix at a time, **three seeds each**:
 - **Color shift**: recolor training photos to simulate other skin tones. We checked that our skin-tone measure tracks dermatologists' labels on these photos.

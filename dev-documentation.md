@@ -130,11 +130,17 @@ A positive gap means worse on darker skin. The full table is in `results/metrics
 
 ### What the results mean
 1. **DINOv2 helps on F17k-C but not on DDI.** It beats ResNet-50 by 6–7 AUC points on the internal test, but on DDI all three backbones score about 0.61–0.64. DDI is much harder for every model, as Daneshjou et al. found for published models.
-2. **Bigger isn't better here.** ViT-B is within noise of ViT-S internally, 2.6× slower, varies more between seeds, overfits quickly (best epochs 3, 6 and 11), and is the worst on DDI's dark skin (AUC 0.48, chance level). **ViT-S/14 was chosen for B4** on validation results, before DDI arrived.
+2. **Bigger isn't better here.** ViT-B is within noise of ViT-S internally, 2.6× slower, varies more between seeds, overfits quickly (best epochs 3, 6 and 11), and is the worst on DDI's dark skin (AUC 0.48, chance level). **ViT-S/14 was chosen for B4** before DDI arrived: ViT-B's higher validation AUC (0.890 vs. 0.876) was within noise, and ViT-S was steadier and faster.
 3. **The gap depends on the test set.** On the internal test no backbone shows a gap. On DDI every backbone points the expected way (worse on dark skin); only ViT-B's gap is significant. Possible reasons:
    - **Case mix:** DDI's dark-skin cancers are mostly mycosis fungoides, which looks like a rash, while light-skin cancers are mostly carcinomas. Adjusted for disease mix (B4), the DDI gap shrinks to about zero.
    - **Cleaned data and source shift:** on cleaned dermatology-website photos like the training data, dark skin isn't disadvantaged; on hospital photos it is.
    - **Small samples:** with 48 dark-skin cancers in DDI and 12 in the internal test, the intervals are about ±0.1 wide. **"No significant gap" is not proof of "no gap".**
+
+### Re-check (Dec 6)
+- **Configs and run records match the documentation:** learning rates, 20 epochs, batch 32, weight decay 0.05; ViT-B best epochs 3, 6, 11; mean validation AUCs 0.821 / 0.876 / 0.890.
+- **No test data used for any choice:** checkpoints are picked on validation AUC only; test predictions are written once, after training; DDI is scored separately afterwards.
+- **Metrics independently verified:** every baseline AUC and gap on the internal test and DDI was recomputed with scikit-learn and matches `src/evaluate.py` to within 0.00005 (rounding in the saved predictions).
+- **Wording fix:** the talk script implied ViT-S won on validation; ViT-B was higher but within noise, so the reason for choosing ViT-S is stability and speed.
 
 ### Why
 - **Three seeds:** the gap differences between methods are small, so we need to know how much a result changes just from rerunning with a different random start. Seed spread for the gap was 0.01–0.07, smaller than the bootstrap interval, so test-set size is the main source of uncertainty.
