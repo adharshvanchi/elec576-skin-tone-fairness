@@ -218,6 +218,12 @@ Case-mix-adjusted gaps on DDI: E1 −0.045 [−0.21, +0.13], E2 +0.013, E3 +0.05
 
 ## B5: Grad-CAM explanations (Dec 2; redone Dec 6)
 
+### Re-check (Dec 6)
+- **Selection rule reproduces the figure:** re-running the rule on the saved internal-test predictions picks exactly the 8 images shown; the explained model reproduces the saved P(malignant) (drift 0.0000).
+- **Wording fix:** headers and captions said "least confident misses", but the rule picks the misses with the *lowest* P(malignant), i.e. the most confidently wrong. Now "Missed (lowest P)" in the figure and "the two misses with the lowest P(malignant)" in the poster and report captions.
+- **Center-share numbers** (`results/gradcam_center_summary.md`) are on DDI only and match the report and talk script.
+- **Noticed:** at the model's own top choice, the baseline labels only 41 of DDI's 171 malignancies "malignant" (70 non-neoplastic, 60 benign). ROC-AUC doesn't show this because it ignores thresholds. Added Dec 6 (user decision) to the report's Discussion and the talk script's likely questions; not on the poster.
+
 ### What happened
 1. **Grad-CAM for the vision transformer** (`scripts/fig_gradcam.py`, no new dependency). For each image, it computes which 14×14-pixel patches pushed the model toward "malignant", using gradients of the malignant score.
    - **First attempt gave blank maps.** DINOv2 classifies from a single summary token (CLS), so the last block's patch outputs never affect the prediction and get zero gradient. The standard fix for ViTs is to read the patches *entering* the last block's attention, which does feed the summary token. After that the maps worked.

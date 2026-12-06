@@ -46,6 +46,7 @@ Thank you. Happy to take questions.
 ## Likely questions (short answers)
 - **"So which fix should I use?"** None closed the gap. Balanced sampling is the only one that did no harm and slightly improved overall accuracy.
 - **"Why is DDI so much harder?"** Every DDI lesion was biopsied because it looked suspicious, so benign and malignant look alike; the training photos are textbook examples from dermatology websites.
+- **"How often does it actually catch a cancer?"** Rarely on DDI: if you take the model's top label, it calls only 41 of 171 biopsy-confirmed cancers malignant, and 70 of them not a tumor at all. AUC hides this because it ignores the decision threshold. This model isn't ready for clinical use.
 - **"Is the test set big enough?"** DDI has 48 dark-skin cancers. It rules out large changes in the gap but not small ones.
 - **"Why did recoloring hurt?"** A color shift can't reproduce how a lesion's look changes on darker skin, so the model may learn color cues that don't hold on real photos; generative methods try to address this [5].
 - **"Why ROC-AUC?"** It measures how well the model ranks malignant above benign without choosing a cutoff, so we never tuned anything on test data.

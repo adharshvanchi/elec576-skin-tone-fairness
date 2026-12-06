@@ -116,8 +116,8 @@ def plot(cases: pd.DataFrame, maps: list, shown: list, n: int, poster: bool) -> 
     for row, name in ((0, "FST I–II\n(light)"), (3, "FST V–VI\n(dark)")):
         axes[row, 0].set_ylabel(f"{name}\nphoto", fontsize=fs_row, color=TEXT)
         axes[row + 1, 0].set_ylabel("Grad-CAM", fontsize=fs_row, color=TEXT)
-    groups = (("Correct (most confident)", "Missed (least confident)") if P else
-              ("Correct: predicted malignant (most confident)", "Incorrect: missed malignant (least confident)"))
+    groups = (("Correct (highest P)", "Missed (lowest P)") if P else
+              ("Correct: predicted malignant (highest P(malignant))", "Missed malignant (lowest P(malignant))"))
     for col0, label in zip((0, n), groups):
         x0, x1 = axes[0, col0].get_position().x0, axes[0, col0 + n - 1].get_position().x1
         fig.text((x0 + x1) / 2, 0.94 if P else 0.955, label, ha="center", fontsize=fs_grp, weight="bold", color=TEXT)
@@ -170,7 +170,7 @@ def plot_wide(cases: pd.DataFrame, maps: list, shown: list, n: int) -> None:
                  ha="center", va="bottom", fontsize=12.5, color=TEXT, linespacing=1.15)
     for row, name in ((0, "FST I–II"), (1, "FST V–VI")):
         axes[row, 0].set_ylabel(name, fontsize=14, color=TEXT)
-    for k0, label in ((0, "Correct (most confident)"), (n, "Missed (least confident)")):
+    for k0, label in ((0, "Correct (highest P)"), (n, "Missed (lowest P)")):
         x0, x1 = axes[0, col_of[k0]].get_position().x0, axes[0, col_of[k0 + n - 1] + 1].get_position().x1
         fig.text((x0 + x1) / 2, axes[0, 0].get_position().y1 + 0.13, label, ha="center", fontsize=14, weight="bold", color=TEXT)
     for pair in range(n_pair):

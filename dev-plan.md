@@ -139,6 +139,7 @@
 | Dec 6 | Figure 4 redone on internal-test malignant tumors (F17k, CC BY-NC-SA); Grad-CAM center share computed on DDI as numbers only | User decision (DDI images cannot be redistributed) |
 | Dec 6 | Internal-test near-duplicates of training images (2 confirmed by eye, up to ~7 tumors, none FST V–VI): keep as is, mention as a limitation in the report | User decision after the B2 re-check |
 | Dec 6 | **E3 on DDI is a tie, not a winner** (\|gap\| 0.0536 vs. 0.0540). A fix must narrow \|gap\| by at least 0.001, the reported precision; otherwise it's a tie. Result: **no winner** on DDI | User decision (followed recommendation) |
+| Dec 6 | Report and talk script mention that the baseline calls only 41 of 171 DDI malignancies malignant at its top label (AUC hides thresholds); poster unchanged for space | User decision at B5 re-check |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open
