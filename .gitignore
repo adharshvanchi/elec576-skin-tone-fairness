@@ -31,3 +31,6 @@ adharsh-tasks.md
 
 # DDI per-image predictions hold DDI labels (no-redistribution agreement)
 results/preds_ddi/
+
+# Final poster exports (rebuilt from poster/poster.pdf)
+poster/final/
