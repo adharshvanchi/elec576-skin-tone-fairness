@@ -260,6 +260,13 @@ Case-mix-adjusted gaps on DDI: E1 −0.045 [−0.21, +0.13], E2 +0.013, E3 +0.05
 
 ## B6: Poster (Dec 2–3, closed)
 
+### Re-check (Dec 6)
+- **Numbers:** every value on the poster matches the results files (values on rounding boundaries checked at full precision).
+- **Rubric gaps fixed (user approved):**
+  - Results now opens with a **"New here"** bullet (the rubric's "novelty of results emphasized"), without claiming "first".
+  - Conclusion has a **"What drove the results"** bullet (the rubric's "how the experimentation and model influenced the results").
+- **To make room:** Figure 4 at 60% of the column, Figure 2 at 88%, tighter spacing in the middle column, shorter first Conclusion bullet. All columns end inside the page.
+
 ### What happened (so far)
 1. **Figure 2, the pipeline diagram** (`scripts/fig_pipeline.py`): data → F17k-C splits and DDI → DINOv2 + one fix → per-skin-type evaluation. F17k-C counts are read from the split files, so the figure can't drift from the data.
 2. **Poster source** (`poster/poster.tex`, tikzposter, landscape 48×36 in): three columns.

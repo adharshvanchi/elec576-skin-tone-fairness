@@ -99,14 +99,14 @@ Models trained on them have been reported to perform worse on darker skin types 
 \column{0.345}
 %======================================================================
 \block{Experimentation \& model}{
-\centering\includegraphics[width=\linewidth]{fig2_pipeline_poster.pdf}\\[0.2em]
+\centering\includegraphics[width=0.88\linewidth]{fig2_pipeline_poster.pdf}\\[0.2em]
 {\small\color{ink2}\textbf{Fig.~2.} Pipeline. Train and tune on Fitzpatrick17k-C; test on DDI, which is never used for training or tuning.\par}
 
 \raggedright
-\vspace{0.6em}
+\vspace{0.3em}
 \textbf{Data modifications.} Used Fitzpatrick17k-C images from one of its two source websites; removed images without a skin-type label; kept its duplicate-aware train/test split; standard crops, flips and rotations.
 
-\vspace{0.4em}
+\vspace{0.2em}
 \textbf{The three fixes} (each added to the same baseline):
 \begin{itemize}
 \item \textbf{E2 Skin-tone color shift.} Convert to CIELAB color space, measure skin tone as the Individual Typology Angle (ITA), and shift it to a random tone \cite{8}. ITA tracks dermatologist labels on our photos (median $+50^\circ$ for FST 1 to $-30^\circ$ for FST 6).
@@ -114,7 +114,7 @@ Models trained on them have been reported to perform worse on darker skin types 
 \item \textbf{E4 Group DRO} \cite{6}. Up-weight whichever group currently has the highest loss.
 \end{itemize}
 
-\vspace{0.4em}
+\vspace{0.2em}
 \textbf{All experiments} (3 seeds each, $\sim$8 min per run on one RTX 4060; AUC on DDI):
 
 \vspace{0.3em}
@@ -134,13 +134,14 @@ E5 & combined fixes & \textbf{cut}: no single fix helped \\
 \end{tabular}
 }
 
-\vspace{0.6em}
+\vspace{0.3em}
 \textbf{Evaluation.} Gap $=$ AUC(FST I--II) $-$ AUC(FST V--VI), malignant vs.\ benign tumors; 95\% bootstrap CIs, paired across methods. A second analysis reweights light-skin cases to match the dark-skin \emph{disease mix}.
 }
 
 \block{Conclusion}{
 \begin{itemize}
-\item No gap on photos like the training data; on biopsy-confirmed hospital photos every model is worse on dark skin, and \textbf{no cheap fix closed the gap}. Recoloring made dark skin significantly worse.
+\item On biopsy-confirmed photos every model is worse on dark skin, and \textbf{no cheap fix closed the gap}; recoloring made it worse.
+\item \textbf{What drove the results:} testing on DDI revealed a gap the internal test hid; the disease-mix analysis traced much of it to rash-like cancers; selecting on overall validation AUC avoided tuning on 16 dark-skin images.
 \item \textbf{Takeaway:} test fairness fixes on biopsy-confirmed data from your own setting.
 \item \textbf{By the report:} per-diagnosis breakdown of the DDI gap.
 \end{itemize}
@@ -172,13 +173,14 @@ E5 & combined fixes & \textbf{cut}: no single fix helped \\
 \raggedright
 \vspace{0.5em}
 \begin{itemize}
+\item \textbf{New here:} a head-to-head test of three cheap fixes on biopsy-confirmed data. The gap is invisible on training-like photos, and the most popular fix makes dark skin worse.
 \item \textbf{The gap depends on the test set.} Internal test: no gap (E1 $-0.02$). DDI: worse on dark skin (E1 $+0.05$ [$-0.06$, $+0.17$]); dark-skin AUC 0.57, barely above chance.
 \item \textbf{Disease mix explains much of it.} 26 of DDI's 48 dark-skin cancers are mycosis fungoides, a rash-like lymphoma. Adjusted for disease mix, the gap is $-0.05$ [$-0.21$, $+0.13$].
 \item \textbf{No fix closes it.} Color shift lowers dark-skin AUC by 0.07 (significant); it and Group DRO lose $>$2 points overall. Balanced sampling ties the baseline gap (0.054) and keeps accuracy.
 \end{itemize}
 
 \vspace{0.4em}
-\centering\includegraphics[width=0.64\linewidth]{fig4_gradcam_poster.pdf}\\[0.2em]
+\centering\includegraphics[width=0.60\linewidth]{fig4_gradcam_poster.pdf}\\[0.2em]
 {\small\color{ink2}\textbf{Fig.~4.} Grad-CAM \cite{10}: where the baseline (E1, seed 0) finds evidence for ``malignant'' on internal-test malignant tumors; per skin group, the 2 correct calls with the highest P(malignant) and the 2 misses with the lowest (fixed rule). SSM: superficial spreading melanoma; BCC: basal cell carcinoma; AK: actinic keratosis; MF: mycosis fungoides. On DDI, correct calls are more lesion-centered than misses (0.82--0.87 vs.\ 0.63--0.66), equally on both skin types.\par}
 }
 
