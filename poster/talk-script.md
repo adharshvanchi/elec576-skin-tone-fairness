@@ -131,6 +131,9 @@ Thank you. Happy to take questions.
 18. **"Any data quality problems?"**
     A late check found 2 internal-test images that are recolored or cropped copies of training images, none on dark skin. DDI has no overlap with the training data. We kept the official split and report it as a limitation.
 
+18b. **"Hasn't someone else shown this?"**
+   A concurrent MICCAI 2026 workshop paper ("When Fairness Transfer Backfires", FAIMI) found the same thing independently: in DDI, 54% of dark-skin cancers are mycosis fungoides, and Group DRO and reweighting don't fix the dark-skin drop. It used frozen foundation models, where dark skin scores below chance (0.37–0.45). We fine-tune, test recoloring too, use 3 seeds and a rule fixed in advance; our dark-skin AUC is 0.57. Their fix uses about 20 labeled examples per class from the deployment hospital, which we deliberately didn't do, since DDI is test-only. Their samples are as small as ours, so I'd call it corroboration, not proof.
+
 ### About next steps
 19. **"What would you do next?"**
     Add rash-like cancers such as mycosis fungoides on dark skin to the training data and test whether that closes the gap. Also more seeds, lesion masks for Grad-CAM, and generative augmentation that changes the lesion, not just the skin.

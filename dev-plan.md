@@ -144,6 +144,8 @@
 | Dec 6 | **Report page rule: 6 pages of non-reference content**; references may run onto page 7 | User decision at B7 re-check |
 | Dec 6 | **Per-diagnosis breakdown of the DDI gap done for the report** (the poster promised it): each cancer family vs. all benign tumors of the same skin group, and the gap without mycosis fungoides, for every method (`scripts/ddi_by_diagnosis.py`, evaluation only) | User decision at B7 re-check |
 | Dec 6 | Report Results opens with a novelty sentence mirroring the poster's "New here" bullet | User decision at B7 re-check |
+| Dec 9 | Report Table V: malignant diagnosis mix by skin group, F17k-C training vs. DDI (`scripts/disease_distribution.py` → `results/disease_distribution.md`). Mycosis fungoides = 5 of 53 dark-skin training malignancies vs. 26 of 48 (54%) of DDI's. Fig. 4 shrunk to 0.70\textwidth and repeated sentences trimmed to keep 6 pages of content | User request: support the under-represented rash-like-cancer argument |
+| Dec 9 | Cite concurrent FAIMI 2026 workshop paper "When Fairness Transfer Backfires" (anonymous, OpenReview yYhsCQx7Ro) in prior work, Results novelty, Discussion and Future directions as corroboration only (reviewers questioned its rigor; small samples). Novelty reworded: pre-specified, three-seed, fine-tuned, includes recoloring. Methods trimmed and Fig. 3 at 0.60\textwidth to keep 6 pages | User request |
 | Dec 1 | `project-rubric.md` stays in the local WSL folder (needed for review and rubric checks) but is gitignored and untracked | User decision; it had been committed by mistake and contains the Gathertown password |
 
 ### Still open

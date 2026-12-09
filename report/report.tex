@@ -29,7 +29,7 @@ Rice University, Houston, TX}}
 
 %======================================================================
 \begin{abstract}
-Computer programs that flag skin cancer in photographs have been reported to work less well for people with darker skin, partly because darker skin is rare in the photographs they learn from. Several inexpensive remedies have been proposed, but they are rarely compared side by side. We compared three: recoloring training photos to simulate other skin tones, showing photos of under-represented skin types more often during training, and a training objective that protects whichever group is currently doing worst (Group DRO). We trained a modern pretrained image model on 8,740 cleaned dermatology photos and tested it on 656 biopsy-confirmed photos from a hospital, balanced across skin types, measuring how well it separates malignant from benign tumors on light (Fitzpatrick I--II) versus dark (V--VI) skin. On held-out photos like the training data the model showed no disadvantage on dark skin, but on the hospital photos every model was worse on dark skin, though not by a statistically certain margin for the chosen model, and much worse overall. None of the remedies closed the gap: recoloring photos made dark-skin performance significantly worse, Group DRO lowered overall accuracy, and balanced sampling left the gap unchanged. Much of the gap reflects the different diseases found in each group. Our main lesson is that a fairness fix should be tested on biopsy-confirmed data from the setting where it will be used.
+Computer programs that flag skin cancer in photographs have been reported to work less well for people with darker skin, partly because darker skin is rare in the photographs they learn from. Several inexpensive remedies have been proposed, but they are rarely compared side by side. We compared three: recoloring training photos to simulate other skin tones, showing photos of under-represented skin types more often during training, and a training objective that protects whichever group is currently doing worst (Group DRO). We trained a modern pretrained image model on 8,740 cleaned dermatology photos and tested it on 656 biopsy-confirmed photos from a hospital, balanced across skin types, measuring how well it separates malignant from benign tumors on light (Fitzpatrick I--II) versus dark (V--VI) skin. On held-out photos like the training data the model showed no disadvantage on dark skin, but on the hospital photos every model was worse on dark skin, though not by a statistically certain margin for the chosen model, and much worse overall. None of the remedies closed the gap: recoloring photos made dark-skin performance significantly worse, Group DRO lowered overall accuracy, and balanced sampling left the gap unchanged. Much of the gap comes from one rash-like cancer that is common on dark skin in the hospital photos but nearly absent from the training photos. Our main lesson is that a fairness fix should be tested on biopsy-confirmed data from the setting where it will be used.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -49,7 +49,7 @@ Dermatologists describe skin with the Fitzpatrick skin type (FST) scale, from ty
 so a positive gap means the model is worse on dark skin, and zero means equal performance.
 
 \subsection{Prior work and the gap it leaves}
-Many mitigations have been proposed. Some are expensive, such as generating synthetic images with diffusion models to fill in under-represented groups~\cite{ktena2024}. Others are cheap and can be added to any training run: recoloring images to simulate other skin tones, using the Individual Typology Angle (ITA), a colorimetric skin-tone measure~\cite{chardon1991,kinyanjui2020}; re-sampling so that rare groups are seen as often as common ones~\cite{buda2018}; and Group Distributionally Robust Optimization (Group DRO), which up-weights the training loss of the worst-performing group~\cite{sagawa2020}.
+Many mitigations have been proposed. Some are expensive, such as generating synthetic images with diffusion models to fill in under-represented groups~\cite{ktena2024}. Others are cheap and can be added to any training run: recoloring images to simulate other skin tones, using the Individual Typology Angle (ITA), a colorimetric skin-tone measure~\cite{chardon1991,kinyanjui2020}; re-sampling so that rare groups are seen as often as common ones~\cite{buda2018}; and Group Distributionally Robust Optimization (Group DRO), which up-weights the training loss of the worst-performing group~\cite{sagawa2020}. Concurrent workshop work~\cite{anon2026backfires} found that frozen foundation-model probes trained on Fitzpatrick17k score DDI's dark-skin malignancies below chance, that Group DRO and reweighting do not fix this, and that mycosis fungoides dominates DDI's dark-skin cancers; it did not test recoloring or fine-tuned models.
 
 What is missing is a head-to-head comparison of these low-cost fixes (i)~on \emph{cleaned} data, since Fitzpatrick17k contains duplicates and label errors that can distort per-group results~\cite{abhishek2024}; (ii)~with a modern self-supervised backbone such as DINOv2~\cite{oquab2024}, rather than the ImageNet CNNs used in earlier fairness studies; and (iii)~on a biopsy-confirmed test set from a \emph{different source} than the training data, which is how a deployed model would be used. Our question is therefore: \emph{which low-cost fix most shrinks the FST I--II vs.\ V--VI gap without losing more than 2 points of overall AUC?} We fixed this decision rule before running any mitigation (Section~\ref{sec:eval}).
 
@@ -104,7 +104,7 @@ External test & DDI & 656 & 208 & 241 & 207 & 48 / 159 \\
 \label{sec:model}
 The model predicts the three categories (non-neoplastic, benign, malignant) with a softmax output, and we use the predicted probability of \emph{malignant} as the score for all metrics. Training on all three categories uses every image, while scoring malignant against benign matches the tumor-only task of DDI. We compared three pretrained backbones from the timm library: ResNet-50~\cite{he2016} with the improved ``A1'' ImageNet training recipe~\cite{wightman2021}, and DINOv2 ViT-S/14 and ViT-B/14~\cite{oquab2024,dosovitskiy2021}, vision transformers pretrained with self-supervision on 142 million curated images.
 
-All layers are fine-tuned with AdamW~\cite{loshchilov2019} (weight decay 0.05), batch size 32, $224\times224$ inputs, 20 epochs, one epoch of linear warm-up followed by cosine decay to zero, gradient clipping at 1.0, and mixed precision. The classifier head uses a learning rate of $10^{-3}$; the backbone uses $10^{-4}$ (ResNet-50), $2\times10^{-5}$ (ViT-S) or $10^{-5}$ (ViT-B), since transformers are known to need smaller fine-tuning rates. Standard augmentations are random resized crops (scale 0.6--1.0), horizontal and vertical flips, and rotations up to $20^\circ$. After each epoch we compute the overall validation AUC (malignant vs.\ benign) and keep the best checkpoint. We deliberately did \emph{not} select checkpoints on per-group validation metrics: the validation set contains only 16 dark-skin tumors, so per-group selection would mostly fit noise. Every configuration was trained with 3 random seeds; a ViT-S run takes about 8 minutes on a single NVIDIA RTX 4060 (8\,GB).
+All layers are fine-tuned with AdamW~\cite{loshchilov2019} (weight decay 0.05), batch size 32, $224\times224$ inputs, 20 epochs, one epoch of linear warm-up followed by cosine decay to zero, gradient clipping at 1.0, and mixed precision. The classifier head uses a learning rate of $10^{-3}$; the backbone uses $10^{-4}$ (ResNet-50), $2\times10^{-5}$ (ViT-S) or $10^{-5}$ (ViT-B). Standard augmentations are random resized crops (scale 0.6--1.0), horizontal and vertical flips, and rotations up to $20^\circ$. After each epoch we compute the overall validation AUC (malignant vs.\ benign) and keep the best checkpoint. We deliberately did \emph{not} select checkpoints on per-group validation metrics: the validation set contains only 16 dark-skin tumors, so per-group selection would mostly fit noise. Every configuration was trained with 3 random seeds; a ViT-S run takes about 8 minutes on a single NVIDIA RTX 4060 (8\,GB).
 
 \subsection{Mitigations}
 \label{sec:mitigations}
@@ -118,9 +118,9 @@ A target ITA is drawn uniformly from $[-50^\circ, 60^\circ]$ (very dark to very 
 
 \textbf{E3: Balanced sampling.} Training images are divided into nine groups by skin type (I--II, III--IV, V--VI) $\times$ label (non-neoplastic, benign, malignant), and a weighted random sampler draws each group equally often. The rarest group, dark-skin malignant tumors, has only 53 training images.
 
-\textbf{E4: Group DRO.} Using the same nine groups, the online algorithm of Sagawa \emph{et al.}~\cite{sagawa2020} keeps a weight per group, increases the weight of groups with high loss by an exponentiated-gradient step (step size $\eta=0.01$), and minimizes the weighted sum of group losses. In a unit test with an artificially hard group, the algorithm raised that group's weight from 0.11 to 0.69, as intended.
+\textbf{E4: Group DRO.} Using the same nine groups, the online algorithm of Sagawa \emph{et al.}~\cite{sagawa2020} keeps a weight per group, increases the weight of groups with high loss by an exponentiated-gradient step (step size $\eta=0.01$), and minimizes the weighted sum of group losses.
 
-E3 and E4 use the same groups so that they differ only in \emph{how} they up-weight rare groups (resampling images versus reweighting the loss), not in \emph{which} groups. Defining groups by skin type \emph{and} label also rebalances the classes, so part of any effect could come from class balance rather than skin type.
+E3 and E4 thus differ only in \emph{how} they up-weight rare groups. Grouping by label as well also rebalances the classes.
 
 \subsection{Evaluation and decision rule}
 \label{sec:eval}
@@ -130,21 +130,21 @@ The decision rule, fixed before any mitigation was trained, was: among mitigatio
 
 \subsection{Disease-mix analysis}
 \label{sec:casemix}
-Skin-type groups differ in which diseases they contain. In DDI, 26 of the 48 dark-skin malignancies are mycosis fungoides, a cutaneous lymphoma that resembles a rash, and none is basal cell carcinoma, whereas light-skin malignancies are mostly basal and squamous cell carcinomas. Since some diagnoses are easier to separate than others, the raw gap mixes skin-tone effects with disease-mix effects. As a secondary, evaluation-only analysis we compute a disease-mix-adjusted gap by direct standardization: we keep the tumor diagnoses that appear in both FST I--II and V--VI (28 diagnoses in DDI, covering 189 of 208 light-skin and 170 of 207 dark-skin tumors) and weight the light-skin images so that their diagnosis mix matches the dark-skin group's.
+Skin-type groups differ in which diseases they contain (\tabref{tab:mix}): in DDI, 26 of the 48 dark-skin malignancies are mycosis fungoides, a rash-like cutaneous lymphoma. Since some diagnoses are easier to separate than others, the raw gap mixes skin-tone effects with disease-mix effects. As a secondary, evaluation-only analysis we compute a disease-mix-adjusted gap by direct standardization: we keep the tumor diagnoses that appear in both FST I--II and V--VI (28 diagnoses in DDI, covering 189 of 208 light-skin and 170 of 207 dark-skin tumors) and weight the light-skin images so that their diagnosis mix matches the dark-skin group's.
 
 \subsection{Explanations}
-To see which image regions drive predictions, we computed Grad-CAM maps~\cite{selvaraju2017} for the malignant logit of the E1 model (seed 0). For a ViT whose classifier reads only the class token, the last block's patch outputs receive no gradient; we therefore take the patch tokens entering the last block's attention (its first layer-norm output, a $16\times16$ grid) as the feature map. We show the two most and least confident malignant cases per skin group from the internal test (DDI images cannot be redistributed), chosen by rule rather than by hand, and, as a quantitative proxy on DDI without lesion masks, the share of each map's mass falling inside the central square covering half of the image, where clinical photographs usually frame the lesion (0.5 means evenly spread).
+To see which image regions drive predictions, we computed Grad-CAM maps~\cite{selvaraju2017} for the malignant logit of the E1 model (seed 0). The feature map is the $16\times16$ grid of patch tokens entering the last block's attention. Examples come from the internal test (DDI images cannot be redistributed), chosen by rule; on DDI we measure the share of each map's mass inside the central square covering half the image, where photographs usually frame the lesion (0.5 = evenly spread).
 
 \subsection{Experiments run, including unsuccessful ones}
 \tabref{tab:results} lists every trained configuration (18 runs in total). E0 (ResNet-50) was clearly weaker than DINOv2 on validation and was replaced. E1b (ViT-B/14) was within noise of ViT-S on validation, varied more between seeds, overfit within a few epochs (its best checkpoints came from epochs 3, 6 and 11 with training loss near zero) and was 2.6$\times$ slower, so ViT-S was chosen for the mitigations. All three mitigations failed to narrow the gap (Section~\ref{sec:results}). A planned fifth experiment, E5, combining the fixes, was cut because no single fix improved the gap, so there was no improvement to combine.
 
-Several problems arose along the way. A late check found that 2 internal-test images are recolored or cropped copies of training images (looser matching suggests up to about 7 tumor images, none on dark skin); we kept the official split and report it as a limitation. Most original image links were dead and the dataset host blocked automated downloads, so the archive had to be fetched manually. Our first Grad-CAM implementation hooked the outputs of the last transformer block and produced blank maps, because those patch outputs receive zero gradient when the head reads only the class token; hooking the block's normalized inputs fixed it, and we verified that the explained model reproduces the saved predictions exactly. Finally, our first results script described a \emph{wider} gap as a ``reduction'' because it compared signed rather than absolute gaps; we corrected it to report the direction explicitly.
+Several problems arose along the way. A late check found that 2 internal-test images are recolored or cropped copies of training images (looser matching suggests up to about 7 tumor images, none on dark skin); we kept the official split and report it as a limitation. Our first Grad-CAM implementation hooked the outputs of the last transformer block and produced blank maps, because those patch outputs receive zero gradient when the head reads only the class token; hooking the block's normalized inputs fixed it, and we verified that the explained model reproduces the saved predictions exactly. Finally, our first results script described a \emph{wider} gap as a ``reduction'' because it compared signed rather than absolute gaps; we corrected it to report the direction explicitly.
 
 %======================================================================
 \section{Results}
 \label{sec:results}
 
-What is new here is a head-to-head test of three low-cost fixes on biopsy-confirmed data: the skin-tone gap is invisible on photos like the training data, the most popular fix makes dark-skin performance worse, and a per-diagnosis breakdown traces much of the gap to a single rash-like cancer.
+What is new here is a pre-specified, three-seed test of three low-cost fixes, including recoloring, on fine-tuned models and biopsy-confirmed data: the skin-tone gap is invisible on photos like the training data, the most popular fix makes dark-skin performance worse, and a per-diagnosis breakdown traces much of the gap to a single rash-like cancer, independently of concurrent work~\cite{anon2026backfires}.
 
 \begin{table*}[t]
 \centering
@@ -184,7 +184,7 @@ On the internal test, DINOv2 outperformed the ImageNet ResNet-50 by 6--7 AUC poi
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.64\textwidth]{fig3_gap_by_method_poster.pdf}
+\includegraphics[width=0.60\textwidth]{fig3_gap_by_method_poster.pdf}
 \caption{Mitigations on DINOv2 ViT-S/14, DDI (external test). Left: skin-tone gap (0 = equal; positive = worse on dark skin). Right: overall AUC; the shaded region marks a drop of more than 2 points (not eligible). Dots: mean of 3 seeds; lines: 95\% bootstrap CIs; gray: baseline. No fix brings the gap closer to zero; the color shift widens it.}
 \label{fig:methods}
 \end{figure*}
@@ -215,16 +215,16 @@ E4 & $-$0.005 [$-$0.020, $+$0.009] & $+$0.018 [$-$0.081, $+$0.073] & \\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{fig4_gradcam_report.pdf}
+\includegraphics[width=0.70\textwidth]{fig4_gradcam_report.pdf}
 \caption{Grad-CAM for the malignant class, baseline E1 (seed 0), on malignant tumors from the internal Fitzpatrick17k-C test. Per skin group: the two correct predictions with the highest P(malignant) and the two misses with the lowest, selected by rule; each photo is shown beside its map. Brighter = more evidence for ``malignant.'' SSM: superficial spreading melanoma; BCC: basal cell carcinoma; AK: actinic keratosis (labeled malignant in Fitzpatrick17k-C); MF: mycosis fungoides.}
 \label{fig:gradcam}
 \end{figure*}
 
 \subsection{Disease mix}
-Equalizing the diagnosis mix removes most of the raw DDI gap (\tabref{tab:paired}, last column): the baseline's adjusted gap is $-0.045$ [$-0.207$, $+0.129$], and every method's adjusted gap is within $\pm0.06$ of zero with CIs crossing it. Much of the dark-skin deficit therefore reflects \emph{which} cancers dark-skin patients in DDI have, above all rash-like mycosis fungoides, rather than skin tone as such. The adjustment is fragile, however: after reweighting, the 189 light-skin tumors carry the information of only about 62 equally weighted images, so we read it as ``consistent with a disease-mix explanation,'' not as proof.
+Equalizing the diagnosis mix removes most of the raw DDI gap (\tabref{tab:paired}, last column): the baseline's adjusted gap is $-0.045$ [$-0.207$, $+0.129$], and every method's adjusted gap is within $\pm0.06$ of zero with CIs crossing it. Much of the dark-skin deficit therefore reflects \emph{which} cancers dark-skin patients in DDI have, above all rash-like mycosis fungoides, rather than skin tone as such. The adjustment is fragile (the reweighted light-skin tumors are worth only about 62 images), so it is consistent with, not proof of, a disease-mix explanation. The training data explain why this matters (\tabref{tab:mix}): mycosis fungoides makes up 54\% of DDI's dark-skin malignancies but only 5 of the 53 dark-skin malignant training images, so the model saw almost no examples of the cancer that dominates its dark-skin test.
 
 \subsection{Per-diagnosis breakdown}
-Because each DDI diagnosis is either all malignant or all benign, we scored each family of cancers against all benign tumors of the same skin group (\tabref{tab:dx}). Mycosis fungoides on dark skin scores 0.44, \emph{below} chance: the model ranks these 26 cancers beneath benign lesions. Where the same cancer type appears on both skin types in enough numbers, performance is equal (squamous cell carcinoma: 0.76 on both). Removing mycosis fungoides reverses the baseline gap to $-0.084$ [$-0.226$, $+0.053$] and raises dark-skin AUC from 0.57 to 0.72. The same holds for every fix; for the color shift, the gap without mycosis fungoides is $-0.052$, so most of the harm it did on dark skin fell on this one cancer.
+Because each DDI diagnosis is either all malignant or all benign, we scored each family of cancers against all benign tumors of the same skin group (\tabref{tab:dx}). Mycosis fungoides on dark skin scores 0.44, \emph{below} chance: the model ranks these 26 cancers beneath benign lesions. Where the same cancer type appears on both skin types in enough numbers, performance is equal (squamous cell carcinoma: 0.76 on both). Removing mycosis fungoides reverses the baseline gap to $-0.084$ [$-0.226$, $+0.053$] and raises dark-skin AUC from 0.57 to 0.72. The same holds for every fix; most of the color shift's harm on dark skin fell on this one cancer (gap without it: $-0.052$).
 
 \begin{table}[t]
 \centering
@@ -247,27 +247,52 @@ All except mycosis fungoides & 46 / 22 & 0.64 & 0.72 [0.60, 0.83] \\
 \end{tabular}}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Malignant images by family and skin group, training vs.\ DDI: count (\% of group).}
+\label{tab:mix}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Training} & \multicolumn{2}{c}{DDI (test)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Cancer family & I--II & V--VI & I--II & V--VI \\
+\midrule
+Mycosis fungoides & 33 (6\%) & 5 (9\%) & 3 (6\%) & \textbf{26 (54\%)} \\
+Kaposi sarcoma & 23 (4\%) & 10 (19\%) & 3 (6\%) & 2 (4\%) \\
+Squamous cell carcinoma & 100 (19\%) & 12 (23\%) & 21 (43\%) & 9 (19\%) \\
+Basal cell carcinoma & 139 (27\%) & 3 (6\%) & 14 (29\%) & 0 (0\%) \\
+Melanoma & 164 (32\%) & 16 (30\%) & 7 (14\%) & 7 (15\%) \\
+Actinic keratosis & 61 (12\%) & 7 (13\%) & 0 & 0 \\
+Other & 0 & 0 & 1 (2\%) & 4 (8\%) \\
+\midrule
+Total & 520 & 53 & 49 & 48 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \subsection{Where the model looks}
-\figref{fig:gradcam} shows Grad-CAM maps for the baseline on internal-test malignancies. On both skin types, correct calls (melanomas and a basal cell carcinoma) concentrate on the lesion, while misses are scattered. The dark-skin misses are mycosis fungoides and Kaposi sarcoma, flat, rash- or bruise-like cancers of the kind that dominate DDI's dark-skin malignancies. On all 97 light- and dark-skin malignancies in DDI, correct calls put more of their evidence in the image center than misses (0.82 and 0.87 vs.\ 0.63 and 0.66 for FST I--II and V--VI), with no difference between skin types ($-0.050$ [$-0.137$, $+0.041$] over all malignancies).
+\figref{fig:gradcam} shows Grad-CAM maps for the baseline on internal-test malignancies. On both skin types, correct calls (melanomas and a basal cell carcinoma) concentrate on the lesion, while misses are scattered. The dark-skin misses are mycosis fungoides and Kaposi sarcoma, flat rash- or bruise-like cancers. On DDI's 97 light- and dark-skin malignancies, correct calls put more evidence in the image center than misses (0.82--0.87 vs.\ 0.63--0.66), equally on both skin types.
 
 
 %======================================================================
 \section{Discussion and Conclusion}
 
-\textbf{Results versus expectations.} We expected a baseline gap against dark skin and a fix that narrowed it. The gap appeared only on the biopsy-confirmed external test, not on held-out photos like the training data, and no fix narrowed it. The most popular low-cost fix, recoloring photos, made dark-skin performance significantly worse. Low-cost fairness fixes are not automatically beneficial, and whether a gap is visible at all depends on the test set.
+\textbf{Results versus expectations.} We expected a gap against dark skin and a fix that narrowed it. The gap appeared only on the biopsy-confirmed test, and no fix narrowed it. The most popular low-cost fix, recoloring photos, made dark-skin performance significantly worse.
 
-\textbf{How the methodology shaped the results.} Testing on DDI was decisive: its lesions were all suspicious enough to be biopsied, so benign and malignant cases look alike, whereas the training photos are textbook examples, and every model lost 17--27 AUC points. AUC also hides how rarely the model commits to a cancer diagnosis: taking its top-scoring label, the baseline (seed 0) calls only 41 of DDI's 171 malignancies malignant, and 70 of them not a tumor at all. The disease-mix and per-diagnosis analyses were equally important: without mycosis fungoides the gap reverses, pointing to training data that under-represents rash-like cancers on dark skin rather than to skin tone alone. A global color shift cannot add such cases, which may explain why recoloring did not help. Selecting checkpoints on overall validation AUC avoided tuning on 16 dark-skin validation images.
+\textbf{How the methodology shaped the results.} Testing on DDI was decisive: its lesions were all suspicious enough to be biopsied, so benign and malignant cases look alike, whereas the training photos are textbook examples, and every model lost 17--27 AUC points. AUC also hides how rarely the model commits to a cancer diagnosis: taking its top-scoring label, the baseline (seed 0) calls only 41 of DDI's 171 malignancies malignant, and 70 of them not a tumor at all. The disease-mix analyses traced the gap to the training data, which hold only 5 dark-skin images of mycosis fungoides (\tabref{tab:mix}); no reweighting or recoloring can add such cases. This agrees with concurrent work~\cite{anon2026backfires}, which reports the same 54\% share and frozen-probe scores of 0.25--0.30 on mycosis fungoides; our fine-tuned model scores it 0.44 and dark skin overall 0.57, versus their 0.37--0.45, perhaps because of fine-tuning or cleaned data. Their samples are as small as ours, so we treat the agreement as corroboration, not proof.
 
 \textbf{Implications.} For practitioners, the main lesson is to test a fairness fix on biopsy-confirmed data from the setting where it will be used; on photos like the training data, neither the gap nor the harm from recoloring was visible. If a fix must be applied, balanced sampling was the safest: it never hurt and slightly improved overall accuracy.
 
 \textbf{Limitations.} With 48 dark-skin malignancies in DDI, the study can only detect large gaps and gap changes. Fitzpatrick17k-C skin types are annotations from photographs, and its internal test contains a few residual near-duplicates of training images (none on dark skin). The color-shift augmentation cannot simulate how lesions themselves look on darker skin. The Grad-CAM analysis uses one seed and a center-share proxy instead of lesion masks.
 
-\textbf{Future directions.} The most important next step is training data that includes rash-like cancers such as mycosis fungoides on dark skin, and testing whether that closes the gap. Further steps include more seeds to tighten intervals, lesion segmentation masks to test where predictions come from, and generative augmentation that alters the lesion as well as the skin~\cite{ktena2024}.
+\textbf{Future directions.} The most important next step is training data that includes rash-like cancers such as mycosis fungoides on dark skin. Concurrent work restores dark-skin AUC with about twenty labeled examples per class and skin group from the deployment population~\cite{anon2026backfires}; testing that here would need DDI labels we deliberately kept out of training. Further steps: more seeds, lesion masks for the explanation analysis, and generative augmentation that alters the lesion as well as the skin~\cite{ktena2024}.
 
 %======================================================================
 \section*{Code Availability}
 \label{sec:code}
-All code, configurations, split files, per-image predictions, metrics and figure scripts are available at \url{https://github.com/adharshvanchi/elec576-skin-tone-fairness}. Images are not redistributed; scripts rebuild the splits from the public Fitzpatrick17k-C release. DDI images and per-image DDI outputs are not shared, under its data-use agreement; only summary metrics are.
+All code, configurations, split files, per-image predictions, metrics and figure scripts are available at \url{https://github.com/adharshvanchi/elec576-skin-tone-fairness}. Images are not redistributed (scripts rebuild the Fitzpatrick17k-C splits); under DDI's data-use agreement, only summary DDI metrics are shared.
 
 \section*{Group Member Roles}
 This was a solo project. Ramadharsh Vanchinathan defined the research question and decision rule, chose the datasets, backbones, mitigations and evaluation design, obtained the data, made every methodological decision recorded in the project's decision log, ran and monitored all experiments, reviewed and interpreted all results, and prepared the poster and this report. Claude Code (Anthropic), an AI coding assistant, was used under the author's direction to write and debug code, generate figures and draft text; all of its output was reviewed by the author, who is responsible for the content.

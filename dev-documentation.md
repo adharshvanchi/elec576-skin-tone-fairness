@@ -318,6 +318,19 @@ Case-mix-adjusted gaps on DDI: E1 −0.045 [−0.21, +0.13], E2 +0.013, E3 +0.05
 - **Likely question:** *"Isn't that just a different disease, not a skin-tone problem?"* Partly, and that's the point: who gets which disease differs by skin type, so a training set that lacks those diseases produces a gap on darker skin even if the model handles skin color fine.
 
 
+### B7 update (Dec 9): disease distribution table
+- **What:** Report Table V counts malignant images by cancer family and skin group, in the training split and in DDI (`python scripts/disease_distribution.py`).
+- **Key numbers:** mycosis fungoides is 54% (26/48) of DDI's dark-skin cancers but only 5 of the 53 dark-skin malignant training images. Basal cell carcinoma: 139 light-skin training images, 3 dark-skin. Training also labels actinic keratosis malignant (68 images); DDI does not.
+- **What to say:** "The model saw 5 dark-skin examples of the cancer that makes up half of its dark-skin test. No reweighting or recoloring can create those examples."
+- **Likely question:** "Isn't 5 of 53 (9%) similar to the light-skin share (6%)?" Yes, in proportion. The problem is the shift: mycosis fungoides is a minor share of training cancers on any skin type, but the majority of DDI's dark-skin cancers. The model is tested on a disease mix it barely trained on.
+
+### B7 update (Dec 9): concurrent paper cited
+- **Paper:** "When Fairness Transfer Backfires: Dark-Skin Inversion in Dermatology Foundation Models and a Minimal In-Distribution Fix", anonymous, MICCAI 2026 FAIMI workshop (OpenReview yYhsCQx7Ro). Five frozen foundation models (incl. DINOv2) with linear probes trained on original Fitzpatrick17k, tested on DDI.
+- **Agrees with us:** DDI dark-skin cancers are 54% mycosis fungoides; Group DRO and tone-balanced reweighting don't rescue dark skin; disease mix, not skin tone, drives the failure.
+- **Differs:** their dark-skin AUC is below chance (0.37–0.45) with frozen probes; ours is 0.57 with fine-tuning on cleaned F17k-C. Their fix (PTFC) fits per-tone readouts on ~20 DDI labels per class; we never train on DDI.
+- **What's still ours:** pre-specified rule, 3 seeds, fine-tuned models, skin-tone recoloring (which they don't test), paired comparisons.
+- **How we use it:** corroboration only. Reviewers criticized its rigor, and its samples are as small as ours (48 dark-skin cancers; 12–16 in its control).
+
 ## Glossary (for non-specialist listeners)
 
 | Term | Plain meaning |
